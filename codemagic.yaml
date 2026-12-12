@@ -1,7 +1,6 @@
 workflows:
   android-free-build:
     name: Saaf Android Free APK Build
-    instance_type: linux_x2
     max_build_duration: 30
     environment:
       java: 17
@@ -13,9 +12,7 @@ workflows:
       - name: Setup Android platform & apply custom native files
         script: |
           npx cap add android
-          # Aapki custom Java files (MainActivity aur SaafOcrPlugin) copy karein
           find android/app/src/main/java -name "MainActivity.java" -exec dirname {} \; | xargs -I {} cp -f native/*.java {}/
-          # Patch script run karein
           node scripts/patch-android.js
           npx cap sync android
       - name: Build Debug APK
