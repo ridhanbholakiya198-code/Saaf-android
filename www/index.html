@@ -402,7 +402,7 @@ textarea.field{resize:none;font-size:15px}
 
 
 
-  <script src="native-bridge.js"></script>
+  <script src="saaf-bridge.js"></script>
   <script>
     // =========================================================================
     // 1. PLAIN-LANGUAGE INGREDIENT TRANSLATOR & VERIFIED COUNTRY RULES
@@ -1920,6 +1920,11 @@ textarea.field{resize:none;font-size:15px}
       c.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], 'saaf.png', { type: 'image/png' });
+        if (window.SAAF_NATIVE && window.SAAF_NATIVE.shareImage) {
+          const sp2 = p.sugarMissing ? '' : ' — ' + (state.unitMode === 'serving' ? p.spoonsServing : p.spoons100) + ' chammach chini';
+          await window.SAAF_NATIVE.shareImage(blob, 'SAAF: ' + p.name + sp2);
+          return;
+        }
         try {
           if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'SAAF' }); return; }
         } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -2061,13 +2066,21 @@ textarea.field{resize:none;font-size:15px}
         box.appendChild(b);
       });
     }
+    // First launch: follow the phone's language. Hindi / Gujarati / English only; anything else -> English.
+    function detectLang() {
+      let l = '';
+      try { l = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase(); } catch {}
+      if (l.startsWith('hi')) return 'hi';
+      if (l.startsWith('gu')) return 'gu';
+      return 'en';
+    }
     function initI18n() {
       i18nBuild();
       $('btn-lang').addEventListener('click', () => $('lang-modal').classList.remove('hidden'));
       $('btn-close-lang').addEventListener('click', () => $('lang-modal').classList.add('hidden'));
       $('lang-modal').addEventListener('click', (e) => { if (e.target === $('lang-modal')) $('lang-modal').classList.add('hidden'); });
       let saved = null; try { saved = localStorage.getItem('saaf_lang'); } catch {}
-      setLang(saved || 'hn', false);
+      setLang(saved || detectLang(), false);
     }
 
     const IS_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());

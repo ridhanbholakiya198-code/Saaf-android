@@ -1,4 +1,4 @@
-/* SAAF native bridge — runs only inside the Capacitor Android app.
+/* SAAF bridge (saaf-bridge.js; NOT native-bridge.js — Capacitor overwrites that name) — runs only inside the Capacitor Android app.
    In a normal browser this file does nothing and the original web behaviour stays. */
 (function () {
   'use strict';
@@ -218,6 +218,31 @@
       } catch (e) { tag.textContent = keep; }
     }
   });
+
+
+  /* ---------------------------------------------------------------- 4. Native share (image + text) */
+  var SH = C.registerPlugin('Share');
+  var FS = C.registerPlugin('Filesystem');
+  function blobToB64(blob) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result).split(',')[1]); };
+      r.onerror = rej;
+      r.readAsDataURL(blob);
+    });
+  }
+  window.SAAF_NATIVE = {
+    shareImage: async function (blob, text) {
+      try {
+        var f = await FS.writeFile({ path: 'saaf-share.png', data: await blobToB64(blob), directory: 'CACHE' });
+        await SH.share({ title: 'SAAF', text: text, files: [f.uri], dialogTitle: 'SAAF share karo' });
+      } catch (e) {
+        if (/cancel/i.test(String((e && e.message) || e))) return;
+        try { await SH.share({ title: 'SAAF', text: text, dialogTitle: 'SAAF share karo' }); } catch (e2) {}
+      }
+    }
+  };
+  window.__saafBridge = 'ok';
 
   /* ---------------------------------------------------------------- Android back button */
   try {
