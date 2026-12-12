@@ -41,14 +41,14 @@ button:active{transform:scale(.97)}
 #camera-viewport::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.32);z-index:5}
 #scanner-video{width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 22%,#0000 55%,#000b)}
-.frame{position:absolute;left:50%;top:36%;width:76%;aspect-ratio:1.55;transform:translate(-50%,-50%);pointer-events:none}
+.frame{position:absolute;left:50%;top:42%;width:76%;aspect-ratio:1.55;transform:translate(-50%,-50%);pointer-events:none}
 .frame i{position:absolute;width:34px;height:34px;border:4px solid #fff;border-radius:6px}
 .frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
 .frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
 #camera-overlay{position:absolute;inset:0}
 .laser{position:absolute;left:8%;right:8%;height:2px;background:#fff;box-shadow:0 0 14px 2px #fff9;animation:lz 1.8s ease-in-out infinite}
 @keyframes lz{0%,100%{top:12%}50%{top:88%}}
-.hint{position:absolute;left:0;right:0;top:calc(36% + min(25vw,118px) + 14px);text-align:center;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 8px #0008;pointer-events:none}
+.hint{position:absolute;left:0;right:0;top:calc(42% + min(24vw,112px) + 14px);text-align:center;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 8px #0008;pointer-events:none}
 #camera-idle{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);width:76%;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px}
 #camera-idle b{font-size:20px;font-weight:800;letter-spacing:-.01em}
 #camera-idle p{font-size:14px;color:#C5CAD1}
@@ -323,7 +323,7 @@ textarea.field{resize:none;font-size:15px}
           <button id="btn-quick-photo" type="button" class="cam-side-btn" aria-label="Packet ki photo lo"><svg class="ic"><use href="#i-photo"/></svg></button>
         </div>
       </div>
-      <div id="camera-overlay" class="hidden"><div class="laser"></div></div>
+      <div id="camera-overlay" class="hidden"><div class="laser"></div><button id="btn-stop-live-cam" type="button" aria-label="Camera band karo" style="position:absolute;top:16px;right:16px;z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <p class="hint" id="scan-hint">Barcode frame ke andar rakho</p>
       <div id="scan-busy" class="hidden">Sach nikal raha hoon…</div>
       <div id="cam-msg-box" class="hidden">
@@ -396,7 +396,7 @@ textarea.field{resize:none;font-size:15px}
       <span id="sugar-level-tag"></span>
     </div>
     <div id="spoon-visuals"></div>
-    <div id="missing-data-cta" class="hidden"><span>Database mein nutrition data nahi hai.</span><span style="display:flex;gap:6px;align-items:center"><a id="btn-off-add" class="hidden" href="#" target="_blank" rel="noopener" style="font-size:12px;color:#14171C;font-weight:700;text-decoration:underline">OFF par bharo</a><button id="btn-missing-photo" type="button">Photo lo</button></span></div>
+    <div id="missing-data-cta" class="hidden"><span>Database mein nutrition data nahi hai.</span><span style="display:flex;gap:6px;align-items:center"><a id="btn-off-add" class="hidden" href="#" target="_blank" rel="noopener" style="font-size:12px;color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap">OFF par bharo</a><button id="btn-missing-photo" type="button">Photo lo</button></span></div>
 
     <div class="gauge">
       <div class="t"><span>Din ki limit: 6 chammach</span><span id="sugar-limit-pct"></span></div>
@@ -1205,12 +1205,13 @@ textarea.field{resize:none;font-size:15px}
       renderExtras(state.currentProduct);
       const p = state.currentProduct;
       const allDataMissing = Boolean(p && p.ingMissing && p.sugarMissing && !p.sodium100 && !p.satFat100 && !p.calories100);
+      const hideSugarBlock = Boolean(allDataMissing || (p && p.sugarMissing));
       document.getElementById('no-data-card').classList.toggle('hidden', !allDataMissing);
-      document.querySelector('#truth-sheet .big').classList.toggle('hidden', allDataMissing);
-      document.getElementById('spoon-visuals').classList.toggle('hidden', allDataMissing);
-      document.querySelector('#truth-sheet .gauge').classList.toggle('hidden', allDataMissing);
-      document.getElementById('btn-toggle-unit').classList.toggle('hidden', allDataMissing);
-      document.getElementById('sec-size').classList.toggle('hidden', allDataMissing);
+      document.querySelector('#truth-sheet .big').classList.toggle('hidden', hideSugarBlock);
+      document.getElementById('spoon-visuals').classList.toggle('hidden', hideSugarBlock);
+      document.querySelector('#truth-sheet .gauge').classList.toggle('hidden', hideSugarBlock);
+      document.getElementById('btn-toggle-unit').classList.toggle('hidden', hideSugarBlock);
+      document.getElementById('sec-size').classList.toggle('hidden', hideSugarBlock);
       document.getElementById('sec-flags').classList.toggle('hidden', allDataMissing);
       document.getElementById('btn-open-details').classList.toggle('hidden', allDataMissing);
       document.getElementById('action-row').classList.toggle('hidden', allDataMissing);
@@ -1282,7 +1283,7 @@ textarea.field{resize:none;font-size:15px}
       const isSugarMissing = Boolean(p.sugarMissing);
       const spoonsEl = document.getElementById('sugar-spoons');
       if (isSugarMissing) {
-        spoonsEl.textContent = '—';
+        spoonsEl.textContent = '';
       } else {
         const targetSp = Number(spoons) || 0;
         const hasDec = !Number.isInteger(targetSp);
@@ -1857,6 +1858,8 @@ textarea.field{resize:none;font-size:15px}
       }
     });
 
+    const stopLiveBtn = document.getElementById('btn-stop-live-cam');
+    if (stopLiveBtn) stopLiveBtn.addEventListener('click', () => stopCamera());
     document.getElementById('btn-fallback-photo').addEventListener('click', () => {
       switchTab('paste');
       document.getElementById('btn-photo').click();

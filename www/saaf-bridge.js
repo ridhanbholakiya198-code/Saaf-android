@@ -35,11 +35,66 @@
     }
 
     var scanning = false;
+    async function handleScannedCode(code) {
+      if (!code) return;
+      if (navigator.vibrate) navigator.vibrate(40);
+      if (typeof window.stopCamera === 'function') await window.stopCamera();
+      if (g('scan-hint')) g('scan-hint').classList.add('hidden');
+      if (g('scan-busy')) g('scan-busy').classList.remove('hidden');
+      var res = await fetchOpenFoodFacts(code);
+      if (g('scan-busy')) g('scan-busy').classList.add('hidden');
+      if (res && !res.error) openTruthSheet(res);
+      else openTruthSheet(evaluateProduct({
+        barcode: String(code), name: 'Product ' + code, brand: 'Barcode • ' + code,
+        source: 'Barcode Scan', sugarMissing: true, sugarPer100: 0, sodiumMg100: 0,
+        satFat100: 0, calories100: 0, servingSize: 100, servingLabel: 'Standard 100',
+        ingredientsText: '', unit: '', extraFlags: []
+      }));
+    }
+
+    async function startInAppLiveCam() {
+      if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && 'BarcodeDetector' in window)) return false;
+      var stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      state.cameraStream = stream;
+      state.scanning = true;
+      var video = g('scanner-video');
+      video.srcObject = stream;
+      await video.play();
+      if (g('camera-idle')) g('camera-idle').classList.add('hidden');
+      video.classList.remove('hidden');
+      if (g('camera-overlay')) g('camera-overlay').classList.remove('hidden');
+      if (g('scan-hint')) g('scan-hint').classList.remove('hidden');
+      var detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+      var loop = async function () {
+        if (!state.scanning) return;
+        try {
+          var barcodes = await detector.detect(video);
+          if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+            await handleScannedCode(barcodes[0].rawValue);
+            return;
+          }
+        } catch (e) {}
+        if (state.scanning) requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+      return true;
+    }
+
     async function nativeScan() {
-      if (scanning || !BS) return;
+      if (scanning) return;
+      if (state.scanning && typeof window.stopCamera === 'function') { await window.stopCamera(); return; }
       scanning = true;
       if (g('cam-msg-box')) g('cam-msg-box').classList.add('hidden');
       try {
+        if (CAM) { try { await CAM.requestPermissions({ permissions: ['camera'] }); } catch (e) {} }
+        try {
+          var started = await startInAppLiveCam();
+          if (started) return;
+        } catch (eCam) {}
+        if (!BS) { showMsg('Camera nahi khul paya. Naam/Code ya Photo tab use karo.', true); return; }
         try {
           var av = await BS.isGoogleBarcodeScannerModuleAvailable();
           if (!av.available) {
@@ -50,19 +105,7 @@
         } catch (e) {}
         var r = await BS.scan({ formats: ['EAN_13', 'EAN_8', 'UPC_A', 'UPC_E'] });
         var code = r && r.barcodes && r.barcodes[0] && r.barcodes[0].rawValue;
-        if (!code) return;
-        if (navigator.vibrate) navigator.vibrate(40);
-        if (g('scan-hint')) g('scan-hint').classList.add('hidden');
-        if (g('scan-busy')) g('scan-busy').classList.remove('hidden');
-        var res = await fetchOpenFoodFacts(code);
-        if (g('scan-busy')) g('scan-busy').classList.add('hidden');
-        if (res && !res.error) openTruthSheet(res);
-        else openTruthSheet(evaluateProduct({
-          barcode: String(code), name: 'Product ' + code, brand: 'Barcode • ' + code,
-          source: 'Barcode Scan', sugarMissing: true, sugarPer100: 0, sodiumMg100: 0,
-          satFat100: 0, calories100: 0, servingSize: 100, servingLabel: 'Standard 100',
-          ingredientsText: '', unit: '', extraFlags: []
-        }));
+        if (code) await handleScannedCode(code);
       } catch (e) {
         var m = String((e && e.message) || e);
         if (!/cancel/i.test(m)) showMsg('Scanner nahi khul paya. Naam/Code ya Photo tab use karo.', true);
@@ -174,15 +217,16 @@
       if (!cleanName || /^Product \d+/i.test(cleanName)) return null;
       try {
         var url = 'https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(cleanName) + '&search_simple=1&action=process&json=1&page_size=6&fields=code,product_name,brands,nutriments,ingredients_text,ingredients_text_en,product_quantity,quantity';
-        var data = await httpJson(url, 6500);
+        var data = await httpJson(url, 3500);
         var prods = (data && data.products) || [];
+        var bestIng = '', bestNut = null;
         for (var i = 0; i < prods.length; i++) {
           var pr = prods[i];
           if (!pr || pr.code === excludeCode) continue;
           var ing = pr.ingredients_text_en || pr.ingredients_text || '';
           var nu = pr.nutriments || {};
           var sug = nu.sugars_100g != null ? Number(nu.sugars_100g) : (nu.sugars_100ml != null ? Number(nu.sugars_100ml) : null);
-          if (ing.length > 10 || sug != null) {
+          if (ing.length > 10 && sug != null) {
             return {
               ingredients: ing, sugar: sug,
               sodiumMg: nu.sodium_100g != null ? Math.round(Number(nu.sodium_100g) * 1000) : null,
@@ -191,6 +235,25 @@
               pack: 0, unit: '', sourceLabel: 'Similar pack se (Open Food Facts)'
             };
           }
+          if (!bestIng && ing.length > 10) bestIng = ing;
+          if (!bestNut && sug != null) {
+            bestNut = {
+              sugar: sug,
+              sodiumMg: nu.sodium_100g != null ? Math.round(Number(nu.sodium_100g) * 1000) : null,
+              satFat: nu['saturated-fat_100g'] != null ? Number(nu['saturated-fat_100g']) : null,
+              kcal: nu['energy-kcal_100g'] != null ? Number(nu['energy-kcal_100g']) : null
+            };
+          }
+        }
+        if (bestIng || bestNut) {
+          return {
+            ingredients: bestIng,
+            sugar: bestNut ? bestNut.sugar : null,
+            sodiumMg: bestNut ? bestNut.sodiumMg : null,
+            satFat: bestNut ? bestNut.satFat : null,
+            kcal: bestNut ? bestNut.kcal : null,
+            pack: 0, unit: '', sourceLabel: 'Similar pack se (Open Food Facts)'
+          };
         }
       } catch (e) {}
       return null;
@@ -264,7 +327,7 @@
       tried[barcode] = Date.now();
       try { localStorage.setItem('saaf_web_tried', JSON.stringify(tried)); } catch (e) {}
       var q = [name, barcode, 'ingredients nutrition India'].filter(Boolean).join(' ');
-      var html = await http('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q), 9000);
+      var html = await http('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q), 4500);
       var parsedDdg = ddgParse(html);
       var links = parsedDdg.links.slice(0, 5);
       var toks = String(name || '').toLowerCase().split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 2);
@@ -277,19 +340,22 @@
           best = sp;
         }
       }
-      for (var i = 0; i < links.length; i++) {
-        try {
-          var page = await http(links[i].url, 8000);
-          var low = page.toLowerCase();
-          var relevant = low.indexOf(barcode) >= 0 || (toks.length > 0 && toks.every(function (t) { return low.indexOf(t) >= 0; }));
-          if (!relevant) continue;
-          var structured = extractStructuredText(page);
-          var p = parseLabelText((structured ? structured + '\n' : '') + page.slice(0, 700000), { web: true });
-          p.title = cleanTitle(links[i].title);
-          p.sourceLabel = 'Web search se (verify karo)';
-          if (p.ingredients) { best = p; break; }
-          if (!best && p.sugar != null) best = p;
-        } catch (e) {}
+      var topLinks = links.slice(0, 2);
+      var pages = await Promise.allSettled(topLinks.map(function (lk) {
+        return http(lk.url, 4000).then(function (page) { return { lk: lk, page: page }; });
+      }));
+      for (var i = 0; i < pages.length; i++) {
+        if (pages[i].status !== 'fulfilled') continue;
+        var page = pages[i].value.page, lk = pages[i].value.lk;
+        var low = page.toLowerCase();
+        var relevant = low.indexOf(barcode) >= 0 || (toks.length > 0 && toks.every(function (t) { return low.indexOf(t) >= 0; }));
+        if (!relevant) continue;
+        var structured = extractStructuredText(page);
+        var p = parseLabelText((structured ? structured + '\n' : '') + page.slice(0, 450000), { web: true });
+        p.title = cleanTitle(lk.title);
+        p.sourceLabel = 'Web search se (verify karo)';
+        if (p.ingredients) { best = p; break; }
+        if (!best && p.sugar != null) best = p;
       }
       return best;
     }
@@ -299,7 +365,7 @@
       if (!cleanName || /^Product \d+/i.test(cleanName)) return null;
       try {
         var url = 'https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=' + encodeURIComponent(cleanName) + '&dataType=Branded&pageSize=3';
-        var data = await httpJson(url, 7000);
+        var data = await httpJson(url, 3500);
         var foods = (data && data.foods) || [];
         for (var i = 0; i < foods.length; i++) {
           var fd = foods[i];
@@ -338,25 +404,26 @@
     async function enrich(base) {
       var prodName = base.name && !/^Product \d+/.test(base.name) ? base.name : '';
       var merged = base, changed = false;
+      var tasks = [];
       if ((merged.ingMissing || merged.sugarMissing) && (merged.ingImageUrl || merged.nutriImageUrl)) {
-        var fImg = await offImageOcr(merged);
-        if (fImg) { merged = mergeWeb(merged, fImg); changed = true; }
-      }
+        tasks.push(offImageOcr(merged));
+      } else tasks.push(Promise.resolve(null));
       if ((merged.ingMissing || merged.sugarMissing) && prodName) {
-        var fName = await offNameLookup(prodName, merged.barcode);
-        if (fName) { merged = mergeWeb(merged, fName); changed = true; }
-      }
+        tasks.push(offNameLookup(prodName, merged.barcode));
+      } else tasks.push(Promise.resolve(null));
       if (merged.ingMissing || merged.sugarMissing) {
-        var fWeb = await webLookup(merged.barcode, prodName);
-        if (fWeb) {
-          if (!prodName && fWeb.title) merged = Object.assign({}, merged, { name: fWeb.title });
-          merged = mergeWeb(merged, fWeb);
-          changed = true;
-        }
-      }
-      if ((merged.ingMissing || merged.sugarMissing) && (prodName || (merged.name && !/^Product \d+/.test(merged.name)))) {
-        var fUsda = await usdaLookup(prodName || merged.name);
-        if (fUsda) { merged = mergeWeb(merged, fUsda); changed = true; }
+        tasks.push(webLookup(merged.barcode, prodName));
+      } else tasks.push(Promise.resolve(null));
+      if ((merged.ingMissing || merged.sugarMissing) && prodName) {
+        tasks.push(usdaLookup(prodName));
+      } else tasks.push(Promise.resolve(null));
+      var resList = await Promise.allSettled(tasks);
+      for (var i = 0; i < resList.length; i++) {
+        var r = resList[i].status === 'fulfilled' ? resList[i].value : null;
+        if (!r) continue;
+        if (!prodName && r.title) merged = Object.assign({}, merged, { name: r.title });
+        merged = mergeWeb(merged, r);
+        changed = true;
       }
       return changed ? merged : null;
     }
@@ -419,24 +486,7 @@
       }, true);
     }
 
-    if (typeof window.fetchOpenFoodFacts === 'function') {
-      var origFetch = window.fetchOpenFoodFacts;
-      window.fetchOpenFoodFacts = async function (code) {
-        var r = await origFetch(code);
-        if (r !== null) return r;
-        try {
-          var cc = String(code).replace(/\D/g, '');
-          var base = evaluateProduct({
-            barcode: cc, name: 'Product ' + cc, brand: 'Barcode • ' + cc, source: 'Web search', sugarMissing: true,
-            sugarPer100: 0, sodiumMg100: 0, satFat100: 0, calories100: 0, servingSize: 100, servingLabel: 'Standard 100',
-            ingredientsText: '', unit: '', extraFlags: []
-          });
-          var w = await enrich(base);
-          if (w) return w;
-        } catch (e) {}
-        return r;
-      };
-    }
+    // Non-blocking: openTruthSheet opens immediately and bgEnrich fills missing fields asynchronously.
 
     if (typeof window.openTruthSheet === 'function') {
       var origOpen = window.openTruthSheet;
@@ -460,7 +510,7 @@
     try {
       if (APP) {
         APP.addListener('backButton', function () {
-          var open = ['details-modal', 'lang-modal'].map(g).find(function (m) { return m && !m.classList.contains('hidden'); });
+          var open = ['details-modal', 'lang-modal', 'theme-modal'].map(g).find(function (m) { return m && !m.classList.contains('hidden'); });
           if (open) { open.classList.add('hidden'); return; }
           if (g('truth-sheet') && !g('truth-sheet').classList.contains('hidden')) { backToHome(); return; }
           if (state.activeTab !== 'scan') { switchTab('scan'); return; }
