@@ -1,0 +1,9 @@
+{
+  "appId": "com.saaf.app",
+  "appName": "SAAF",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
+}
