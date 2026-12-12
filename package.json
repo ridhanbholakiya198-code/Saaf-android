@@ -10,7 +10,7 @@
     "apk": "cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
-    "@capacitor-mlkit/barcode-scanning": "^9.0.0",
+    "@capacitor-mlkit/barcode-scanning": "latest",
     "@capacitor-mlkit/text-recognition": "^9.0.0",
     "@capacitor/android": "^9.0.0",
     "@capacitor/app": "^9.0.0",

@@ -8,11 +8,13 @@ workflows:
     scripts:
       - name: Install dependencies
         script: |
-          npm install
-      - name: Setup Android platform & apply custom native files
+          npm install --legacy-peer-deps
+      - name: Setup Android platform & apply patch
         script: |
           npx cap add android
-          find android/app/src/main/java -name "MainActivity.java" -exec dirname {} \; | xargs -I {} cp -f native/*.java {}/
+          if [ -d "native" ]; then
+            find android/app/src/main/java -name "MainActivity.java" -exec dirname {} \; | xargs -I {} cp -f native/*.java {}/
+          fi
           node scripts/patch-android.js
           npx cap sync android
       - name: Build Debug APK
