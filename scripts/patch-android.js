@@ -39,3 +39,15 @@ if (!g.includes('abiFilters'))
   g = g.replace(/defaultConfig\s*\{/, 'defaultConfig {\n        ndk { abiFilters "arm64-v8a" }');
 fs.writeFileSync(gf, g);
 console.log('ABI filter added (arm64-v8a).');
+
+// SAAF app icon (logo) -> all mipmap densities
+const icSrc = path.join(__dirname, 'icons'), resDir = path.join(__dirname, '..', 'android/app/src/main/res');
+if (fs.existsSync(icSrc)) {
+  for (const d of fs.readdirSync(icSrc)) {
+    const to = path.join(resDir, d); fs.mkdirSync(to, { recursive: true });
+    for (const f of fs.readdirSync(path.join(icSrc, d))) fs.copyFileSync(path.join(icSrc, d, f), path.join(to, f));
+  }
+  const bg = path.join(resDir, 'values/ic_launcher_background.xml');
+  if (fs.existsSync(bg)) fs.writeFileSync(bg, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n');
+  console.log('App icon installed.');
+}

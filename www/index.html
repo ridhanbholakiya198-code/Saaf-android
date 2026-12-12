@@ -3,271 +3,313 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#F3F4F1" />
-<script>(function(){var p='auto';try{p=localStorage.getItem('saaf_theme')||'auto';}catch(e){}var d=p==='dark'||(p==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#000000':'#F3F4F1');})();</script>
+<meta name="theme-color" content="#F7F5EE" />
+<script>(function(){var p='auto';try{p=localStorage.getItem('saaf_theme')||'auto';}catch(e){}var d=p==='dark'||(p==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#121714':'#F7F5EE');})();</script>
 <title>SAAF — 2-Second Food Truth Scanner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" />
+
 <style>
-:root{--ink:#14171C;--ink2:#3B424C;--mute:#6C7480;--chalk:#F3F4F1;--card:#fff;--card2:#F7F8F6;--pill:#E7EAE5;--line:#E1E4E0;--line2:#EEF0EC;--cta:#14171C;--cta-on:#fff;--sh:0 2px 10px rgba(20,23,28,.04);--skel1:#ECEEEB;--skel2:#F7F8F6;
---red:#D6322B;--amber:#E8A009;--green:#118C4F;--tone:var(--green);--on:#fff;--bar:72px;
---f:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-[data-theme=dark]{color-scheme:dark;--ink:#F5F6F7;--ink2:#C2C8D0;--mute:#8A939E;--chalk:#000000;--card:#0A0B0D;--card2:#121418;--pill:#16181D;--line:#1F232A;--line2:#181B20;--cta:#FFFFFF;--cta-on:#0A0B0D;--sh:none;--skel1:#121418;--skel2:#1D2027}
+:root{--ink:#1B2620;--ink2:#3A453F;--mute:#5C6660;--chalk:#F7F5EE;--card:#fff;--card2:#EFECE4;--pill:#EFECE4;--line:#E2DFD3;--line2:#E2DFD3;--cta:#2A5C43;--cta-hv:#1F4733;--cta-on:#fff;--sh:0 2px 10px rgba(27,38,32,.05);--skel1:#EFECE4;--skel2:#F7F5EE;
+--red:#B42318;--redbg:#FDE8E6;--amber:#9A5B00;--amberbg:#FDF0D5;--green:#1E6B3B;--greenbg:#E3F3E8;--tone:var(--green);--tonebg:var(--greenbg);--on:var(--tone);--bar:76px;
+--f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif}
+[data-theme=dark]{color-scheme:dark;--ink:#E8ECE9;--ink2:#C3CCC6;--mute:#9AA59E;--chalk:#121714;--card:#1B221E;--card2:#232C27;--pill:#232C27;--line:#2B352F;--line2:#2B352F;--cta:#3D8B63;--cta-hv:#2F7352;--cta-on:#fff;--sh:none;--skel1:#1B221E;--skel2:#2B352F;--redbg:rgba(180,35,24,.22);--amberbg:rgba(154,91,0,.26);--greenbg:rgba(30,107,59,.30);--red:#FF9A90;--amber:#F2C066;--green:#7FD7A1}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{background:var(--chalk);color:var(--ink);font-family:var(--f);font-weight:500;font-size:15px;line-height:1.35;overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased}
+body{background:var(--chalk);color:var(--ink);font-family:var(--f);font-weight:500;font-size:15px;line-height:1.45;overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 .hidden{display:none!important}.flex{display:flex}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sp{display:inline-flex;width:20px;height:30px;color:var(--on)}.sp svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-:focus-visible{outline:3px solid #7CC4FF;outline-offset:2px}
+.sp{display:inline-flex;width:15px;height:24px;color:var(--on)}.sp svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+:focus-visible{outline:3px solid #7FB89B;outline-offset:2px}
 button:active{transform:scale(.97)}
 .app{position:relative;max-width:480px;margin:0 auto;min-height:100dvh;background:var(--chalk)}
 .fx{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,480px)}
+.logo{width:40px;height:40px;flex:none}
 
-/* top bar */
-.top{top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;color:var(--ink);background:var(--chalk);transition:color .2s,background .2s}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;letter-spacing:-.02em}
-.mark{width:28px;height:28px;border-radius:9px;background:var(--cta);color:var(--cta-on);display:grid;place-items:center}
-.mark .ic{width:17px;height:17px;stroke-width:2.2}
-.keybtn{display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:99px;background:var(--pill);font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line)}
-.keybtn.icon-only{padding:5px 7px}
-.keybtn .ic{width:13px;height:13px}
+/* header */
+.top{top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;background:var(--chalk);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.brand small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);line-height:1.2}
+.hr{display:flex;gap:10px;align-items:center}
+.upill{display:flex;align-items:center;background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:3px}
+.upill button{display:flex;align-items:center;gap:6px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);height:34px;padding:0 10px}
+#btn-theme{width:34px;padding:0;justify-content:center;background:var(--card);box-shadow:0 1px 3px rgba(27,38,32,.12)}
+#btn-theme .ic{color:#E59A0B;width:18px;height:18px}
+.upill .ic{width:17px;height:17px}
+#btn-about{width:42px;height:42px;border-radius:50%;background:var(--pill);border:1px solid var(--line);display:grid;place-items:center}
+#btn-lang{padding:0 8px 0 10px}#lang-short{min-width:16px;text-align:center}
 
-/* scan stage */
-#panel-scan{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:var(--chalk);flex-direction:column;overflow:hidden}
-#camera-viewport{position:absolute;left:0;right:0;bottom:0;top:34%;border-radius:30px 30px 0 0;background:radial-gradient(circle at 50% 34%,#1D222B,#0C0E12 75%);box-shadow:0 -14px 40px rgba(20,23,28,.16);overflow:hidden}
-#camera-viewport::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.32);z-index:5}
-#scanner-video{width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 22%,#0000 55%,#000b)}
-.frame{position:absolute;left:50%;top:42%;width:76%;aspect-ratio:1.55;transform:translate(-50%,-50%);pointer-events:none}
+/* home / scan */
+#panel-scan{flex-direction:column;gap:20px;min-height:100dvh;background:var(--chalk);padding:calc(env(safe-area-inset-top) + 82px) 20px calc(var(--bar) + env(safe-area-inset-bottom) + 34px)}
+.scan-top-hero h1{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.scan-top-hero p{font-size:15px;color:var(--mute);margin-top:4px}
+#camera-viewport{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+#scanner-video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0007,#0000 24%,#0000 60%,#0009)}
+.frame{position:absolute;left:50%;top:44%;width:76%;aspect-ratio:1.55;transform:translate(-50%,-50%);pointer-events:none}
 .frame i{position:absolute;width:34px;height:34px;border:4px solid #fff;border-radius:6px}
 .frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
 .frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+#camera-viewport:not(:has(#camera-overlay:not(.hidden))) :is(.frame,.hint,.shade){display:none}
+#camera-viewport:has(#camera-overlay:not(.hidden)){height:66dvh;background:#0B0F0D;border-color:#0B0F0D}
 #camera-overlay{position:absolute;inset:0}
 .laser{position:absolute;left:8%;right:8%;height:2px;background:#fff;box-shadow:0 0 14px 2px #fff9;animation:lz 1.8s ease-in-out infinite}
 @keyframes lz{0%,100%{top:12%}50%{top:88%}}
-.hint{position:absolute;left:0;right:0;top:calc(42% + min(24vw,112px) + 14px);text-align:center;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 8px #0008;pointer-events:none}
-#camera-idle{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);width:76%;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px}
-#camera-idle b{font-size:20px;font-weight:800;letter-spacing:-.01em}
-#camera-idle p{font-size:14px;color:#C5CAD1}
-#btn-start-cam{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-weight:800;padding:14px 22px;border-radius:99px;font-size:15px}
-#cam-msg-box{position:absolute;left:5%;right:5%;top:calc(36% + 112px);background:#fff;color:var(--ink);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:700}
-#btn-fallback-photo{background:var(--ink);color:#fff;border-radius:10px;padding:10px;font-weight:800}
-#scan-busy{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font-weight:800;padding:12px 18px;border-radius:99px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px #0006}
-#scan-busy::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid #D5D9D3;border-top-color:var(--ink);animation:rot .7s linear infinite}
+.hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 8px #0008;pointer-events:none}
+#camera-idle{display:flex;flex-direction:column;gap:14px;padding:14px}
+.pack-art{position:relative;height:210px;border-radius:18px;background:linear-gradient(180deg,#F1EEE4,#E9E5D8);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.pack-art svg.pk{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;width:auto}
+.pack-art .brk{position:absolute;left:50%;top:50%;width:68%;height:62%;transform:translate(-50%,-50%);pointer-events:none}
+.pack-art .brk i{position:absolute;width:30px;height:30px;border:3px solid #6FA487;border-radius:5px}
+.pack-art .brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.pack-art .brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.pack-art .brk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.pack-art .brk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.pack-art .tap{position:relative;z-index:2;background:rgba(255,255,255,.92);border-radius:12px;padding:10px 12px 8px;text-align:center;color:#1B2620;font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pack-art .bc{width:140px;height:44px;background:repeating-linear-gradient(90deg,#1B2620 0 2px,transparent 2px 4px,#1B2620 4px 5px,transparent 5px 8px,#1B2620 8px 11px,transparent 11px 12px)}
+#btn-start-cam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--cta);color:var(--cta-on);font-weight:600;font-size:17px;padding:16px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(42,92,67,.22)}
+#btn-start-cam:active{background:var(--cta-hv)}
+#camera-viewport:has(#camera-overlay:not(.hidden)) #camera-idle{display:none}
+#cam-msg-box{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;background:var(--card);color:var(--ink);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:600}
+#btn-fallback-photo{background:var(--cta);color:#fff;border-radius:999px;padding:10px;font-weight:600}
+#scan-busy{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:6;background:var(--card);color:var(--ink);font-weight:600;padding:12px 18px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px #0004}
+#scan-busy::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cta);animation:rot .7s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.quick{position:absolute;left:0;right:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 14px)}
-.quick h2{padding:0 18px 8px;font-size:13px;font-weight:700;color:#D6DAE0}
-.snap-strip{scroll-padding-left:18px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 18px;scrollbar-width:none}
-.snap-strip::-webkit-scrollbar{display:none}
-.qc{flex:0 0 138px;scroll-snap-align:start;text-align:left;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:11px 12px;color:#fff;display:flex;flex-direction:column;gap:3px}
-.qc b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qc span{font-size:13px;color:#D6DAE0;display:flex;align-items:center;gap:6px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}.dot.red{background:#FF5A4F}.dot.amber{background:#FFB92E}.dot.green{background:#3DD68C}
+#food-alert{width:100%;text-align:left;background:var(--amberbg);border:1px solid color-mix(in srgb,var(--amber) 28%,transparent);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+#food-alert .ah{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+#food-alert .ah .ic{color:var(--amber);width:20px;height:20px}
+#food-alert p{font-size:14.5px;line-height:1.45;color:var(--ink)}
+#food-alert .more{display:inline-flex;align-items:center;gap:4px;color:var(--amber);font-weight:700;font-size:14.5px;margin-top:2px}
+#food-alert .more .ic{width:16px;height:16px}
+.qg h2,.sec-h{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.gp,.sg{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:500;color:var(--ink)}
+.gp .em{font-size:15px}
 
-#camera-viewport:has(#camera-idle:not(.hidden)) :is(.frame,.hint){display:none}
-.scan-top-hero{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 58px) 22px 20px;height:34%}
-.scan-top-hero h1{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
-.scan-top-hero p{font-size:14.5px;color:var(--mute);margin-top:5px}
-body.native #camera-idle{top:50%;width:100%;height:100%;padding:28px 24px calc(var(--bar) + env(safe-area-inset-bottom) + 28px);justify-content:space-between;gap:0}
-body.native #camera-idle>b,body.native #camera-idle>p{display:none}
-body.native .native-vf{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;gap:10px}
-body.native .native-vf-box{width:170px;height:112px;position:relative;display:grid;place-items:center;border-radius:20px;background:rgba(255,255,255,.04)}
-body.native .native-vf-box::before{content:"";width:52px;height:52px;opacity:.85;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:46px}
-body.native .native-vf span{font-size:13px;font-weight:700;color:#C5CAD1}
-body.native .native-cam-controls{display:flex;align-items:center;justify-content:center;gap:28px;width:100%;padding-bottom:4px}
-body.native .cam-side-btn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14)}
-body.native #btn-start-cam{width:70px;height:70px;padding:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 5px rgba(255,255,255,.26),0 10px 28px rgba(0,0,0,.45)}
-body.native #btn-start-cam #cam-btn-text{display:none}
-body.native #btn-start-cam .ic{width:28px;height:28px}
-.native-vf,.cam-side-btn{display:none}
-body.native .cam-side-btn{display:grid}
-body.native .native-vf{display:flex}
-body.native .native-cam-controls{display:flex}
-body.native #camera-idle:not(:has(.native-cam-controls)) #btn-start-cam{min-width:230px;padding:17px 28px}
-#camera-viewport:has(#camera-idle:not(.hidden)){background:radial-gradient(circle at 50% 36%,#1D2128,#0A0C0F 70%)}
-/* bottom bar */
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:25;width:min(calc(100% - 44px),320px);height:60px;padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:99px;background:rgba(24,27,34,.82);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 34px rgba(0,0,0,.42);transition:background .2s,border-color .2s,box-shadow .2s,opacity .18s,transform .18s}
+/* nav pill */
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:25;width:min(calc(100% - 28px),452px);height:64px;padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px rgba(27,38,32,.14);transition:opacity .18s,transform .18s}
 body.kb-open .bar{opacity:0;pointer-events:none;transform:translate(-50%,26px)}
-.bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:99px;color:#9CA3AF;font-size:11px;font-weight:700;transition:background .18s,color .18s,transform .15s}
-.bar button .ic{width:19px;height:19px}
-.bar button[aria-selected=true]{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-body:not([data-mode=scan]) .bar{background:rgba(255,255,255,.9);border-color:rgba(20,23,28,.08);box-shadow:0 10px 30px rgba(20,23,28,.12)}
-body:not([data-mode=scan]) .bar button{color:var(--mute)}
-body:not([data-mode=scan]) .bar button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(20,23,28,.2)}
+.bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:999px;color:var(--mute);font-size:12px;font-weight:500;transition:color .18s}
+.bar button .ic{width:22px;height:22px}
+.bar button[aria-selected=true]{color:var(--ink);font-weight:700}
+.bar button[aria-selected=true] .ic{stroke-width:2.2;color:var(--cta)}
 
 /* other modes */
-.page{padding:calc(env(safe-area-inset-top) + 74px) 18px calc(var(--bar) + env(safe-area-inset-bottom) + 24px);flex-direction:column;gap:16px;min-height:100dvh;background:var(--chalk)}
-.page h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
-.page .sub{color:var(--mute);margin-top:6px}
-.field{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px}
-.field:focus{outline:none;border-color:var(--ink)}
-textarea.field{resize:none;font-size:15px}
-.lbl{font-size:13px;font-weight:700;color:var(--ink2);display:block;margin-bottom:6px}
-.btn{width:100%;padding:15px;border-radius:16px;background:var(--cta);color:var(--cta-on);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
-#btn-analyze-paste{border-radius:99px;box-shadow:0 6px 18px rgba(20,23,28,.16)}
-.search-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:5px 5px 5px 18px;box-shadow:var(--sh);transition:border-color .18s,box-shadow .18s}
-.search-pill:focus-within{border-color:var(--ink);box-shadow:0 6px 22px rgba(20,23,28,.1)}
-.search-pill input{flex:1;min-width:0;border:0;background:transparent;padding:8px 0;font-size:15px;outline:none}
-.search-pill .btn{flex:0 0 auto;width:auto;padding:11px 20px;border-radius:99px;font-size:14px}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:700}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.page{padding:calc(env(safe-area-inset-top) + 82px) 20px calc(var(--bar) + env(safe-area-inset-bottom) + 34px);flex-direction:column;gap:18px;min-height:100dvh;background:var(--chalk)}
+.page h2{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.page .sub{color:var(--mute);margin-top:4px;font-size:15px}
+.field{width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px}
+.field:focus{outline:none;border-color:var(--cta)}
+textarea.field{resize:none;font-size:15px;min-height:140px}
+.lbl{font-size:14px;font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.btn{width:100%;padding:16px;border-radius:999px;background:var(--cta);color:var(--cta-on);font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{background:var(--cta-hv)}
+.btn.alt{background:var(--card);color:var(--cta);border:1px solid var(--line);box-shadow:var(--sh)}
+#btn-photo{padding:17px}
+#btn-analyze-paste{box-shadow:0 6px 16px rgba(42,92,67,.22)}
+.search-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--sh)}
+.search-pill:focus-within{border-color:var(--cta)}
+.search-pill>.ic{color:var(--mute)}
+.search-pill input{flex:1;min-width:0;border:0;background:transparent;padding:9px 0;font-size:16px;outline:none}
+.search-pill .btn{flex:0 0 auto;width:auto;padding:12px 22px;font-size:15px}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px;font-weight:500}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 #photo-status,#lookup-status{background:var(--card);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--ink2);border:1px solid var(--line)}
+.sg-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.sg-row::-webkit-scrollbar{display:none}.sg{flex:none}
+.rs-h{display:flex;justify-content:space-between;align-items:baseline}
+.rs-h button{font-size:14.5px;color:var(--mute);text-decoration:underline}
+#recent-list{display:flex;flex-direction:column}
+.rrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow .th{width:54px;height:54px;border-radius:12px;background:var(--card);border:1px solid var(--line);object-fit:contain;padding:3px;flex:none;display:grid;place-items:center;color:var(--mute)}
+.rrow .mt{flex:1;min-width:0}.rrow b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow small{font-size:13.5px;color:var(--mute)}
 #search-skeleton{display:flex;flex-direction:column;gap:8px}
-.skel-row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.skel-row{padding:10px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 .skel-box,.skel-line{background:linear-gradient(90deg,var(--skel1) 25%,var(--skel2) 50%,var(--skel1) 75%);background-size:200% 100%;animation:shimmer 1.25s infinite linear;border-radius:10px}
-.skel-box{width:44px;height:44px;flex:none;border-radius:11px}
+.skel-box{width:48px;height:48px;flex:none;border-radius:12px}
 .skel-lines{flex:1;display:flex;flex-direction:column;gap:7px}
 .skel-line{height:12px;width:72%}.skel-line.sm{height:10px;width:44%}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-#search-results{flex-direction:column;gap:8px}
-.res{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.res div{flex:1;min-width:0}.res b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.res small{color:var(--mute);font-size:13px}
-.res .thumb{width:44px;height:44px;border-radius:11px;object-fit:contain;background:var(--card2);border:1px solid var(--line);flex:none;padding:2px}
+#search-results{flex-direction:column;gap:0}
+.res{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;display:flex;align-items:center;gap:10px}
+.res div{flex:1;min-width:0}.res b{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.res small{color:var(--mute);font-size:13px}
+.res .thumb{width:48px;height:48px;border-radius:12px;object-fit:contain;background:var(--card);border:1px solid var(--line);flex:none;padding:2px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}.dot.red{background:#B42318}.dot.amber{background:#D98A0B}.dot.green{background:#1E6B3B}
 
 /* truth sheet */
-#truth-sheet{position:relative;flex-direction:column;min-height:100dvh;background:var(--chalk);animation:up .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#truth-sheet[data-tone=red]{--tone:var(--red);--on:#fff}
-#truth-sheet[data-tone=amber]{--tone:var(--amber);--on:#1E1503}
-#truth-sheet[data-tone=green]{--tone:var(--green);--on:#fff}
-.hero{background:var(--tone);color:var(--on);padding:calc(env(safe-area-inset-top) + 12px) 18px 56px}
-#truth-sheet[data-tone=red] .hero{background:radial-gradient(circle at 82% 14%,rgba(255,148,130,.28),transparent 54%),linear-gradient(175deg,#E23B34 0%,#C4251E 100%)}
-#truth-sheet[data-tone=amber] .hero{background:radial-gradient(circle at 82% 14%,rgba(255,238,168,.42),transparent 54%),linear-gradient(175deg,#F0AB14 0%,#D88D04 100%)}
-#truth-sheet[data-tone=green] .hero{background:radial-gradient(circle at 82% 14%,rgba(128,245,185,.24),transparent 54%),linear-gradient(175deg,#169B59 0%,#0D7A43 100%)}
-.card,.res,#claim-box,#secondary-limit-box,#no-data-card,.cl,.wd,#cmp-box,#flag-explainer{box-shadow:var(--sh)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.round{width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--on) 16%,transparent);display:grid;place-items:center;color:var(--on)}
-#verdict-source{font-size:13px;font-weight:700;opacity:.8;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#btn-toggle-unit{padding:9px 13px;border-radius:99px;background:color-mix(in srgb,var(--on) 16%,transparent);color:var(--on);font-size:13px;font-weight:700;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#verdict-2word{font-size:15px;font-weight:800;margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--on) 16%,transparent)}
-.phead{display:flex;align-items:center;gap:12px;margin-top:12px}
+#truth-sheet{position:relative;flex-direction:column;min-height:100dvh;background:var(--chalk);animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#truth-sheet[data-tone=red]{--tone:var(--red);--tonebg:var(--redbg);--bc:#C0392B}
+#truth-sheet[data-tone=amber]{--tone:var(--amber);--tonebg:var(--amberbg);--bc:#D98A0B}
+#truth-sheet[data-tone=green]{--tone:var(--green);--tonebg:var(--greenbg);--bc:#2A8A57}
+.tbar{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--chalk);z-index:5}
+.round{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
+.round .ic{width:24px;height:24px}
+.phead{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
 .phead .pmeta{flex:1;min-width:0}
-#product-thumb{width:54px;height:54px;border-radius:14px;background:#fff;object-fit:contain;padding:3px;flex:none;box-shadow:0 4px 12px #0003}
-#product-name{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
-#product-brand{opacity:.8;font-size:14px;margin-top:4px}
-#mexico-stamps-wrap{flex-wrap:wrap;gap:6px;margin-top:12px}
-.stamp{background:#000;color:#fff;border:1.5px solid #fff;padding:4px 9px;font-size:12px;font-weight:800;letter-spacing:.03em}
-.big{display:flex;align-items:flex-end;gap:10px;margin-top:22px}
-#sugar-spoons{font-size:92px;line-height:.82;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-#sugar-limit-pct,#sec-limit-pct{font-variant-numeric:tabular-nums}
-.big .u{padding-bottom:6px;font-size:18px;font-weight:700;line-height:1.1}.big .u small{display:block;font-size:13px;opacity:.8;font-weight:500}
-#sugar-level-tag{margin-left:auto;align-self:flex-start;font-size:13px;font-weight:800;padding:5px 10px;border-radius:8px;background:var(--on);color:var(--tone)}
-#spoon-visuals{display:flex;flex-wrap:wrap;gap:3px;margin-top:16px;align-items:center;min-height:30px}
+#product-thumb{width:54px;height:54px;border-radius:12px;background:#fff;object-fit:contain;padding:3px;flex:none;border:1px solid var(--line)}
+#product-name{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#product-brand{color:var(--mute);font-size:14px;margin-top:2px}
+#verdict-2word{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--tonebg);color:var(--tone);max-width:40%;text-align:center;line-height:1.2;flex:none}
+.hero{padding:20px 20px 22px;border-bottom:1px solid var(--line)}
+.srcrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#verdict-source{font-size:13px;font-weight:500;color:var(--mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btn-toggle-unit{padding:6px 12px;border-radius:999px;background:var(--pill);color:var(--ink);font-size:12.5px;font-weight:600;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mexico-stamps-wrap{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.stamp{background:var(--redbg);color:var(--red);padding:6px 12px;font-size:13px;font-weight:600;border-radius:999px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#sugar-spoons{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big .u{font-size:19px;font-weight:600;line-height:1.1}
+.big .u small{display:block;font-size:14.5px;font-weight:400;color:var(--ink2);margin-top:6px;line-height:1.35}
+#sugar-level-tag{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--tonebg);color:var(--tone)}
+#sugar-level-tag[data-lv=lo]{background:var(--greenbg);color:var(--green)}#sugar-level-tag[data-lv=mid],#sugar-level-tag[data-lv=na]{background:var(--amberbg);color:var(--amber)}#sugar-level-tag[data-lv=hi]{background:var(--redbg);color:var(--red)}
+.track>div[data-lv=lo]{background:#2A8A57}.track>div[data-lv=mid]{background:#D98A0B}.track>div[data-lv=hi]{background:#C0392B}
+#spoon-visuals[data-lv=lo]{--on:var(--green)}#spoon-visuals[data-lv=mid]{--on:var(--amber)}#spoon-visuals[data-lv=hi]{--on:var(--red)}
+#spoon-visuals{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px;align-items:center;min-height:0}
+#spoon-visuals:empty{display:none}
 #spoon-visuals .sp:nth-child(odd){transform:rotate(-8deg)}#spoon-visuals .sp:nth-child(even){transform:rotate(8deg)}
-#spoon-visuals .note,.more{font-weight:700;font-size:14px}
-.gauge{margin-top:18px}
-.gauge .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
-.track{height:8px;border-radius:9px;background:color-mix(in srgb,var(--on) 22%,transparent);overflow:hidden}
-.track>div{height:100%;border-radius:9px;background:var(--on);transition:width .55s cubic-bezier(.22,1,.36,1)}
-#sugar-risk-note{font-size:13px;opacity:.9;margin-top:8px}
-#missing-data-cta{display:flex;margin-top:16px;background:#fff;color:#14171C;box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:14px;padding:10px 10px 10px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+#spoon-visuals .note,.more{font-weight:600;font-size:14px}
+.gauge{margin-top:14px}
+.gauge .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--ink2)}
+.track{height:7px;border-radius:9px;background:var(--pill);overflow:hidden}
+.track>div{height:100%;border-radius:9px;background:var(--bc,#2A8A57);transition:width .55s cubic-bezier(.22,1,.36,1)}
+#sugar-risk-note{font-size:14px;color:var(--mute);margin-top:8px}
+#missing-data-cta{display:flex;margin-top:14px;background:var(--amberbg);color:var(--amber);border-radius:14px;padding:10px 10px 10px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
 #no-data-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-#no-data-card .nd-badge{width:52px;height:52px;border-radius:16px;background:#FDF0CF;color:#7A5200;display:grid;place-items:center}
-#no-data-card h3{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#no-data-card .nd-badge{width:52px;height:52px;border-radius:16px;background:var(--amberbg);color:var(--amber);display:grid;place-items:center}
+#no-data-card h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
 #no-data-card p{font-size:14px;color:var(--mute);line-height:1.45;max-width:320px}
 #no-data-card .nd-actions{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:6px}
-#btn-missing-photo{background:var(--cta);color:var(--cta-on);padding:9px 14px;border-radius:10px;font-weight:800;font-size:13px}
-.body{margin-top:-30px;background:var(--chalk);border-radius:28px 28px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 32px);display:flex;flex-direction:column;gap:18px;flex:1}
-.sec h3{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
-.sizes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.sizes::-webkit-scrollbar{display:none}.sizes>*{flex:none}
-.size-pill{padding:9px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:14px}
-.size-pill.on{background:var(--cta);border-color:var(--cta);color:var(--cta-on)}
-#custom-size-input{width:84px;padding:9px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
-#custom-size-input:focus{outline:none;border-color:var(--ink)}
-#claim-box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tone);border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
+#btn-missing-photo{background:var(--cta);color:#fff;padding:9px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.body{background:var(--chalk);padding:4px 20px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;gap:0;flex:1}
+.body>*{padding:18px 0;border-bottom:1px solid var(--line)}
+.body>.hidden+*{}
+.body>#action-row,.body>#truth-foot,.body>#btn-open-details{border-bottom:0}
+.sec h3{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
+.sizes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.sizes::-webkit-scrollbar{display:none}.sizes>*{flex:none}
+.size-pill{padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+.size-pill.on{background:var(--cta);border-color:var(--cta);color:#fff;font-weight:600}
+#custom-size-input{width:88px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px}
+#custom-size-input:focus{outline:none;border-color:var(--cta)}
+#sec-size h3{font-size:15px;font-weight:600}
+#claim-box{font-size:15px;font-weight:400;line-height:1.45;color:var(--ink2);margin-bottom:14px}
 #claim-box .ic{display:none}
-#secondary-limit-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;flex-direction:column;gap:8px}
-#secondary-limit-box .tr{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
-#secondary-limit-box .track{background:var(--pill)}#secondary-limit-box .track>div{background:var(--amber)}
-#key-flags{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:700;background:#FBE6E3;color:#9B1C15;border:1.5px solid transparent}
-.chip.amber{background:#FDF0CF;color:#7A5200}.chip.ok{background:#DDF1E5;color:#0B6B3A}
-.chip i{font-style:normal;font-size:12px;opacity:.7}
+#secondary-limit-box{flex-direction:column;gap:8px}
+#secondary-limit-box .tr{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+#secondary-limit-box .track>div{background:#D98A0B}
+#key-flags{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}#key-flags::-webkit-scrollbar{display:none}
+.chip{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--redbg);color:var(--red);border:1.5px solid transparent;flex:none;white-space:nowrap}
+.chip.amber{background:var(--amberbg);color:var(--amber)}.chip.ok{background:var(--greenbg);color:var(--green)}
+.chip i{font-style:normal;font-size:13px;opacity:.8}
 .chip.sel{border-color:currentColor}
-#flag-explainer{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;flex-direction:column;gap:6px}
+#flag-explainer{margin-top:14px;background:var(--card2);border-radius:18px;padding:16px;flex-direction:column;gap:8px}
 #flag-explainer .h{display:flex;justify-content:space-between;align-items:center}
-#explainer-title{font-weight:800;font-size:16px}#explainer-meaning{font-size:15px}#explainer-overdose{font-size:14px;color:#9B1C15;font-weight:700}
-#btn-close-explainer{color:var(--mute);width:28px;height:28px}
-#btn-open-details{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--cta);color:var(--cta-on);border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px}
+#explainer-title{font-weight:700;font-size:17px}#explainer-meaning{font-size:14.5px;line-height:1.45}#explainer-overdose{font-size:14.5px;color:var(--red);font-weight:700;line-height:1.45}
+#btn-close-explainer{color:var(--ink);width:28px;height:28px}
+.ord{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ord b{display:none}
+.ord .i{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500;font-size:14.5px}
+#btn-open-details{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--cta);color:#fff;border-radius:999px;padding:17px 18px;font-weight:600;font-size:17px;margin-top:6px;box-shadow:0 6px 16px rgba(42,92,67,.22)}
+#btn-open-details:active{background:var(--cta-hv)}
+#action-row{padding-top:0}
+#action-row .btn.alt{background:var(--card2);color:var(--ink);border:0;box-shadow:none;font-size:16px;font-weight:600;padding:15px}
+.foot{font-size:12.5px;color:var(--mute);line-height:1.55;text-align:center}.foot a{color:inherit;text-decoration:underline}
+#truth-foot{padding-top:6px}
 
 /* sheets */
-.scrim{position:fixed;inset:0;z-index:50;background:#0009;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:min(100%,480px);max-height:90dvh;background:var(--chalk);border-radius:28px 28px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .25s cubic-bezier(.2,.8,.2,1)}
-.sheet.mid{border-radius:28px;margin:16px;max-height:none;padding:20px;gap:12px;align-self:center}
-.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 18px 12px}
-.sh h3{font-size:22px;font-weight:800;letter-spacing:-.02em}.sh p{font-size:13px;color:var(--mute)}
-.sb{padding:4px 18px calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(27,38,32,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(100%,480px);max-height:92dvh;background:var(--chalk);border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:var(--line);margin:8px auto 0;flex:none}
+.sh{display:flex;align-items:center;gap:10px;padding:10px 16px 12px;border-bottom:1px solid var(--line)}
+.sh .tt{flex:1;min-width:0}
+.sh h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.sh p{font-size:14px;color:var(--mute)}
+.sb{padding:16px 20px calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto;display:flex;flex-direction:column;gap:18px}
 .xbtn{width:38px;height:38px;border-radius:50%;background:var(--pill);display:grid;place-items:center;flex:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:9px}
-.card .hd{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
-.card .ct{border-top:1px solid var(--line2);padding-top:9px}
-.card .ct>div{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
-.card .ct p{font-size:13px;color:var(--mute);margin-top:2px}
-.tg{font-size:12px;font-weight:800;padding:3px 8px;border-radius:7px;background:#FDF0CF;color:#7A5200;white-space:nowrap}.tg.red{background:#FBE6E3;color:#9B1C15}.tg.ok{background:#DDF1E5;color:#0B6B3A}
-.ing{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ing b{font-size:14px;font-weight:700;display:block}.ing small{font-size:12px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#raw-meta{font-size:13px;color:var(--mute)}
-/* extras */
-#cmp-pill{top:calc(env(safe-area-inset-top) + 64px);z-index:19;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px;font-weight:700;font-size:14px;margin:0 18px;width:calc(min(100%,480px) - 36px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.bkbtn{width:36px;height:36px;display:grid;place-items:center;flex:none}.bkbtn .ic{width:24px;height:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:17px}
+.card .ct{border-top:1px solid var(--line);padding-top:10px}
+.card .ct>div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.card .ct p{font-size:14px;color:var(--ink2);margin-top:4px}
+.tg{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--amberbg);color:var(--amber);white-space:nowrap}.tg.red{background:var(--redbg);color:var(--red)}.tg.ok{background:var(--greenbg);color:var(--green)}
+.ing{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ing b{font-size:15.5px;font-weight:600;display:block;line-height:1.3}.ing small{font-size:13.5px;color:var(--mute);display:block;margin-top:2px}
+#raw-meta{font-size:14px;color:var(--ink2)}
+.al-h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;margin-bottom:10px}
+.al-h .ic{width:22px;height:22px}
+#allergy-strip .sg-row .sg{padding:8px 14px}
+.fp-row{display:flex;gap:8px}
+.fp{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500;display:inline-flex;gap:3px;white-space:nowrap}
+.fp.on{border-color:var(--cta);color:var(--cta);font-weight:600;background:color-mix(in srgb,var(--cta) 8%,transparent)}
+.dsec>.lbl{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+.ab-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.logo{object-fit:contain}
+.ab-top .logo{width:92px;height:92px;background:var(--card);border-radius:24px;padding:14px;box-shadow:0 6px 20px rgba(27,38,32,.1)}
+.ab-top b{font-size:36px;font-weight:800;letter-spacing:-.02em;margin-top:10px;line-height:1}
+.ab-top span{font-size:18px;color:var(--mute)}
+.ab-txt{font-size:18px;line-height:1.45;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ab-zero{display:flex;gap:12px;align-items:flex-start;font-size:15px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ab-zero i{width:11px;height:11px;border-radius:50%;background:var(--cta);margin-top:7px;flex:none}
+.ab-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font-size:19px;font-weight:600;padding:20px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.ab-row .ic{color:var(--mute)}
+.ab-foot{text-align:center;color:var(--mute);font-size:14px;line-height:1.7;padding-top:6px}
+.ab-foot .mk{letter-spacing:.14em;font-size:14px;margin-bottom:6px}
+.ab-foot .me{display:inline-flex;align-items:center;gap:8px;color:var(--cta);font-weight:700;font-size:21px;margin:4px 0 12px}
+.info-b{font-size:15px;line-height:1.55;color:var(--ink)}.info-b h4{font-size:16px;font-weight:700;margin:14px 0 4px}.info-b p+p{margin-top:8px}.info-b ul{padding-left:20px;margin-top:6px}.info-b li{margin-top:4px}
+.info-b .kv{display:flex;align-items:center;gap:8px;margin-top:8px}
+
+/* cmp */
+#cmp-pill{top:calc(env(safe-area-inset-top) + 68px);z-index:19;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;font-weight:600;font-size:14px;margin:0 20px;width:calc(min(100%,480px) - 40px);box-shadow:0 8px 24px rgba(27,38,32,.16)}
 #cmp-pill button{width:30px;height:30px;border-radius:50%;background:var(--pill);display:grid;place-items:center;flex:none}
-.qc.h{background:rgba(255,255,255,.26)}
-#claims-wrap{display:flex;flex-direction:column;gap:10px}
-.cl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:10px}
-.cl .k{font-size:12px;font-weight:700;color:var(--mute);display:block;margin-bottom:2px}
-.cl .front{font-size:17px;font-weight:800;letter-spacing:-.01em}
-.cl .real{font-size:15px;font-weight:700;border-left:4px solid var(--tone);padding-left:10px;line-height:1.3}
-.ord{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ord b{color:var(--mute)}
-.ord .i{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px}
-.wd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:3px}
-.wd b{font-size:15px;font-weight:800}.wd span{font-size:14px;color:var(--ink2)}
-#cmp-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-#cmp-box .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800;font-size:16px}
-#cmp-box .ch button{font-size:13px;font-weight:700;color:var(--mute);text-decoration:underline}
+#claims-wrap{display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;flex-direction:column;gap:10px}
+.cl .k{font-size:12.5px;font-weight:600;color:var(--mute);display:block;margin-bottom:2px}
+.cl .front{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.cl .real{font-size:15px;font-weight:600;border-left:3px solid var(--bc,#2A8A57);padding-left:10px;line-height:1.35}
+.wd{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wd b{font-size:15px;font-weight:700}.wd span{font-size:14px;color:var(--ink2)}
+#cmp-box{background:var(--card2);border-radius:18px;padding:14px;border-bottom:0}
+#cmp-box .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:16px}
+#cmp-box .ch button{font-size:13px;font-weight:600;color:var(--mute);text-decoration:underline}
 #cmp-box .g{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 10px;align-items:center;font-size:14px}
 #cmp-box .g b{font-size:13px}#cmp-box .g span{color:var(--mute);font-size:13px}
-#cmp-box .g i{font-style:normal;font-weight:800;font-size:15px}#cmp-box .g i.lo{color:var(--green)}
-/* language */
-.hr{display:flex;gap:8px;align-items:center}
-#btn-lang{padding:5px 9px}#lang-short{min-width:14px;text-align:center}
-.lang{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
-.lang .ln{display:flex;flex-direction:column;gap:2px}.lang b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25}.lang small{font-size:13px;color:var(--mute)}
-.lang .lc{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;flex:none}
-.lang[aria-checked=true]{border-color:var(--ink)}.lang[aria-checked=true] .lc{background:var(--cta);border-color:var(--cta);color:var(--cta-on)}
-/* Indic scripts: no negative tracking, roomier lines */
-[data-l=hi],[data-l=gu]{--f:'Bricolage Grotesque','Noto Sans Devanagari','Noto Sans Gujarati','Nirmala UI',system-ui,sans-serif}
+#cmp-box .g i{font-style:normal;font-weight:700;font-size:15px}#cmp-box .g i.lo{color:var(--green)}
+#half-data-box{background:var(--amberbg);color:var(--amber);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;line-height:1.4;border-bottom:0}
+
+/* language popover */
+#lang-modal{background:transparent;align-items:flex-start;padding-top:calc(env(safe-area-inset-top) + 66px)}
+#lang-modal .sheet{width:auto;max-width:calc(100% - 24px);border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 32px rgba(27,38,32,.18);animation:pop .16s ease-out;overflow:visible}
+#lang-modal .sheet::before,#lang-modal .sh{display:none}
+#lang-modal .sb{padding:5px;overflow:visible;gap:0}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+#lang-list{flex-direction:row!important;gap:2px!important}
+#lang-list .lang{width:auto;border:0;background:transparent;border-radius:999px;padding:9px 13px;gap:5px;display:flex;align-items:center}
+#lang-list .lang b{font-size:14.5px;font-weight:600;line-height:1.2}
+#lang-list .lang small{display:none}
+#lang-list .lang .lc{width:16px;height:16px;border:0;background:none;color:transparent}
+#lang-list .lang .lc .ic{width:15px;height:15px;stroke-width:2.6}
+#lang-list .lang[aria-checked=true]{background:var(--cta);color:#fff}
+#lang-list .lang[aria-checked=true] .lc{color:#fff}
+#lang-list .lang:not([aria-checked=true]) .lc{display:none}
+.lang{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.lang .ln{display:flex;flex-direction:column;gap:2px}.lang b{font-size:18px;font-weight:600}.lang small{font-size:13px;color:var(--mute)}
+[data-l=hi],[data-l=gu]{--f:'Inter','Noto Sans Devanagari','Noto Sans Gujarati','Nirmala UI',system-ui,sans-serif}
 [data-l=hi] *,[data-l=gu] *{letter-spacing:0!important}
 [data-l=hi] body,[data-l=gu] body{line-height:1.55}
 [data-l=hi] :is(h1,h2,h3,.big .u,#verdict-2word,#claim-box,.cl .front),[data-l=gu] :is(h1,h2,h3,.big .u,#verdict-2word,#claim-box,.cl .front){line-height:1.35}
-[data-l=hi] #sugar-spoons,[data-l=gu] #sugar-spoons{line-height:.9}
-#half-data-box{background:#FDF0CF;color:#5E4100;border:1.5px solid #E8A009;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;line-height:1.4}
-/* footer */
-.foot{font-size:12px;color:var(--mute);line-height:1.55}.foot a{color:inherit;text-decoration:underline}
+[data-l=hi] #sugar-spoons,[data-l=gu] #sugar-spoons{line-height:1.1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* True 0-pixel AMOLED Dark overrides */
-[data-theme=dark] #camera-viewport{background:radial-gradient(circle at 50% 34%,#12151C,#050608 78%);border-top:1px solid #22262F;box-shadow:0 -12px 36px rgba(0,0,0,.75)}
-[data-theme=dark] body:not([data-mode=scan]) .bar,[data-theme=dark] .bar{background:rgba(14,15,18,.88);border-color:rgba(255,255,255,.11);box-shadow:0 12px 36px rgba(0,0,0,.75)}
-[data-theme=dark] body:not([data-mode=scan]) .bar button,[data-theme=dark] .bar button{color:#8A939E}
-[data-theme=dark] body:not([data-mode=scan]) .bar button[aria-selected=true],[data-theme=dark] .bar button[aria-selected=true]{background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-[data-theme=dark] .chip,[data-theme=dark] .tg.red{background:rgba(214,50,43,.18);color:#FF8A82;border-color:rgba(255,138,130,.22)}
-[data-theme=dark] .chip.amber,[data-theme=dark] .tg{background:rgba(232,160,9,.18);color:#FFD166;border-color:rgba(255,209,102,.22)}
-[data-theme=dark] .chip.ok,[data-theme=dark] .tg.ok{background:rgba(17,140,79,.20);color:#5CE09E;border-color:rgba(92,224,158,.22)}
-[data-theme=dark] #half-data-box{background:rgba(232,160,9,.14);color:#FFD166;border-color:rgba(232,160,9,.45)}
-[data-theme=dark] #explainer-overdose{color:#FF8A82}
-[data-theme=dark] #no-data-card .nd-badge{background:rgba(232,160,9,.16);color:#FFD166}
-[data-theme=dark] .scrim{background:rgba(0,0,0,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-[data-theme=dark] .sheet{border-top:1px solid #1F232A}
-[data-theme=dark] #truth-sheet[data-tone=red] .hero{background:radial-gradient(circle at 82% 14%,rgba(255,138,120,.22),transparent 54%),linear-gradient(175deg,#D63029 0%,#A61B16 100%)}
-[data-theme=dark] #truth-sheet[data-tone=amber] .hero{background:radial-gradient(circle at 82% 14%,rgba(255,238,168,.32),transparent 54%),linear-gradient(175deg,#E59E0A 0%,#C27B00 100%)}
-[data-theme=dark] #truth-sheet[data-tone=green] .hero{background:radial-gradient(circle at 82% 14%,rgba(110,235,170,.20),transparent 54%),linear-gradient(175deg,#128D4F 0%,#096436 100%)}
-[data-theme=dark] #missing-data-cta{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-[data-theme=dark] .search-pill{box-shadow:0 4px 18px rgba(0,0,0,.45)}
-[data-theme=dark] .search-pill:focus-within{border-color:#4B5362;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+@media (max-width:350px){#lang-list .lang{padding:8px 9px}.upill button{padding:0 7px}}
+[data-theme=dark] .pack-art{background:linear-gradient(180deg,#26302A,#1E2622)}
+[data-theme=dark] .pack-art .tap{background:rgba(232,236,233,.94)}
+[data-theme=dark] .bar{box-shadow:0 8px 28px rgba(0,0,0,.5)}
+[data-theme=dark] #btn-theme{background:var(--card2)}
+[data-theme=dark] .scrim{background:rgba(0,0,0,.6)}
+[data-theme=dark] #product-thumb{background:#fff}
+#details-modal[data-f=care] .ing:has(.tg.ok){display:none}
+#details-modal[data-f=rules] :is(#dsec-ings,#dsec-raw){display:none}
+#details-modal[data-f=care] #dsec-raw{display:none}
+#sec-flags>h3{margin-bottom:8px}
 </style>
+
 </head>
 <body data-mode="scan">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -283,6 +325,14 @@ textarea.field{resize:none;font-size:15px}
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
  <symbol id="i-spoon" viewBox="0 0 24 30"><ellipse cx="12" cy="8" rx="5.5" ry="7" stroke="none"/><path d="M12 14v14"/></symbol>
+
+ <symbol id="i-logo" viewBox="0 0 48 48"><g fill="#1F4733"><rect x="7" y="11" width="2.6" height="27" rx=".6"/><rect x="11.4" y="11" width="1.6" height="27" rx=".6"/><rect x="14.8" y="11" width="2.6" height="27" rx=".6"/><rect x="19.2" y="11" width="1.6" height="21" rx=".6"/><rect x="7" y="40.5" width="2" height="2"/><rect x="11" y="40.5" width="2" height="2"/><rect x="15" y="40.5" width="2" height="2"/><rect x="19" y="40.5" width="2" height="2"/><rect x="29" y="40.5" width="2" height="2"/><rect x="33" y="40.5" width="2" height="2"/><rect x="37" y="40.5" width="2" height="2"/></g><path d="M23.5 36C22 22 29 11.5 41 9.5c1.5 13-4 24-17.5 26.5z" fill="#97C7A8" stroke="#1F5B3F" stroke-width="2" stroke-linejoin="round"/><path d="M26 33.5C29 25 33 18.5 38 13.5" fill="none" stroke="#1F5B3F" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="m8.2 10.9 7.6-3.8M8.2 13.1l7.6 3.8"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+ <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <div class="app">
@@ -290,11 +340,13 @@ textarea.field{resize:none;font-size:15px}
 <!-- ============ HOME ============ -->
 <main id="home-view">
   <header class="top fx">
-    <div class="brand"><span class="mark"><svg class="ic"><use href="#i-scan"/></svg></span>SAAF</div>
+    <div class="brand"><img class="logo" src="logo.png" alt="" /><div><b>SAAF</b><small>2-Second Food Truth</small></div></div>
     <div class="hr">
-      <button id="btn-theme" type="button" class="keybtn icon-only" aria-label="Theme" data-nolang-label><svg class="ic"><use id="theme-icon-use" href="#i-auto"/></svg></button>
-      <button id="btn-lang" type="button" class="keybtn" aria-label="Language" data-nolang-label><svg class="ic"><use href="#i-globe"/></svg><span id="lang-short" data-nolang>Aअ</span></button>
-      
+      <div class="upill">
+        <button id="btn-lang" type="button" aria-label="Language" data-nolang-label><svg class="ic"><use href="#i-globe"/></svg><span id="lang-short" data-nolang>EN</span></button>
+        <button id="btn-theme" type="button" aria-label="Theme" data-nolang-label><svg class="ic"><use id="theme-icon-use" href="#i-sun"/></svg></button>
+      </div>
+      <button id="btn-about" type="button" aria-label="About"><svg class="ic"><use href="#i-info"/></svg></button>
     </div>
   </header>
 
@@ -303,32 +355,37 @@ textarea.field{resize:none;font-size:15px}
   <!-- Mode 1: Live scan (camera opens on launch) -->
   <section id="panel-scan" class="flex">
     <div class="scan-top-hero">
-      <h1>2-Second Food Truth</h1>
-      <p>Barcode dikhao, sach 2 second mein.</p>
+      <h1>Check your food in 2 seconds</h1>
+      <p>Scan a barcode or type a product name</p>
     </div>
     <div id="camera-viewport">
       <video id="scanner-video" class="hidden" playsinline muted></video>
       <div class="shade"></div>
       <div class="frame"><i></i><i></i><i></i><i></i></div>
       <div id="camera-idle">
-        <b>Packet ka barcode scan karo</b>
-        <p>Barcode dikhao, sach 2 second mein.</p>
-        <div class="native-vf">
-          <div class="native-vf-box"></div>
-          <span>Barcode scan karne ke liye neeche dabao</span>
-        </div>
-        <div class="native-cam-controls">
-          <button id="btn-quick-search" type="button" class="cam-side-btn" aria-label="Naam ya code likho"><svg class="ic"><use href="#i-search"/></svg></button>
-          <button id="btn-start-cam" type="button" aria-label="Barcode scan karo"><svg class="ic"><use href="#i-scan"/></svg><span id="cam-btn-text">Camera chalu karo</span></button>
-          <button id="btn-quick-photo" type="button" class="cam-side-btn" aria-label="Packet ki photo lo"><svg class="ic"><use href="#i-photo"/></svg></button>
-        </div>
+        <div class="pack-art" id="pack-art"><svg class="pk" viewBox="0 0 260 210" aria-hidden="true"><path d="M72 4h116l16 34 20 154q1 12-11 12H47q-12 0-11-12L56 38z" fill="#ECE8DA" stroke="#CFC8B3" stroke-width="2"/><path d="M60 30h140M58 38h144" stroke="#D8D2BE" stroke-width="2"/><path d="M72 4h116" stroke="#CFC8B3" stroke-width="3"/></svg><div class="brk"><i></i><i></i><i></i><i></i></div><div class="tap"><div class="bc"></div><span>Tap to scan barcode</span></div></div>
+        <button id="btn-start-cam" type="button" aria-label="Barcode scan karo"><span id="cam-btn-text">Barcode scan karo</span><svg class="ic"><use href="#i-arrow"/></svg></button>
       </div>
-      <div id="camera-overlay" class="hidden"><div class="laser"></div><button id="btn-stop-live-cam" type="button" aria-label="Camera band karo" style="position:absolute;top:16px;right:16px;z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="camera-overlay" class="hidden"><div class="laser"></div><button id="btn-stop-live-cam" type="button" aria-label="Camera band karo" style="position:absolute;top:14px;right:14px;z-index:10;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <p class="hint" id="scan-hint">Barcode frame ke andar rakho</p>
       <div id="scan-busy" class="hidden">Sach nikal raha hoon…</div>
       <div id="cam-msg-box" class="hidden">
         <p id="cam-msg"></p>
         <button id="btn-fallback-photo" type="button" class="hidden">Packet ki photo lo</button>
+      </div>
+    </div>
+    <button id="food-alert" type="button">
+      <span class="ah"><svg class="ic"><use href="#i-alert"/></svg><span>Today's Food Alert</span></span>
+      <p id="alert-text"></p>
+      <span class="more"><span>Learn more</span><svg class="ic"><use href="#i-arrow"/></svg></span>
+    </button>
+    <div class="qg">
+      <h2>Quick Food Guides</h2>
+      <div class="pills">
+        <button type="button" class="gp" data-info="additives"><span class="em">💡</span><span>Additives &amp; INS numbers</span></button>
+        <button type="button" class="gp" data-info="sugar"><span class="em">🥄</span><span>Sugar spoons guide</span></button>
+        <button type="button" class="gp" data-info="salt"><span class="em">🧂</span><span>Salt/sodium limits</span></button>
+        <button type="button" class="gp" data-info="allergen"><span class="em">🚫</span><span>Allergen lookup</span></button>
       </div>
     </div>
   </section>
@@ -344,16 +401,18 @@ textarea.field{resize:none;font-size:15px}
       <div><label class="lbl" for="paste-sugar">Chini (g per 100)</label><input id="paste-sugar" type="number" inputmode="decimal" step="0.1" min="0" placeholder="14" class="field" /></div>
       <div><label class="lbl" for="paste-serving">Pack size (ml / g)</label><input id="paste-serving" type="number" inputmode="numeric" step="1" min="1" value="200" class="field" /></div>
     </div>
-    <button id="btn-analyze-paste" type="button" class="btn">Sach dikhao</button>
+    <button id="btn-analyze-paste" type="button" class="btn">Sach dikhao<svg class="ic"><use href="#i-arrow"/></svg></button>
   </section>
 
   <!-- Mode 3: Name / code -->
   <section id="panel-search" class="page hidden">
     <div><h2>Naam ya code likho</h2><p class="sub">Oreo, Frooti, Lays ya barcode number.</p></div>
     <div class="search-pill">
+      <svg class="ic"><use href="#i-search"/></svg>
       <input id="barcode-input" type="search" enterkeyhint="search" placeholder="Product ka naam" />
       <button id="btn-lookup-barcode" type="button" class="btn">Dhundo</button>
     </div>
+    <p class="foot" style="text-align:left;margin-top:-8px">Data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">© Open Food Facts contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noopener">ODbL</a>)</p>
     <div id="lookup-status" class="hidden"></div>
     <div id="search-skeleton" class="hidden" aria-hidden="true">
       <div class="skel-row"><div class="skel-box"></div><div class="skel-lines"><div class="skel-line"></div><div class="skel-line sm"></div></div></div>
@@ -361,7 +420,10 @@ textarea.field{resize:none;font-size:15px}
       <div class="skel-row"><div class="skel-box"></div><div class="skel-lines"><div class="skel-line"></div><div class="skel-line sm"></div></div></div>
     </div>
     <div id="search-results" class="hidden"></div>
-    <p class="foot">Data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">© Open Food Facts contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noopener">ODbL</a>)</p>
+    <div id="sugg-wrap"><h3 class="sec-h">Quick Suggestions</h3>
+      <div class="sg-row"><button class="sg" type="button" data-q="biscuits"><span>Biscuits</span></button><button class="sg" type="button" data-q="drinks"><span>Drinks</span></button><button class="sg" type="button" data-q="snacks"><span>Snacks</span></button><button class="sg" type="button" data-q="chocolates"><span>Chocolates</span></button><button class="sg" type="button" data-q="noodles"><span>Noodles</span></button></div>
+    </div>
+    <div id="recent-wrap" class="hidden"><div class="rs-h"><h3 class="sec-h">Recent Scans</h3><button id="btn-clear-recent" type="button">Clear all</button></div><div id="recent-list"></div></div>
   </section>
 
   <nav class="bar fx" aria-label="Mode">
@@ -373,23 +435,18 @@ textarea.field{resize:none;font-size:15px}
 
 <!-- ============ TRUTH SHEET ============ -->
 <section id="truth-sheet" class="hidden" data-tone="green">
-  <div class="hero">
-    <div class="hbar">
-      <button id="btn-back-home" type="button" class="round" aria-label="Dusra scan karo"><svg class="ic"><use href="#i-back"/></svg></button>
-      <span id="verdict-source"></span>
-      <button id="btn-toggle-unit" type="button"></button>
-    </div>
-    <span id="verdict-banner" style="display:none"></span><i id="verdict-dot" style="display:none"></i>
-    <span id="verdict-2word"></span>
+  <div class="tbar">
+    <button id="btn-back-home" type="button" class="round" aria-label="Dusra scan karo"><svg class="ic"><use href="#i-back"/></svg></button>
     <div class="phead">
       <img id="product-thumb" class="hidden" alt="" />
-      <div class="pmeta">
-        <h1 id="product-name"></h1>
-        <p id="product-brand"></p>
-      </div>
+      <div class="pmeta"><h1 id="product-name"></h1><p id="product-brand"></p></div>
     </div>
+    <span id="verdict-2word"></span>
+  </div>
+  <div class="hero">
+    <div class="srcrow"><span id="verdict-source"></span><button id="btn-toggle-unit" type="button"></button></div>
+    <span id="verdict-banner" style="display:none"></span><i id="verdict-dot" style="display:none"></i>
     <div id="mexico-stamps-wrap" class="hidden"></div>
-
     <div class="big">
       <span id="sugar-spoons"></span>
       <span class="u">Chammach<small>chini <span id="sugar-basis"></span></small></span>
@@ -397,7 +454,6 @@ textarea.field{resize:none;font-size:15px}
     </div>
     <div id="spoon-visuals"></div>
     <div id="missing-data-cta" class="hidden"><span>Database mein nutrition data nahi hai.</span><span style="display:flex;gap:6px;align-items:center"><a id="btn-off-add" class="hidden" href="#" target="_blank" rel="noopener" style="font-size:12px;color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap">OFF par bharo</a><button id="btn-missing-photo" type="button">Photo lo</button></span></div>
-
     <div class="gauge">
       <div class="t"><span>Din ki limit: 6 chammach</span><span id="sugar-limit-pct"></span></div>
       <div class="track"><div id="sugar-limit-bar"></div></div>
@@ -429,19 +485,19 @@ textarea.field{resize:none;font-size:15px}
       </div>
     </div>
 
-    <div id="claims-wrap" class="hidden"></div>
-    <div id="claim-box"><svg class="ic"><use href="#i-next"/></svg><p id="claim-reality"></p></div>
-
-    <div class="sec hidden" id="sec-order"><h3>Label mein sabse zyada kya hai (pehle se aakhir)</h3><div id="order-line" class="ord"></div></div>
-    <div class="sec hidden" id="sec-sugarnames"><h3 id="sugarnames-title"></h3><div id="sugarnames" class="ord"></div></div>
 
     <div id="secondary-limit-box" class="hidden">
       <div class="tr"><span id="sec-limit-title"></span><span id="sec-limit-pct"></span></div>
       <div class="track"><div id="sec-limit-bar"></div></div>
     </div>
+    <div id="claims-wrap" class="hidden"></div>
+    
+
+
 
     <div class="sec" id="sec-flags">
       <h3>Dhyan dene wali cheezein</h3>
+      <div id="claim-box"><svg class="ic"><use href="#i-next"/></svg><p id="claim-reality"></p></div>
       <div id="key-flags"></div>
       <div id="flag-explainer" class="hidden">
         <div class="h"><span id="explainer-title"></span><button id="btn-close-explainer" type="button" aria-label="Band karo"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -450,18 +506,17 @@ textarea.field{resize:none;font-size:15px}
       </div>
     </div>
 
+    <div class="sec hidden" id="sec-order"><h3>Ingredients (zyada se kam)</h3><div id="order-line" class="ord"></div></div>
+    <div class="sec hidden" id="sec-sugarnames"><h3 id="sugarnames-title"></h3><div id="sugarnames" class="ord"></div></div>
     <div class="sec hidden" id="sec-words"><h3>Naam ka matlab</h3><div id="words-list" style="display:flex;flex-direction:column;gap:8px"></div></div>
-    <button id="btn-open-details" type="button"><span>Poori detail aur desh-wise ban</span><svg class="ic"><use href="#i-next"/></svg></button>
+    <button id="btn-open-details" type="button"><span>Poori detail aur desh-wise ban</span><svg class="ic"><use href="#i-arrow"/></svg></button>
 
     <div class="row" id="action-row">
-      <button id="btn-share" type="button" class="btn alt" style="border-style:solid">Share karo</button>
-      <button id="btn-compare" type="button" class="btn alt" style="border-style:solid">Tulna karo</button>
+      <button id="btn-share" type="button" class="btn alt"><svg class="ic"><use href="#i-share"/></svg>Share karo</button>
+      <button id="btn-compare" type="button" class="btn alt"><svg class="ic"><use href="#i-swap"/></svg>Tulna karo</button>
     </div>
 
-    <p class="foot" id="truth-foot">Pack ke label aur Open Food Facts ke data ke hisaab se. Ye doctor ki salah nahi hai.
-      Data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">© Open Food Facts contributors</a>
-      (<a href="https://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noopener">ODbL</a>).
-      <a id="btn-report" href="#">Kuch galat lage to batao</a></p>
+    <p class="foot" id="truth-foot"><span>Ye doctor ki salah nahi hai.</span><br>Data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> &amp; USDA FoodData contributors • <a id="btn-report" href="#">Kuch galat lage to batao</a></p>
   </div>
 </section>
 </div>
@@ -485,20 +540,46 @@ textarea.field{resize:none;font-size:15px}
 </div>
 
 <!-- ============ DETAILS ============ -->
-<div id="details-modal" class="scrim hidden">
+<div id="details-modal" class="scrim hidden" data-f="all">
   <div class="sheet">
-    <div class="sh"><div><h3>Poora sach</h3><p id="modal-subtitle"></p></div>
+    <div class="sh"><button id="btn-back-details" type="button" class="bkbtn" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="tt"><h3>Poora sach</h3><p id="modal-subtitle"></p></div>
       <button id="btn-close-details" type="button" class="xbtn" aria-label="Band karo"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="sb">
-      <div><div class="lbl">Kis desh mein kya rule hai</div><div id="country-rules-list" style="display:flex;flex-direction:column;gap:10px"></div></div>
-      <div><div class="lbl">Ingredients, aam bhasha mein</div><div id="ingredients-list" style="display:flex;flex-direction:column;gap:8px"></div></div>
-      <div><div class="lbl">Pack ka reference</div><p id="raw-meta"></p></div>
-      <p class="foot">Desh-wise rules ke source: EU ki food-safety body (EFSA), US FDA, California aur FSSAI ke official pages. Rules badalte rehte hain. Ye doctor ki salah nahi hai. Data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">© Open Food Facts contributors</a>.</p>
+      <div id="allergy-strip"><div class="al-h"><svg class="ic"><use href="#i-alert"/></svg><span>Who should avoid / Allergy alerts</span></div><div class="sg-row" id="allergy-chips"></div></div>
+      <div class="fp-row" id="filter-row"><button type="button" class="fp on" data-f="all"><span>All</span><span data-nolang id="fc-all"></span></button><button type="button" class="fp" data-f="care"><span>Dhyan se</span><span data-nolang id="fc-care"></span></button><button type="button" class="fp" data-f="rules"><span>Desh ke rules</span><span data-nolang id="fc-rules"></span></button></div>
+      <div class="dsec" id="dsec-rules"><div class="lbl">Kis desh mein kya rule hai</div><div id="country-rules-list" style="display:flex;flex-direction:column;gap:12px"></div></div>
+      <div class="dsec" id="dsec-ings"><div class="lbl">Ingredients, aam bhasha mein</div><div id="ingredients-list" style="display:flex;flex-direction:column;gap:10px"></div></div>
+      <div class="dsec" id="dsec-raw"><div class="lbl">Pack ka reference</div><div class="card"><p id="raw-meta"></p></div></div>
+      <p class="foot" style="text-align:left">Desh-wise rules ke source: EU ki food-safety body (EFSA), US FDA, California aur FSSAI ke official pages. Rules badalte rehte hain. Ye doctor ki salah nahi hai. Data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">© Open Food Facts contributors</a>.</p>
     </div>
   </div>
 </div>
 
+<!-- ============ ABOUT ============ -->
+<div id="about-modal" class="scrim hidden">
+  <div class="sheet" style="height:94dvh">
+    <div class="sh"><button id="btn-close-about" type="button" class="bkbtn" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="tt"><h3>About</h3></div></div>
+    <div class="sb">
+      <div class="ab-top"><img class="logo" src="logo.png" alt="" /><b>SAAF</b><span>2-Second Food Truth</span></div>
+      <p class="ab-txt">SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds.</p>
+      <div class="ab-zero"><i></i><span>Zero Login Required — no account needed, and your scan history stays on your device.</span></div>
+      <div>
+        <button class="ab-row" type="button" data-info="badge"><span>How SAAF Works &amp; Badge Guide</span><svg class="ic"><use href="#i-next"/></svg></button>
+        <button class="ab-row" type="button" data-info="privacy"><span>Privacy Policy</span><svg class="ic"><use href="#i-next"/></svg></button>
+        <button class="ab-row" type="button" data-info="terms"><span>Terms &amp; Conditions</span><svg class="ic"><use href="#i-next"/></svg></button>
+        <button class="ab-row" type="button" data-info="sources"><span>Data Sources &amp; Legal (Open Food Facts, USDA, FSSAI)</span><svg class="ic"><use href="#i-next"/></svg></button>
+      </div>
+      <div class="ab-foot"><div class="mk" data-nolang>MADE WITH ❤️ BY</div><a class="me" data-nolang href="https://github.com/ridhanbholakiya198-code" target="_blank" rel="noopener"><svg class="ic" style="width:24px;height:24px"><use href="#i-github"/></svg>Ridhan</a><div data-nolang>© 2026 SAAF · All Rights Reserved<br>SAAF • Build 1.1.0</div></div>
+    </div>
+  </div>
+</div>
 
+<div id="info-modal" class="scrim hidden" style="z-index:60">
+  <div class="sheet">
+    <div class="sh"><button id="btn-back-info" type="button" class="bkbtn" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="tt"><h3 id="info-title"></h3></div><button id="btn-close-info" type="button" class="xbtn" aria-label="Band karo"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="sb"><div id="info-body" class="info-b"></div></div>
+  </div>
+</div>
 
   <script>
     // =========================================================================
@@ -1325,10 +1406,14 @@ textarea.field{resize:none;font-size:15px}
         }
       }
 
+      const lvKey = isSugarMissing ? 'na' : spoons >= 3 ? 'hi' : spoons >= 1.5 ? 'mid' : 'lo';
+      levelTag.dataset.lv = lvKey;
       const spoonVis = document.getElementById('spoon-visuals');
+      spoonVis.dataset.lv = lvKey;
       spoonVis.innerHTML = '';
       const sugarPctEl = document.getElementById('sugar-limit-pct');
       const sugarBarEl = document.getElementById('sugar-limit-bar');
+      sugarBarEl.dataset.lv = lvKey;
 
       const riskNoteEl = document.getElementById('sugar-risk-note');
       if (isSugarMissing) {
@@ -1442,7 +1527,8 @@ textarea.field{resize:none;font-size:15px}
       document.getElementById('claim-reality').textContent = trickText || baseClaim || autoSummary || p.claimVsReality || 'Ingredients decoded. Tap below for country rules.';
     }
 
-    function renderDetailsModal() {
+    function renderDetailsModal() { renderDetailsModalBase(); decorateDetails(); }
+    function renderDetailsModalBase() {
       const p = state.currentProduct;
       if (!p) return;
 
@@ -1518,7 +1604,7 @@ textarea.field{resize:none;font-size:15px}
       });
       window.scrollTo(0, 0);
       if (tab !== 'scan') stopCamera(); else autoStartCamera();
-      if (tab === 'search') setTimeout(() => document.getElementById('barcode-input').focus(), 60);
+      if (tab === 'search') { try { renderRecent(); } catch (e) {} }
     }
 
     document.getElementById('tab-scan').addEventListener('click', () => switchTab('scan'));
@@ -1995,7 +2081,7 @@ textarea.field{resize:none;font-size:15px}
       const ord = $('order-line'); ord.innerHTML = '';
       tokens.slice(0, 3).forEach((t, i) => {
         if (i) { const b = document.createElement('b'); b.textContent = '›'; ord.appendChild(b); }
-        const s = document.createElement('span'); s.className = 'i'; s.textContent = cleanTok(t).slice(0, 30); ord.appendChild(s);
+        const s = document.createElement('span'); s.className = 'i'; s.textContent = (i + 1) + '. ' + cleanTok(t).slice(0, 30); ord.appendChild(s);
       });
       $('sec-order').classList.toggle('hidden', tokens.length === 0);
 
@@ -2120,16 +2206,104 @@ textarea.field{resize:none;font-size:15px}
         localStorage.setItem(HKEY, JSON.stringify(list.slice(0, 12)));
       } catch {}
     }
-    function renderHistoryStrip() {}
+    function renderHistoryStrip() { try { renderRecent(); } catch (e) {} }
+
+    // ================= SAAF Organic Apothecary UI =================
+    const SAAF_ALERTS = [
+      { t: "Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar.", h: "<p><b>Maltodextrin</b> is a starch-derived carbohydrate used as a filler and thickener in snacks, drinks and instant foods.</p><p>It has a high glycaemic index, so it can raise blood sugar quickly even when the label does not count it as “sugar”. People managing diabetes should be extra careful.</p><p>SAAF lists it under <b>hidden sugars</b> whenever it appears on a label.</p>" },
+      { t: "Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks.", h: "<p><b>INS 102</b> (tartrazine) is a synthetic yellow colour. <b>INS 150d</b> is sulphite-ammonia caramel colour used in colas and sauces.</p><p>Both are permitted in India within limits, but some countries require warnings or restrict them. Sensitive people may react to tartrazine.</p><p>Open <b>The full truth &amp; rules</b> on any product to see country-wise limits.</p>" },
+      { t: "Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol.", h: "<p><b>Palm oil</b> is roughly half saturated fat. A diet high in saturated fat can raise LDL (“bad”) cholesterol.</p><p>It is allowed by FSSAI and widely used in biscuits, chips and noodles. Occasional use is fine — it adds up when you eat such snacks daily.</p>" }
+    ];
+    const SAAF_INFO = {
+      badge: { t: "How SAAF Works & Badge Guide", h: "<p>Scan a barcode, search a name, or photograph the ingredient list. SAAF reads the label, matches it with open food data and local rules, and shows the result in about two seconds.</p><h4>Spoon metric</h4><p><b>1 Spoon = 4 g sugar.</b> SAAF uses <b>6 spoons a day</b> as the daily limit for added sugar (about 25 g, in line with WHO guidance).</p><h4>Badges</h4><ul><li><b>Safe</b> — no sugar, additive or processing flags found.</li><li><b>Moderate / Watch additives</b> — ultra-processed, or amber additive/oil flags.</li><li><b>Be Careful</b> — 3 or more spoons per serving (or 2.5 per 100 g), or a restricted additive.</li></ul><h4>Country rules</h4><p>Additives are checked against FSSAI (India), EFSA (EU), US FDA and California Prop 65.</p><p>SAAF is informational and is not medical advice.</p>" },
+      privacy: { t: "Privacy Policy", h: "<p><b>No account, no login.</b> SAAF does not ask for your name, phone number or email.</p><h4>Stored on your device</h4><p>Scan history, cached products, language and theme are saved only on your phone. “Clear all” removes your history.</p><h4>Camera &amp; photos</h4><p>The camera is used only to scan barcodes and read ingredient text. Barcode scanning and text recognition run on your device with Google ML Kit; your photos are not uploaded by SAAF.</p><h4>Network requests</h4><p>To find a product, SAAF sends the barcode or search words you entered to Open Food Facts, and where needed to USDA FoodData Central or a web search (DuckDuckGo) for missing data. These services receive your IP address like any website. No advertising or analytics trackers are included.</p><h4>Reporting an issue</h4><p>“Report issue” opens your email app with the product name and barcode pre-filled; nothing is sent unless you send it.</p>" },
+      terms: { t: "Terms & Conditions", h: "<p>By using SAAF you agree to these terms.</p><ul><li>SAAF is an <b>informational tool</b>. It is not medical, dietary or legal advice. Talk to a doctor or dietitian for health decisions, allergies or medical conditions.</li><li>Product data comes from open, community-edited sources and may be incomplete or out of date. Always check the physical pack, especially for allergens.</li><li>Rules and limits differ by country and change over time.</li><li>The app is provided “as is”, without warranty. The developer is not liable for decisions made using the app.</li><li>Open Food Facts data is © its contributors under the Open Database Licence (ODbL).</li></ul>" },
+      sources: { t: "Data Sources & Legal", h: "<ul><li><b>Open Food Facts</b> — product names, images, nutrition and ingredients. © Open Food Facts contributors, ODbL. <i>world.openfoodfacts.org</i></li><li><b>USDA FoodData Central</b> — fallback nutrition data for generic and branded foods.</li><li><b>FSSAI</b> (India), <b>EFSA</b> (EU), <b>US FDA</b> and <b>California Prop 65 (OEHHA)</b> — official pages used for additive rules and limits.</li><li><b>Google ML Kit</b> — on-device barcode scanning and text recognition.</li></ul><p>Rules change over time. SAAF is not affiliated with any of these organisations. This is not medical advice.</p>" },
+      additives: { t: "Additives & INS numbers", h: "<p><b>INS numbers</b> are international codes for food additives (called E-numbers in Europe). They appear in brackets on labels.</p><ul><li><b>INS 102</b> — tartrazine (yellow colour)</li><li><b>INS 150d</b> — caramel colour IV</li><li><b>INS 508 / 412</b> — potassium chloride / guar gum</li><li><b>INS 621</b> — MSG (flavour enhancer)</li><li><b>INS 635</b> — flavour enhancer</li></ul><p>SAAF flags additives that are restricted, need warnings or are worth watching in India, the EU, the US or California.</p>" },
+      sugar: { t: "Sugar spoons guide", h: "<p><b>1 spoon = 4 g of sugar</b> (one level teaspoon).</p><p>SAAF counts <b>6 spoons (about 25 g) a day</b> as the daily limit for added sugar. A 250 ml sweet drink can use most of it in one go.</p><h4>Hidden names for sugar</h4><p>Maltodextrin, dextrose, glucose syrup, high-fructose corn syrup, invert sugar, fruit juice concentrate, jaggery and honey all count as sugar.</p>" },
+      salt: { t: "Salt/sodium limits", h: "<p>Health guidance suggests keeping sodium <b>under 2,000 mg a day</b> — about <b>1 teaspoon (5 g) of salt</b>.</p><p>Labels list sodium, not salt. <b>Salt = sodium × 2.5.</b> Chips, noodles, namkeen and instant soups can use a third of the day's limit in one pack.</p><p>Too much sodium over time can raise blood pressure.</p>" },
+      allergen: { t: "Allergen lookup", h: "<p>On the <b>The full truth &amp; rules</b> screen, SAAF reads the ingredient list and highlights common allergens: <b>gluten/wheat, peanut, tree nuts, soy, milk, egg, mustard, sesame and fish/shellfish</b>.</p><p>This works only from the ingredients that were found. “May contain” warnings and cross-contact are not always listed — <b>always check the physical pack</b> if you have an allergy.</p>" }
+    };
+    const SAAF_ALLERGENS = [
+      { n: 'Gluten / Wheat allergy', re: /wheat|gluten|maida|atta\b|semolina|\brava\b|\bsuji\b|barley|\brye\b/i },
+      { n: 'Peanut allergy', re: /peanut|groundnut/i },
+      { n: 'Tree nuts', re: /almond|cashew|walnut|hazelnut|pistachio|pecan|tree nut/i },
+      { n: 'Soy', re: /\bsoy|soya/i },
+      { n: 'Milk', re: /\bmilk|whey|casein|lactose|\bbutter|\bghee|cream|cheese|\bcurd|dairy/i },
+      { n: 'Egg', re: /\begg|albumen|mayonnaise/i },
+      { n: 'Mustard', re: /mustard|sarson/i },
+      { n: 'Sesame', re: /sesame|gingelly|\btil\b/i },
+      { n: 'Fish / Shellfish', re: /\bfish|prawn|shrimp|crab|anchov/i }
+    ];
+    function openInfo(key) {
+      const d = SAAF_INFO[key]; if (!d) return;
+      $('info-title').textContent = d.t; $('info-body').innerHTML = d.h;
+      $('info-modal').classList.remove('hidden');
+      $('info-body').parentNode.scrollTop = 0;
+    }
+    function renderRecent() {
+      const box = $('recent-list'); if (!box) return;
+      const list = loadHist(); box.innerHTML = '';
+      $('recent-wrap').classList.toggle('hidden', !list.length);
+      list.forEach(h => {
+        const r = h.raw || {}; if (!r.name) return;
+        const tone = h.tone === 'red' ? 'red' : h.tone === 'amber' ? 'amber' : 'green';
+        const lab = tone === 'red' ? 'Be Careful' : tone === 'amber' ? 'Moderate' : 'Safe';
+        const cls = tone === 'red' ? 'red' : tone === 'amber' ? '' : 'ok';
+        const img = r.imageUrl ? `<img class="th" src="${esc(r.imageUrl)}" alt="" loading="lazy" onerror="this.remove()" />` : `<span class="th"><svg class="ic"><use href="#i-scan"/></svg></span>`;
+        const sp = h.miss ? '' : `<small><span data-nolang>${(Math.round(Number(h.spoons || 0) * 10) / 10)}</span> <span>Spoons sugar</span></small>`;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'rrow';
+        b.innerHTML = `${img}<div class="mt"><b>${esc(r.name)}</b>${sp}</div><span class="tg ${cls}">${lab}</span>`;
+        b.addEventListener('click', () => { openTruthSheet(evaluateProduct(r)); });
+        box.appendChild(b);
+      });
+    }
+    function decorateDetails() {
+      const p = state.currentProduct; if (!p) return;
+      const dm = $('details-modal'); dm.dataset.f = 'all';
+      dm.querySelectorAll('.fp').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
+      const txt = String(p.ingredientsText || '');
+      const chips = $('allergy-chips'); chips.innerHTML = '';
+      const found = p.ingMissing ? [] : SAAF_ALLERGENS.filter(a => a.re.test(txt));
+      if (found.length) found.forEach(a => { const s = document.createElement('span'); s.className = 'sg'; s.setAttribute('data-nolang', ''); s.textContent = a.n; chips.appendChild(s); });
+      else { const s = document.createElement('span'); s.style.cssText = 'font-size:14px;color:var(--mute)'; s.textContent = p.ingMissing ? 'Ingredients nahi mile — pack check karo' : 'Label mein koi common allergen nahi mila'; chips.appendChild(s); }
+      const rules = (p.matchedRules || []).length;
+      const ings = p.ingMissing ? 0 : $('ingredients-list').querySelectorAll('.ing').length;
+      const care = rules + (p.ingMissing ? 0 : $('ingredients-list').querySelectorAll('.ing .tg:not(.ok)').length);
+      $('fc-all').textContent = ' (' + (rules + ings) + ')'; $('fc-care').textContent = ' (' + care + ')'; $('fc-rules').textContent = ' (' + rules + ')';
+    }
+    function initSaafUI() {
+      const ai = Math.floor(Date.now() / 864e5) % SAAF_ALERTS.length;
+      $('alert-text').textContent = SAAF_ALERTS[ai].t;
+      SAAF_INFO.alert = { t: "Today's Food Alert", h: SAAF_ALERTS[ai].h };
+      $('food-alert').addEventListener('click', () => openInfo('alert'));
+      document.querySelectorAll('[data-info]').forEach(b => b.addEventListener('click', () => openInfo(b.dataset.info)));
+      $('pack-art').addEventListener('click', () => $('btn-start-cam').click());
+      $('btn-about').addEventListener('click', () => $('about-modal').classList.remove('hidden'));
+      $('btn-close-about').addEventListener('click', () => $('about-modal').classList.add('hidden'));
+      $('about-modal').addEventListener('click', (e) => { if (e.target === $('about-modal')) $('about-modal').classList.add('hidden'); });
+      const ci = () => $('info-modal').classList.add('hidden');
+      $('btn-close-info').addEventListener('click', ci); $('btn-back-info').addEventListener('click', ci);
+      $('info-modal').addEventListener('click', (e) => { if (e.target === $('info-modal')) ci(); });
+      $('btn-back-details').addEventListener('click', () => $('btn-close-details').click());
+      document.querySelectorAll('#filter-row .fp').forEach(b => b.addEventListener('click', () => {
+        $('details-modal').dataset.f = b.dataset.f;
+        document.querySelectorAll('#filter-row .fp').forEach(x => x.classList.toggle('on', x === b));
+      }));
+      document.querySelectorAll('.sg[data-q]').forEach(b => b.addEventListener('click', () => { $('barcode-input').value = b.dataset.q; $('btn-lookup-barcode').click(); }));
+      $('btn-clear-recent').addEventListener('click', () => { try { localStorage.removeItem(HKEY); } catch {} renderRecent(); });
+      renderRecent();
+    }
 
     function initExtras() {
+      initSaafUI();
       $('btn-share').addEventListener('click', shareCard);
       $('btn-compare').addEventListener('click', () => { state.compare = state.currentProduct; backToHome(); });
       $('btn-cmp-clear').addEventListener('click', () => { state.compare = null; updateCmpPill(); });
       renderHistoryStrip(); updateCmpPill();
     }
 
-    const I18N_TABLE = [["2-Second Food Truth", "2-सेकंड में खाने का सच", "2-સેકન્ડમાં ખોરાકનું સાચું", "2-Second Food Truth"], ["Barcode scan karne ke liye neeche dabao", "बारकोड स्कैन करने के लिए नीचे दबाएँ", "બારકોડ સ્કેન કરવા નીચે દબાવો", "Tap below to scan a barcode"], ["Is product ka data nahi mila", "इस प्रोडक्ट का डेटा नहीं मिला", "આ પ્રોડક્ટનો ડેટા મળ્યો નથી", "Data not found for this product"], ["Database aur web par nutrition ya ingredients nahi mile. Peeche ke label ki photo lo ya text paste karo.", "डेटाबेस और वेब पर पोषण या ingredients नहीं मिले। पीछे के लेबल की फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ડેટાબેઝ અને વેબ પર પોષણ કે ingredients મળ્યા નથી. પાછળના લેબલનો ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Nutrition and ingredients weren't found in the database or on the web. Take a photo of the back label or paste the text."], ["Ingredients paste karo", "Ingredients पेस्ट करें", "Ingredients પેસ્ટ કરો", "Paste ingredients"], ["Similar pack se (Open Food Facts)", "मिलते-जुलते पैक से (Open Food Facts)", "મળતા આવતા પેકમાંથી (Open Food Facts)", "From similar pack (Open Food Facts)"], ["OFF back-photo OCR se", "OFF बैक-फ़ोटो OCR से", "OFF બેક-ફોટો OCR થી", "From OFF back-photo OCR"], ["Web snippet se (verify karo)", "वेब स्निपेट से (जाँच लें)", "વેબ સ્નિપેટમાંથી (ચકાસી લો)", "From web snippet (please verify)"], ["USDA FoodData se (verify karo)", "USDA FoodData से (जाँच लें)", "USDA FoodData માંથી (ચકાસી લો)", "From USDA FoodData (please verify)"], ["Camera permission allow karo ya neeche text paste karo.", "कैमरा अनुमति दें या नीचे टेक्स्ट पेस्ट करें।", "કેમેરાની પરવાનગી આપો અથવા નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Allow camera permission or paste the text below."], ["Packet ka barcode scan karo", "पैकेट का बारकोड स्कैन करें", "પેકેટનો બારકોડ સ્કેન કરો", "Scan the pack's barcode"], ["Barcode scan karo", "बारकोड स्कैन करें", "બારકોડ સ્કેન કરો", "Scan barcode"], ["Packet padh raha hoon (offline)…", "पैकेट पढ़ रहा हूँ (ऑफ़लाइन)…", "પેકેટ વાંચી રહ્યો છું (ઑફલાઇન)…", "Reading the pack (offline)…"], ["Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.", "फ़ोटो से टेक्स्ट नहीं पढ़ पाया। दोबारा साफ़ फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ફોટોમાંથી ટેક્સ્ટ વાંચી ન શક્યો. ફરી સ્પષ્ટ ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Couldn't read text from the photo. Take a clearer photo or paste the text."], ["Photo se label padhna sirf Android app mein chalta hai. Neeche text paste karo.", "फ़ोटो से लेबल पढ़ना सिर्फ़ Android ऐप में चलता है। नीचे टेक्स्ट पेस्ट करें।", "ફોટોથી લેબલ વાંચવું ફક્ત Android ઍપમાં ચાલે છે. નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Reading a label from a photo works only in the Android app. Paste the text below."], ["Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.", "फ़ोन पर ही ML Kit OCR से पढ़ा गया; नियम लोकल इंजन ने जाँचे।", "ફોન પર જ ML Kit OCR થી વંચાયું; નિયમો લોકલ એન્જિને તપાસ્યા.", "Read on the phone with ML Kit OCR; rules were checked by the local engine."], ["Scanner nahi khul paya. Naam/Code ya Photo tab use karo.", "स्कैनर नहीं खुल पाया। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "સ્કેનર ખુલી ન શક્યું. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Couldn't open the scanner. Use the Name / Code or Photo tab."], ["Scanner module download ho raha hai. Thodi der baad dobara dabao.", "स्कैनर मॉड्यूल डाउनलोड हो रहा है। थोड़ी देर बाद दोबारा दबाएँ।", "સ્કેનર મૉડ્યુલ ડાઉનલોડ થઈ રહ્યું છે. થોડી વાર પછી ફરી દબાવો.", "The scanner module is downloading. Try again in a moment."], ["Web se ingredients dhundh raha hoon…", "वेब से ingredients ढूँढ रहा हूँ…", "વેબ પરથી ingredients શોધી રહ્યો છું…", "Looking up ingredients on the web…"], ["Web search se (verify karo)", "वेब सर्च से (जाँच लें)", "વેબ સર્ચથી (ચકાસી લો)", "From web search (please verify)"], ["Open Food Facts mein poora data nahi tha; public web page se mila. Pack ke label se match karke dekho.", "Open Food Facts में पूरा डेटा नहीं था; सार्वजनिक वेब पेज से मिला। पैक के लेबल से मिलाकर देखें।", "Open Food Facts માં પૂરો ડેટા નહોતો; જાહેર વેબ પેજ પરથી મળ્યો. પેકના લેબલ સાથે મેળવીને જુઓ.", "Open Food Facts didn't have full data; this came from a public web page. Match it against the pack label."], ["Half data mila: sirf Nutrition mila. Ingredients bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ पोषण (Nutrition) मिला। Ingredients भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત પોષણ (Nutrition) મળ્યું. Ingredients પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Nutrition found. Scan/paste the Ingredients too."], ["Half data mila: sirf Ingredients mile. Nutrition table (chini/namak) bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ Ingredients मिले। Nutrition टेबल (चीनी/नमक) भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત Ingredients મળ્યા. Nutrition ટેબલ (ખાંડ/મીઠું) પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Ingredients found. Scan/paste the Nutrition table (sugar/salt) too."], ["Camera allow karo", "कैमरा चालू करने दें", "કેમેરાની પરવાનગી આપો", "Allow camera"], ["Barcode dikhao, sach 2 second mein.", "बारकोड दिखाइए, सच 2 सेकंड में।", "બારકોડ બતાવો, સાચું 2 સેકન્ડમાં.", "Show the barcode, get the truth in 2 seconds."], ["Camera chalu karo", "कैमरा चालू करें", "કેમેરા ચાલુ કરો", "Start camera"], ["Camera band karo", "कैमरा बंद करें", "કેમેરા બંધ કરો", "Stop camera"], ["Barcode frame ke andar rakho", "बारकोड फ्रेम के अंदर रखें", "બારકોડ ફ્રેમની અંદર રાખો", "Keep the barcode inside the frame"], ["Sach nikal raha hoon…", "सच निकाल रहा हूँ…", "સાચું શોધી રહ્યો છું…", "Finding the truth…"], ["Turant dekho", "तुरंत देखें", "તરત જુઓ", "Quick check"], ["Pichhle dekhe aur turant dekho", "पिछले देखे और तुरंत देखें", "પહેલાં જોયેલા અને તરત જુઓ", "Recent and quick check"], ["Scan", "स्कैन", "સ્કેન", "Scan"], ["Naam / Code", "नाम / कोड", "નામ / કોડ", "Name / Code"], ["Photo", "फ़ोटो", "ફોટો", "Photo"], ["Photo lo ya likh do", "फ़ोटो लें या लिख दें", "ફોટો લો અથવા લખી દો", "Take a photo or type it"], ["Packet ke peeche ki photo ya ingredients paste karo.", "पैकेट के पीछे की फ़ोटो लें या ingredients पेस्ट करें।", "પેકેટના પાછળની ફોટો લો અથવા ingredients પેસ્ટ કરો.", "Take a photo of the back of the pack, or paste the ingredients."], ["Packet ki photo lo", "पैकेट की फ़ोटो लें", "પેકેટની ફોટો લો", "Take a photo of the pack"], ["ya ingredients paste karo", "या ingredients पेस्ट करें", "અથવા ingredients પેસ્ટ કરો", "or paste the ingredients"], ["Chini (g per 100)", "चीनी (100 में ग्राम)", "ખાંડ (100 માં ગ્રામ)", "Sugar (g per 100)"], ["Pack size (ml / g)", "पैक साइज़ (ml / g)", "પેક સાઇઝ (ml / g)", "Pack size (ml / g)"], ["Sach dikhao", "सच दिखाइए", "સાચું બતાવો", "Show the truth"], ["Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…"], ["Naam ya code likho", "नाम या कोड लिखें", "નામ અથવા કોડ લખો", "Type a name or code"], ["Oreo, Frooti, Lays ya barcode number.", "Oreo, Frooti, Lays या बारकोड नंबर।", "Oreo, Frooti, Lays અથવા બારકોડ નંબર.", "Oreo, Frooti, Lays or a barcode number."], ["Product ka naam", "प्रोडक्ट का नाम", "પ્રોડક્ટનું નામ", "Product name"], ["Dhundo", "खोजें", "શોધો", "Search"], ["Apna", "अपना", "પોતાનું", "Custom"], ["Apna size", "अपना साइज़", "પોતાનું સાઇઝ", "Custom size"], ["Band karo", "बंद करें", "બંધ કરો", "Close"], ["Hatao", "हटाएँ", "હટાવો", "Remove"], ["Clear", "हटाएँ", "કાઢી નાખો", "Clear"], ["Save", "सेव करें", "સેવ કરો", "Save"], ["Mode", "मोड", "મોડ", "Mode"], ["Tulna hatao", "तुलना हटाएँ", "સરખામણી હટાવો", "Remove comparison"], ["Dusra scan karo", "दूसरा स्कैन करें", "બીજું સ્કેન કરો", "Scan another"], ["photo", "फ़ोटो", "ફોટો", "photo"], ["Camera permission denied ya unavailable. Naam/Code ya Photo tab try karo.", "कैमरा की अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है। नाम/कोड या फ़ोटो टैब आज़माएँ।", "કેમેરાની પરવાનગી નથી મળી અથવા કેમેરા ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો ટૅબ અજમાવો.", "Camera permission was denied or no camera is available. Try the Name / Code or Photo tab."], ["Is browser mein camera access blocked hai. Naam/Code ya Photo tab use karo.", "इस ब्राउज़र में कैमरा बंद है। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "આ બ્રાઉઝરમાં કેમેરા બ્લોક છે. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Camera access is blocked in this browser. Use the Name / Code or Photo tab."], ["Live camera on hai, par auto BarcodeDetector nahi hai. Name/Code ya Photo/Text tab use karo.", "कैमरा चालू है, पर ऑटो बारकोड पहचान उपलब्ध नहीं है। नाम/कोड या फ़ोटो/टेक्स्ट टैब इस्तेमाल करें।", "કેમેરા ચાલુ છે, પણ ઓટો બારકોડ ઓળખ ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો/ટેક્સ્ટ ટૅબ વાપરો.", "The camera is on, but automatic barcode detection isn't available. Use the Name / Code or Photo tab."], ["Offline / Network issue. Naam search karo ya Photo/Text mode use karo.", "ऑफ़लाइन या नेटवर्क की दिक्कत। नाम खोजें या फ़ोटो/टेक्स्ट मोड इस्तेमाल करें।", "ઑફલાઇન અથવા નેટવર્કની સમસ્યા. નામ શોધો અથવા ફોટો/ટેક્સ્ટ મોડ વાપરો.", "Offline or network problem. Search by name or use Photo / Text mode."], ["Barcode database mein nahi mila. \"Photo / Text\" tab use karo!", "बारकोड डेटाबेस में नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब इस्तेमाल करें!", "બારકોડ ડેટાબેઝમાં નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબ વાપરો!", "Barcode not found in the database. Use the Photo / Text tab!"], ["Koi match nahi mila. \"Photo / Text\" tab se scan karo!", "कोई मैच नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब से स्कैन करें!", "કોઈ મેચ નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબથી સ્કેન કરો!", "No match found. Scan using the Photo / Text tab!"], ["Internet nahi hai. Photo / Text tab use karo!", "इंटरनेट नहीं है। फ़ोटो / टेक्स्ट टैब इस्तेमाल करें!", "ઇન્ટરનેટ નથી. ફોટો / ટેક્સ્ટ ટૅબ વાપરો!", "No internet. Use the Photo / Text tab!"], ["Searching Open Food Facts...", "Open Food Facts में खोज रहे हैं...", "Open Food Factsમાં શોધી રહ્યા છીએ...", "Searching Open Food Facts..."], ["Pehle ingredients text paste karo ya photo upload karo.", "पहले ingredients का टेक्स्ट पेस्ट करें या फ़ोटो डालें।", "પહેલાં ingredients ટેક્સ્ટ પેસ્ટ કરો અથવા ફોટો અપલોડ કરો.", "First paste the ingredients text or upload a photo."], ["Ingredients decoded. Tap below for country rules.", "Ingredients समझ लिए। देशों के नियम देखने के लिए नीचे दबाएँ।", "Ingredients સમજી લીધા. દેશોના નિયમ જોવા નીચે દબાવો.", "Ingredients decoded. Tap below for country rules."], ["Pack label se", "पैक लेबल से", "પેક લેબલ પરથી", "From the pack label"], ["Open Food Facts", "Open Food Facts", "Open Food Facts", "Open Food Facts"], ["Live Search (Cached)", "लाइव सर्च (सेव)", "લાઇવ સર્ચ (સેવ)", "Live search (saved)"], ["Live search se mila aur offline cache mein save ho gaya.", "लाइव सर्च से मिला और ऑफ़लाइन सेव हो गया।", "લાઇવ સર્ચથી મળ્યું અને ઑફલાઇન સેવ થઈ ગયું.", "Found by live search and saved offline."], ["Instant Analysis", "तुरंत जाँच", "તરત તપાસ", "Instant analysis"], ["Custom Ingredient Check", "अपने ingredients की जाँच", "પોતાના ingredients ની તપાસ", "Custom ingredient check"], ["Custom Scan", "अपना स्कैन", "પોતાનું સ્કેન", "Custom scan"], ["Local Rule Engine", "लोकल नियम इंजन", "લોકલ નિયમ એન્જિન", "Local rule engine"], ["Global Nutrition", "ग्लोबल न्यूट्रिशन", "ગ્લોબલ ન્યુટ્રિશન", "Global nutrition"], ["India & Global", "भारत और ग्लोबल", "ભારત અને ગ્લોબલ", "India & global"], ["Saaf", "साफ़", "સાફ", "Clear"], ["N/A", "—", "—", "N/A"], ["Tumhare diye ingredients ko verified country-rules aur hidden-sugar traps ke against check kiya gaya hai.", "आपके दिए ingredients को देशों के नियमों और छुपी चीनी के नामों से मिलाकर जाँचा गया है।", "તમે આપેલા ingredients ને દેશોના નિયમો અને છુપાયેલી ખાંડના નામો સાથે મેળવીને તપાસ્યા છે.", "Your ingredients were checked against country rules and hidden-sugar names."], ["Database mein nutrition data nahi hai.", "डेटाबेस में पोषण का डेटा नहीं है।", "ડેટાબેઝમાં પોષણનો ડેટા નથી.", "The database has no nutrition data."], ["OFF par bharo", "OFF पर भरें", "OFF પર ભરો", "Add on OFF"], ["Photo lo", "फ़ोटो लें", "ફોટો લો", "Take photo"], ["Din ki limit: 6 chammach", "दिन की सीमा: 6 चम्मच", "દિવસની મર્યાદા: 6 ચમચી", "Daily limit: 6 spoons"], ["Chammach", "चम्मच", "ચમચી", "Spoons"], ["chammach chini", "चम्मच चीनी", "ચમચી ખાંડ", "spoons of sugar"], ["chini", "चीनी", "ખાંડ", "sugar"], ["Kitna khaoge ya piyoge?", "कितना खाएँगे या पिएँगे?", "કેટલું ખાશો કે પીશો?", "How much will you have?"], ["100 ke hisaab se", "100 के हिसाब से", "100 ના હિસાબે", "per 100"], ["Standard 100", "स्टैंडर्ड 100", "સ્ટાન્ડર્ડ 100", "Standard 100"], ["Sugar value list mein nahi hai", "चीनी की वैल्यू सूची में नहीं है", "ખાંડની વેલ્યુ યાદીમાં નથી", "Sugar value isn't listed"], ["data nahi", "डेटा नहीं", "ડેટા નથી", "no data"], ["Data nahi", "डेटा नहीं", "ડેટા નથી", "No data"], ["Almost 0 added spoons", "लगभग 0 चम्मच अलग से डली चीनी", "લગભગ 0 ચમચી ઉમેરેલી ખાંડ", "Almost 0 added spoons"], ["Zyada", "ज़्यादा", "વધારે", "High"], ["Beech", "बीच का", "વચ્ચેનું", "Medium"], ["Kam", "कम", "ઓછું", "Low"], ["Theek-thaak", "ठीक-ठाक", "ઠીક-ઠાક", "Looks fine"], ["Chini bahut zyada", "चीनी बहुत ज़्यादा", "ખાંડ ઘણી વધારે", "Very high sugar"], ["Chini zyada", "चीनी ज़्यादा", "ખાંડ વધારે", "High sugar"], ["Additive se dhyan", "additive से सावधानी", "additive થી સાવધાની", "Watch the additives"], ["Bahut processed", "बहुत प्रोसेस्ड", "ઘણું પ્રોસેસ્ડ", "Heavily processed"], ["⚠ Chini zyada", "⚠ चीनी ज़्यादा", "⚠ ખાંડ વધારે", "⚠ High sugar"], ["⚠ Chikna zyada", "⚠ चिकनाई ज़्यादा", "⚠ ચરબી વધારે", "⚠ High fat"], ["⚠ Namak zyada", "⚠ नमक ज़्यादा", "⚠ મીઠું વધારે", "⚠ High salt"], ["⚠ Calorie zyada", "⚠ कैलोरी ज़्यादा", "⚠ કેલરી વધારે", "⚠ High calories"], ["Ek baar mein hi din ki poori limit (WHO ke hisaab se) paar ho jati hai.", "एक ही बार में दिन की पूरी सीमा (WHO के हिसाब से) पार हो जाती है।", "એક જ વારમાં દિવસની પૂરી મર્યાદા (WHO મુજબ) પાર થઈ જાય છે.", "One serving alone passes the full daily limit (as per WHO)."], ["Din ka bada hissa yahin bhar jata hai.", "दिन का बड़ा हिस्सा यहीं भर जाता है।", "દિવસનો મોટો ભાગ અહીં જ ભરાઈ જાય છે.", "A big part of the daily limit is used up here."], ["Sugar kam hai, par neeche Oil, Maida ya Additives zaroor check karo.", "चीनी कम है, पर नीचे तेल, मैदा या additives ज़रूर देखें।", "ખાંડ ઓછી છે, પણ નીચે તેલ, મેંદો અથવા additives જરૂર જુઓ.", "Sugar is low, but do check the oil, maida or additives below."], ["Ingredients mein sugar/additives check karne ke liye neeche flags dekho.", "ingredients में चीनी/additives देखने के लिए नीचे flags देखें।", "ingredients માં ખાંડ/additives જોવા નીચે flags જુઓ.", "Check the flags below for sugar and additives in the ingredients."], ["Front pe likha", "आगे (फ्रंट) पर लिखा", "આગળ (ફ્રન્ટ) પર લખેલું", "Front of pack says"], ["Label mein asli", "लेबल में असली", "લેબલમાં અસલી", "Label really says"], ["Label mein sabse zyada kya hai (pehle se aakhir)", "लेबल में सबसे ज़्यादा क्या है (पहले से आख़िर)", "લેબલમાં સૌથી વધારે શું છે (પહેલાથી છેલ્લે)", "What the label has most of (first to last)"], ["Dhyan dene wali cheezein", "ध्यान देने वाली चीज़ें", "ધ્યાન આપવા જેવી બાબતો", "Things to note"], ["Dhyan wali cheezein", "ध्यान देने वाली चीज़ें", "ધ્યાન આપવા જેવી બાબતો", "Things to note"], ["Koi bada additive red flag nahi", "कोई बड़ा additive रेड फ्लैग नहीं", "કોઈ મોટો additive રેડ ફ્લેગ નથી", "No major additive red flags"], ["Naam ka matlab", "नाम का मतलब", "નામનો અર્થ", "What the name means"], ["Poori detail aur desh-wise ban", "पूरी जानकारी और देशों के नियम", "પૂરી માહિતી અને દેશ પ્રમાણે નિયમો", "Full details and country rules"], ["Share karo", "शेयर करें", "શેર કરો", "Share"], ["Tulna karo", "तुलना करें", "સરખામણી કરો", "Compare"], ["Tulna", "तुलना", "સરખામણી", "Compare"], ["Hara = kam. Ye sirf label ke number hain.", "हरा = कम। ये सिर्फ़ लेबल के आँकड़े हैं।", "લીલો = ઓછું. આ ફક્ત લેબલના આંકડા છે.", "Green = lower. These are just label numbers."], ["Chini (100 mein)", "चीनी (100 में)", "ખાંડ (100 માં)", "Sugar (per 100)"], ["Namak (din ki limit ka)", "नमक (दिन की सीमा का)", "મીઠું (દિવસની મર્યાદાનું)", "Salt (of daily limit)"], ["Namak (Sodium)", "नमक (सोडियम)", "મીઠું (સોડિયમ)", "Salt (sodium)"], ["Namak", "नमक", "મીઠું", "Salt"], ["Chini ke naam", "चीनी के नाम", "ખાંડના નામ", "Names for sugar"], ["Pack ke label aur Open Food Facts ke data ke hisaab se. Ye doctor ki salah nahi hai. Data:", "पैक के लेबल और Open Food Facts के डेटा के हिसाब से। यह डॉक्टर की सलाह नहीं है। डेटा:", "પેકના લેબલ અને Open Food Facts ના ડેટા મુજબ. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Based on the pack label and Open Food Facts data. This is not medical advice. Data:"], ["Data:", "डेटा:", "ડેટા:", "Data:"], ["Kuch galat lage to batao", "कुछ गलत लगे तो बताएँ", "કંઈ ખોટું લાગે તો જણાવો", "Think something's wrong? Tell us"], ["Kya galat laga:", "क्या गलत लगा:", "શું ખોટું લાગ્યું:", "What looked wrong:"], ["Label aur Open Food Facts contributors ke data ke hisaab se. Doctor ki salah nahi.", "लेबल और Open Food Facts contributors के डेटा के हिसाब से। डॉक्टर की सलाह नहीं।", "લેબલ અને Open Food Facts contributors ના ડેટા મુજબ. ડૉક્ટરની સલાહ નથી.", "Based on the label and Open Food Facts contributors' data. Not medical advice."], ["Poora sach", "पूरा सच", "પૂરું સાચું", "The full truth"], ["Kis desh mein kya rule hai", "किस देश में क्या नियम है", "કયા દેશમાં શું નિયમ છે", "Rules in each country"], ["Ingredients, aam bhasha mein", "ingredients, आम भाषा में", "ingredients, સાદી ભાષામાં", "Ingredients in plain words"], ["Pack ka reference", "पैक का संदर्भ", "પેકનો સંદર્ભ", "Pack reference"], ["Desh-wise rules ke source: EU ki food-safety body (EFSA), US FDA, California aur FSSAI ke official pages. Rules badalte rehte hain. Ye doctor ki salah nahi hai. Data:", "देशों के नियमों के स्रोत: EU की फ़ूड-सेफ़्टी संस्था (EFSA), US FDA, कैलिफ़ोर्निया और FSSAI के आधिकारिक पन्ने। नियम बदलते रहते हैं। यह डॉक्टर की सलाह नहीं है। डेटा:", "દેશ પ્રમાણે નિયમોના સ્રોત: EU ની ફૂડ-સેફ્ટી સંસ્થા (EFSA), US FDA, કેલિફોર્નિયા અને FSSAI ના સત્તાવાર પેજ. નિયમો બદલાતા રહે છે. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Sources for country rules: EU's food-safety body (EFSA), US FDA, California and FSSAI official pages. Rules change over time. This is not medical advice. Data:"], ["Koi internationally banned ya restricted additive nahi mila.", "कोई अंतरराष्ट्रीय स्तर पर बैन या सीमित additive नहीं मिला।", "કોઈ આંતરરાષ્ટ્રીય સ્તરે બૅન કે મર્યાદિત additive નથી મળ્યું.", "No internationally banned or restricted additive found."], ["High risk", "ज़्यादा जोखिम", "વધારે જોખમ", "High risk"], ["Dhyan se", "सावधानी से", "સાવધાનીથી", "Be careful"], ["Dhyan do", "ध्यान दें", "ધ્યાન આપો", "Note"], ["Jaano", "जानें", "જાણો", "Know"], ["Normal", "सामान्य", "સામાન્ય", "Normal"], ["Zyada lene par:", "ज़्यादा लेने पर:", "વધારે લેવાથી:", "If you have too much:"], ["Theme", "थीम", "થીમ", "Theme"],
+    const I18N_TABLE = [["Barcode scan karo", "बारकोड या पैक स्कैन करें", "બારકોડ કે પેક સ્કેન કરો", "Scan Barcode or Pack"],["Poori detail aur desh-wise ban", "पूरी सच्चाई और नियम", "પૂરું સત્ય અને નિયમો", "The full truth & rules"],["Dhyan dene wali cheezein", "पैक की हक़ीक़त और सेहत नोट्स", "પેકની હકીકત અને હેલ્થ નોટ્સ", "Pack Reality & Health Notes"],["Kuch galat lage to batao", "समस्या बताएँ", "સમસ્યા જણાવો", "Report issue"],["Dhundo", "खोजें", "શોધો", "Search"],["Sach dikhao", "सच दिखाइए", "સાચું બતાવો", "Show the truth"],["Check your food in 2 seconds", "2 सेकंड में अपना खाना जाँचें", "2 સેકન્ડમાં તમારું ખાવાનું તપાસો", "Check your food in 2 seconds"],["Scan a barcode or type a product name", "बारकोड स्कैन करें या प्रोडक्ट का नाम लिखें", "બારકોડ સ્કેન કરો અથવા પ્રોડક્ટનું નામ લખો", "Scan a barcode or type a product name"],["Tap to scan barcode", "बारकोड स्कैन करने के लिए टैप करें", "બારકોડ સ્કેન કરવા ટૅપ કરો", "Tap to scan barcode"],["Today's Food Alert", "आज का फ़ूड अलर्ट", "આજનું ફૂડ અલર્ટ", "Today's Food Alert"],["Learn more", "और जानें", "વધુ જાણો", "Learn more"],["Quick Food Guides", "फ़टाफ़ट फ़ूड गाइड", "ઝડપી ફૂડ ગાઇડ", "Quick Food Guides"],["Additives & INS numbers", "एडिटिव्स और INS नंबर", "એડિટિવ્સ અને INS નંબર", "Additives & INS numbers"],["Sugar spoons guide", "चीनी के चम्मच की गाइड", "ખાંડના ચમચીની ગાઇડ", "Sugar spoons guide"],["Salt/sodium limits", "नमक/सोडियम की सीमा", "મીઠું/સોડિયમની મર્યાદા", "Salt/sodium limits"],["Allergen lookup", "एलर्जन जानकारी", "એલર્જન માહિતી", "Allergen lookup"],["Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar.", "वॉचलिस्ट: माल्टोडेक्स्ट्रिन छुपी चीनी है — यह टेबल शुगर से भी तेज़ ब्लड शुगर बढ़ा सकती है।", "વૉચલિસ્ટ: માલ્ટોડેક્સ્ટ્રિન છુપાયેલી ખાંડ છે — તે ટેબલ શુગર કરતાં પણ ઝડપથી બ્લડ શુગર વધારી શકે છે.", "Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar."],["Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks.", "वॉचलिस्ट: INS 102 (टार्ट्राज़ीन) और INS 150d (कैरेमल कलर) मिलाए गए रंग हैं — ड्रिंक्स और स्नैक्स देखें।", "વૉચલિસ્ટ: INS 102 (ટાર્ટ્રાઝીન) અને INS 150d (કૅરામલ કલર) ઉમેરેલા રંગ છે — ડ્રિંક્સ અને નાસ્તા તપાસો.", "Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks."],["Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol.", "वॉचलिस्ट: पाम ऑयल में लगभग 50% सैचुरेटेड फ़ैट होता है — रोज़ खाने से कोलेस्ट्रॉल बढ़ सकता है।", "વૉચલિસ્ટ: પામ ઑઇલમાં લગભગ 50% સેચ્યુરેટેડ ફેટ હોય છે — રોજ ખાવાથી કોલેસ્ટ્રોલ વધી શકે છે.", "Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol."],["Quick Suggestions", "फ़टाफ़ट सुझाव", "ઝડપી સૂચનો", "Quick Suggestions"],["Biscuits", "बिस्किट", "બિસ્કિટ", "Biscuits"],["Drinks", "ड्रिंक्स", "ડ્રિંક્સ", "Drinks"],["Snacks", "स्नैक्स", "નાસ્તા", "Snacks"],["Chocolates", "चॉकलेट", "ચૉકલેટ", "Chocolates"],["Noodles", "नूडल्स", "નૂડલ્સ", "Noodles"],["Recent Scans", "हाल के स्कैन", "તાજેતરના સ્કેન", "Recent Scans"],["Clear all", "सब हटाएँ", "બધું હટાવો", "Clear all"],["Spoons sugar", "चम्मच चीनी", "ચમચી ખાંડ", "Spoons sugar"],["Moderate", "मध्यम", "મધ્યમ", "Moderate"],["Be Careful", "सावधान", "સાવધાન", "Be Careful"],["Safe", "सुरक्षित", "સુરક્ષિત", "Safe"],["Ingredients (zyada se kam)", "Ingredients (ज़्यादा से कम)", "Ingredients (વધારે થી ઓછા)", "Ingredients (Most to least)"],["Ye doctor ki salah nahi hai.", "यह डॉक्टर की सलाह नहीं है।", "આ ડૉક્ટરની સલાહ નથી.", "Not medical advice."],["Who should avoid / Allergy alerts", "किसे बचना चाहिए / एलर्जी अलर्ट", "કોણે બચવું / એલર્જી અલર્ટ", "Who should avoid / Allergy alerts"],["All", "सभी", "બધા", "All"],["Desh ke rules", "देश के नियम", "દેશના નિયમો", "Country rules"],["Label mein koi common allergen nahi mila", "लेबल में कोई आम एलर्जन नहीं मिला", "લેબલમાં કોઈ સામાન્ય એલર્જન મળ્યું નથી", "No common allergens found on the label"],["Ingredients nahi mile — pack check karo", "Ingredients नहीं मिले — पैक जाँचें", "Ingredients મળ્યા નથી — પેક તપાસો", "Ingredients not found — check the pack"],["About", "के बारे में", "વિશે", "About"],["SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds.", "SAAF पैकेट वाले खाने के लेबल, ingredients और पोषण की जानकारी सेकंडों में समझाता है।", "SAAF પેકેટ ફૂડના લેબલ, ingredients અને પોષણની માહિતી સેકન્ડોમાં સમજાવે છે.", "SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds."],["Zero Login Required — no account needed, and your scan history stays on your device.", "लॉगिन ज़रूरी नहीं — अकाउंट नहीं चाहिए, और आपकी स्कैन हिस्ट्री आपके फ़ोन में ही रहती है।", "લૉગિન જરૂરી નથી — અકાઉન્ટ નહીં જોઈએ, અને તમારી સ્કેન હિસ્ટરી તમારા ફોનમાં જ રહે છે.", "Zero Login Required — no account needed, and your scan history stays on your device."],["How SAAF Works & Badge Guide", "SAAF कैसे काम करता है और बैज गाइड", "SAAF કેવી રીતે કામ કરે છે અને બૅજ ગાઇડ", "How SAAF Works & Badge Guide"],["Privacy Policy", "गोपनीयता नीति", "ગોપનીયતા નીતિ", "Privacy Policy"],["Terms & Conditions", "नियम और शर्तें", "નિયમો અને શરતો", "Terms & Conditions"],["Data Sources & Legal (Open Food Facts, USDA, FSSAI)", "डेटा स्रोत और कानूनी (Open Food Facts, USDA, FSSAI)", "ડેટા સ્રોત અને કાનૂની (Open Food Facts, USDA, FSSAI)", "Data Sources & Legal (Open Food Facts, USDA, FSSAI)"],["Data Sources & Legal", "डेटा स्रोत और कानूनी", "ડેટા સ્રોત અને કાનૂની", "Data Sources & Legal"], ["2-Second Food Truth", "2-सेकंड में खाने का सच", "2-સેકન્ડમાં ખોરાકનું સાચું", "2-Second Food Truth"], ["Barcode scan karne ke liye neeche dabao", "बारकोड स्कैन करने के लिए नीचे दबाएँ", "બારકોડ સ્કેન કરવા નીચે દબાવો", "Tap below to scan a barcode"], ["Is product ka data nahi mila", "इस प्रोडक्ट का डेटा नहीं मिला", "આ પ્રોડક્ટનો ડેટા મળ્યો નથી", "Data not found for this product"], ["Database aur web par nutrition ya ingredients nahi mile. Peeche ke label ki photo lo ya text paste karo.", "डेटाबेस और वेब पर पोषण या ingredients नहीं मिले। पीछे के लेबल की फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ડેટાબેઝ અને વેબ પર પોષણ કે ingredients મળ્યા નથી. પાછળના લેબલનો ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Nutrition and ingredients weren't found in the database or on the web. Take a photo of the back label or paste the text."], ["Ingredients paste karo", "Ingredients पेस्ट करें", "Ingredients પેસ્ટ કરો", "Paste ingredients"], ["Similar pack se (Open Food Facts)", "मिलते-जुलते पैक से (Open Food Facts)", "મળતા આવતા પેકમાંથી (Open Food Facts)", "From similar pack (Open Food Facts)"], ["OFF back-photo OCR se", "OFF बैक-फ़ोटो OCR से", "OFF બેક-ફોટો OCR થી", "From OFF back-photo OCR"], ["Web snippet se (verify karo)", "वेब स्निपेट से (जाँच लें)", "વેબ સ્નિપેટમાંથી (ચકાસી લો)", "From web snippet (please verify)"], ["USDA FoodData se (verify karo)", "USDA FoodData से (जाँच लें)", "USDA FoodData માંથી (ચકાસી લો)", "From USDA FoodData (please verify)"], ["Camera permission allow karo ya neeche text paste karo.", "कैमरा अनुमति दें या नीचे टेक्स्ट पेस्ट करें।", "કેમેરાની પરવાનગી આપો અથવા નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Allow camera permission or paste the text below."], ["Packet ka barcode scan karo", "पैकेट का बारकोड स्कैन करें", "પેકેટનો બારકોડ સ્કેન કરો", "Scan the pack's barcode"], ["Packet padh raha hoon (offline)…", "पैकेट पढ़ रहा हूँ (ऑफ़लाइन)…", "પેકેટ વાંચી રહ્યો છું (ઑફલાઇન)…", "Reading the pack (offline)…"], ["Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.", "फ़ोटो से टेक्स्ट नहीं पढ़ पाया। दोबारा साफ़ फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ફોટોમાંથી ટેક્સ્ટ વાંચી ન શક્યો. ફરી સ્પષ્ટ ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Couldn't read text from the photo. Take a clearer photo or paste the text."], ["Photo se label padhna sirf Android app mein chalta hai. Neeche text paste karo.", "फ़ोटो से लेबल पढ़ना सिर्फ़ Android ऐप में चलता है। नीचे टेक्स्ट पेस्ट करें।", "ફોટોથી લેબલ વાંચવું ફક્ત Android ઍપમાં ચાલે છે. નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Reading a label from a photo works only in the Android app. Paste the text below."], ["Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.", "फ़ोन पर ही ML Kit OCR से पढ़ा गया; नियम लोकल इंजन ने जाँचे।", "ફોન પર જ ML Kit OCR થી વંચાયું; નિયમો લોકલ એન્જિને તપાસ્યા.", "Read on the phone with ML Kit OCR; rules were checked by the local engine."], ["Scanner nahi khul paya. Naam/Code ya Photo tab use karo.", "स्कैनर नहीं खुल पाया। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "સ્કેનર ખુલી ન શક્યું. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Couldn't open the scanner. Use the Name / Code or Photo tab."], ["Scanner module download ho raha hai. Thodi der baad dobara dabao.", "स्कैनर मॉड्यूल डाउनलोड हो रहा है। थोड़ी देर बाद दोबारा दबाएँ।", "સ્કેનર મૉડ્યુલ ડાઉનલોડ થઈ રહ્યું છે. થોડી વાર પછી ફરી દબાવો.", "The scanner module is downloading. Try again in a moment."], ["Web se ingredients dhundh raha hoon…", "वेब से ingredients ढूँढ रहा हूँ…", "વેબ પરથી ingredients શોધી રહ્યો છું…", "Looking up ingredients on the web…"], ["Web search se (verify karo)", "वेब सर्च से (जाँच लें)", "વેબ સર્ચથી (ચકાસી લો)", "From web search (please verify)"], ["Open Food Facts mein poora data nahi tha; public web page se mila. Pack ke label se match karke dekho.", "Open Food Facts में पूरा डेटा नहीं था; सार्वजनिक वेब पेज से मिला। पैक के लेबल से मिलाकर देखें।", "Open Food Facts માં પૂરો ડેટા નહોતો; જાહેર વેબ પેજ પરથી મળ્યો. પેકના લેબલ સાથે મેળવીને જુઓ.", "Open Food Facts didn't have full data; this came from a public web page. Match it against the pack label."], ["Half data mila: sirf Nutrition mila. Ingredients bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ पोषण (Nutrition) मिला। Ingredients भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત પોષણ (Nutrition) મળ્યું. Ingredients પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Nutrition found. Scan/paste the Ingredients too."], ["Half data mila: sirf Ingredients mile. Nutrition table (chini/namak) bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ Ingredients मिले। Nutrition टेबल (चीनी/नमक) भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત Ingredients મળ્યા. Nutrition ટેબલ (ખાંડ/મીઠું) પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Ingredients found. Scan/paste the Nutrition table (sugar/salt) too."], ["Camera allow karo", "कैमरा चालू करने दें", "કેમેરાની પરવાનગી આપો", "Allow camera"], ["Barcode dikhao, sach 2 second mein.", "बारकोड दिखाइए, सच 2 सेकंड में।", "બારકોડ બતાવો, સાચું 2 સેકન્ડમાં.", "Show the barcode, get the truth in 2 seconds."], ["Camera chalu karo", "कैमरा चालू करें", "કેમેરા ચાલુ કરો", "Start camera"], ["Camera band karo", "कैमरा बंद करें", "કેમેરા બંધ કરો", "Stop camera"], ["Barcode frame ke andar rakho", "बारकोड फ्रेम के अंदर रखें", "બારકોડ ફ્રેમની અંદર રાખો", "Keep the barcode inside the frame"], ["Sach nikal raha hoon…", "सच निकाल रहा हूँ…", "સાચું શોધી રહ્યો છું…", "Finding the truth…"], ["Turant dekho", "तुरंत देखें", "તરત જુઓ", "Quick check"], ["Pichhle dekhe aur turant dekho", "पिछले देखे और तुरंत देखें", "પહેલાં જોયેલા અને તરત જુઓ", "Recent and quick check"], ["Scan", "स्कैन", "સ્કેન", "Scan"], ["Naam / Code", "नाम / कोड", "નામ / કોડ", "Name / Code"], ["Photo", "फ़ोटो", "ફોટો", "Photo"], ["Photo lo ya likh do", "फ़ोटो लें या लिख दें", "ફોટો લો અથવા લખી દો", "Take a photo or type it"], ["Packet ke peeche ki photo ya ingredients paste karo.", "पैकेट के पीछे की फ़ोटो लें या ingredients पेस्ट करें।", "પેકેટના પાછળની ફોટો લો અથવા ingredients પેસ્ટ કરો.", "Take a photo of the back of the pack, or paste the ingredients."], ["Packet ki photo lo", "पैकेट की फ़ोटो लें", "પેકેટની ફોટો લો", "Take a photo of the pack"], ["ya ingredients paste karo", "या ingredients पेस्ट करें", "અથવા ingredients પેસ્ટ કરો", "or paste the ingredients"], ["Chini (g per 100)", "चीनी (100 में ग्राम)", "ખાંડ (100 માં ગ્રામ)", "Sugar (g per 100)"], ["Pack size (ml / g)", "पैक साइज़ (ml / g)", "પેક સાઇઝ (ml / g)", "Pack size (ml / g)"], ["Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…"], ["Naam ya code likho", "नाम या कोड लिखें", "નામ અથવા કોડ લખો", "Type a name or code"], ["Oreo, Frooti, Lays ya barcode number.", "Oreo, Frooti, Lays या बारकोड नंबर।", "Oreo, Frooti, Lays અથવા બારકોડ નંબર.", "Oreo, Frooti, Lays or a barcode number."], ["Product ka naam", "प्रोडक्ट का नाम", "પ્રોડક્ટનું નામ", "Product name"], ["Apna", "अपना", "પોતાનું", "Custom"], ["Apna size", "अपना साइज़", "પોતાનું સાઇઝ", "Custom size"], ["Band karo", "बंद करें", "બંધ કરો", "Close"], ["Hatao", "हटाएँ", "હટાવો", "Remove"], ["Clear", "हटाएँ", "કાઢી નાખો", "Clear"], ["Save", "सेव करें", "સેવ કરો", "Save"], ["Mode", "मोड", "મોડ", "Mode"], ["Tulna hatao", "तुलना हटाएँ", "સરખામણી હટાવો", "Remove comparison"], ["Dusra scan karo", "दूसरा स्कैन करें", "બીજું સ્કેન કરો", "Scan another"], ["photo", "फ़ोटो", "ફોટો", "photo"], ["Camera permission denied ya unavailable. Naam/Code ya Photo tab try karo.", "कैमरा की अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है। नाम/कोड या फ़ोटो टैब आज़माएँ।", "કેમેરાની પરવાનગી નથી મળી અથવા કેમેરા ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો ટૅબ અજમાવો.", "Camera permission was denied or no camera is available. Try the Name / Code or Photo tab."], ["Is browser mein camera access blocked hai. Naam/Code ya Photo tab use karo.", "इस ब्राउज़र में कैमरा बंद है। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "આ બ્રાઉઝરમાં કેમેરા બ્લોક છે. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Camera access is blocked in this browser. Use the Name / Code or Photo tab."], ["Live camera on hai, par auto BarcodeDetector nahi hai. Name/Code ya Photo/Text tab use karo.", "कैमरा चालू है, पर ऑटो बारकोड पहचान उपलब्ध नहीं है। नाम/कोड या फ़ोटो/टेक्स्ट टैब इस्तेमाल करें।", "કેમેરા ચાલુ છે, પણ ઓટો બારકોડ ઓળખ ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો/ટેક્સ્ટ ટૅબ વાપરો.", "The camera is on, but automatic barcode detection isn't available. Use the Name / Code or Photo tab."], ["Offline / Network issue. Naam search karo ya Photo/Text mode use karo.", "ऑफ़लाइन या नेटवर्क की दिक्कत। नाम खोजें या फ़ोटो/टेक्स्ट मोड इस्तेमाल करें।", "ઑફલાઇન અથવા નેટવર્કની સમસ્યા. નામ શોધો અથવા ફોટો/ટેક્સ્ટ મોડ વાપરો.", "Offline or network problem. Search by name or use Photo / Text mode."], ["Barcode database mein nahi mila. \"Photo / Text\" tab use karo!", "बारकोड डेटाबेस में नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब इस्तेमाल करें!", "બારકોડ ડેટાબેઝમાં નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબ વાપરો!", "Barcode not found in the database. Use the Photo / Text tab!"], ["Koi match nahi mila. \"Photo / Text\" tab se scan karo!", "कोई मैच नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब से स्कैन करें!", "કોઈ મેચ નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબથી સ્કેન કરો!", "No match found. Scan using the Photo / Text tab!"], ["Internet nahi hai. Photo / Text tab use karo!", "इंटरनेट नहीं है। फ़ोटो / टेक्स्ट टैब इस्तेमाल करें!", "ઇન્ટરનેટ નથી. ફોટો / ટેક્સ્ટ ટૅબ વાપરો!", "No internet. Use the Photo / Text tab!"], ["Searching Open Food Facts...", "Open Food Facts में खोज रहे हैं...", "Open Food Factsમાં શોધી રહ્યા છીએ...", "Searching Open Food Facts..."], ["Pehle ingredients text paste karo ya photo upload karo.", "पहले ingredients का टेक्स्ट पेस्ट करें या फ़ोटो डालें।", "પહેલાં ingredients ટેક્સ્ટ પેસ્ટ કરો અથવા ફોટો અપલોડ કરો.", "First paste the ingredients text or upload a photo."], ["Ingredients decoded. Tap below for country rules.", "Ingredients समझ लिए। देशों के नियम देखने के लिए नीचे दबाएँ।", "Ingredients સમજી લીધા. દેશોના નિયમ જોવા નીચે દબાવો.", "Ingredients decoded. Tap below for country rules."], ["Pack label se", "पैक लेबल से", "પેક લેબલ પરથી", "From the pack label"], ["Open Food Facts", "Open Food Facts", "Open Food Facts", "Open Food Facts"], ["Live Search (Cached)", "लाइव सर्च (सेव)", "લાઇવ સર્ચ (સેવ)", "Live search (saved)"], ["Live search se mila aur offline cache mein save ho gaya.", "लाइव सर्च से मिला और ऑफ़लाइन सेव हो गया।", "લાઇવ સર્ચથી મળ્યું અને ઑફલાઇન સેવ થઈ ગયું.", "Found by live search and saved offline."], ["Instant Analysis", "तुरंत जाँच", "તરત તપાસ", "Instant analysis"], ["Custom Ingredient Check", "अपने ingredients की जाँच", "પોતાના ingredients ની તપાસ", "Custom ingredient check"], ["Custom Scan", "अपना स्कैन", "પોતાનું સ્કેન", "Custom scan"], ["Local Rule Engine", "लोकल नियम इंजन", "લોકલ નિયમ એન્જિન", "Local rule engine"], ["Global Nutrition", "ग्लोबल न्यूट्रिशन", "ગ્લોબલ ન્યુટ્રિશન", "Global nutrition"], ["India & Global", "भारत और ग्लोबल", "ભારત અને ગ્લોબલ", "India & global"], ["Saaf", "साफ़", "સાફ", "Clear"], ["N/A", "—", "—", "N/A"], ["Tumhare diye ingredients ko verified country-rules aur hidden-sugar traps ke against check kiya gaya hai.", "आपके दिए ingredients को देशों के नियमों और छुपी चीनी के नामों से मिलाकर जाँचा गया है।", "તમે આપેલા ingredients ને દેશોના નિયમો અને છુપાયેલી ખાંડના નામો સાથે મેળવીને તપાસ્યા છે.", "Your ingredients were checked against country rules and hidden-sugar names."], ["Database mein nutrition data nahi hai.", "डेटाबेस में पोषण का डेटा नहीं है।", "ડેટાબેઝમાં પોષણનો ડેટા નથી.", "The database has no nutrition data."], ["OFF par bharo", "OFF पर भरें", "OFF પર ભરો", "Add on OFF"], ["Photo lo", "फ़ोटो लें", "ફોટો લો", "Take photo"], ["Din ki limit: 6 chammach", "दिन की सीमा: 6 चम्मच", "દિવસની મર્યાદા: 6 ચમચી", "Daily limit: 6 spoons"], ["Chammach", "चम्मच", "ચમચી", "Spoons"], ["chammach chini", "चम्मच चीनी", "ચમચી ખાંડ", "spoons of sugar"], ["chini", "चीनी", "ખાંડ", "sugar"], ["Kitna khaoge ya piyoge?", "कितना खाएँगे या पिएँगे?", "કેટલું ખાશો કે પીશો?", "How much will you have?"], ["100 ke hisaab se", "100 के हिसाब से", "100 ના હિસાબે", "per 100"], ["Standard 100", "स्टैंडर्ड 100", "સ્ટાન્ડર્ડ 100", "Standard 100"], ["Sugar value list mein nahi hai", "चीनी की वैल्यू सूची में नहीं है", "ખાંડની વેલ્યુ યાદીમાં નથી", "Sugar value isn't listed"], ["data nahi", "डेटा नहीं", "ડેટા નથી", "no data"], ["Data nahi", "डेटा नहीं", "ડેટા નથી", "No data"], ["Almost 0 added spoons", "लगभग 0 चम्मच अलग से डली चीनी", "લગભગ 0 ચમચી ઉમેરેલી ખાંડ", "Almost 0 added spoons"], ["Zyada", "ज़्यादा", "વધારે", "High"], ["Beech", "बीच का", "વચ્ચેનું", "Medium"], ["Kam", "कम", "ઓછું", "Low"], ["Theek-thaak", "ठीक-ठाक", "ઠીક-ઠાક", "Looks fine"], ["Chini bahut zyada", "चीनी बहुत ज़्यादा", "ખાંડ ઘણી વધારે", "Very high sugar"], ["Chini zyada", "चीनी ज़्यादा", "ખાંડ વધારે", "High sugar"], ["Additive se dhyan", "additive से सावधानी", "additive થી સાવધાની", "Watch the additives"], ["Bahut processed", "बहुत प्रोसेस्ड", "ઘણું પ્રોસેસ્ડ", "Heavily processed"], ["⚠ Chini zyada", "⚠ चीनी ज़्यादा", "⚠ ખાંડ વધારે", "⚠ High sugar"], ["⚠ Chikna zyada", "⚠ चिकनाई ज़्यादा", "⚠ ચરબી વધારે", "⚠ High fat"], ["⚠ Namak zyada", "⚠ नमक ज़्यादा", "⚠ મીઠું વધારે", "⚠ High salt"], ["⚠ Calorie zyada", "⚠ कैलोरी ज़्यादा", "⚠ કેલરી વધારે", "⚠ High calories"], ["Ek baar mein hi din ki poori limit (WHO ke hisaab se) paar ho jati hai.", "एक ही बार में दिन की पूरी सीमा (WHO के हिसाब से) पार हो जाती है।", "એક જ વારમાં દિવસની પૂરી મર્યાદા (WHO મુજબ) પાર થઈ જાય છે.", "One serving alone passes the full daily limit (as per WHO)."], ["Din ka bada hissa yahin bhar jata hai.", "दिन का बड़ा हिस्सा यहीं भर जाता है।", "દિવસનો મોટો ભાગ અહીં જ ભરાઈ જાય છે.", "A big part of the daily limit is used up here."], ["Sugar kam hai, par neeche Oil, Maida ya Additives zaroor check karo.", "चीनी कम है, पर नीचे तेल, मैदा या additives ज़रूर देखें।", "ખાંડ ઓછી છે, પણ નીચે તેલ, મેંદો અથવા additives જરૂર જુઓ.", "Sugar is low, but do check the oil, maida or additives below."], ["Ingredients mein sugar/additives check karne ke liye neeche flags dekho.", "ingredients में चीनी/additives देखने के लिए नीचे flags देखें।", "ingredients માં ખાંડ/additives જોવા નીચે flags જુઓ.", "Check the flags below for sugar and additives in the ingredients."], ["Front pe likha", "आगे (फ्रंट) पर लिखा", "આગળ (ફ્રન્ટ) પર લખેલું", "Front of pack says"], ["Label mein asli", "लेबल में असली", "લેબલમાં અસલી", "Label really says"], ["Label mein sabse zyada kya hai (pehle se aakhir)", "लेबल में सबसे ज़्यादा क्या है (पहले से आख़िर)", "લેબલમાં સૌથી વધારે શું છે (પહેલાથી છેલ્લે)", "What the label has most of (first to last)"], ["Dhyan wali cheezein", "ध्यान देने वाली चीज़ें", "ધ્યાન આપવા જેવી બાબતો", "Things to note"], ["Koi bada additive red flag nahi", "कोई बड़ा additive रेड फ्लैग नहीं", "કોઈ મોટો additive રેડ ફ્લેગ નથી", "No major additive red flags"], ["Naam ka matlab", "नाम का मतलब", "નામનો અર્થ", "What the name means"], ["Share karo", "शेयर करें", "શેર કરો", "Share"], ["Tulna karo", "तुलना करें", "સરખામણી કરો", "Compare"], ["Tulna", "तुलना", "સરખામણી", "Compare"], ["Hara = kam. Ye sirf label ke number hain.", "हरा = कम। ये सिर्फ़ लेबल के आँकड़े हैं।", "લીલો = ઓછું. આ ફક્ત લેબલના આંકડા છે.", "Green = lower. These are just label numbers."], ["Chini (100 mein)", "चीनी (100 में)", "ખાંડ (100 માં)", "Sugar (per 100)"], ["Namak (din ki limit ka)", "नमक (दिन की सीमा का)", "મીઠું (દિવસની મર્યાદાનું)", "Salt (of daily limit)"], ["Namak (Sodium)", "नमक (सोडियम)", "મીઠું (સોડિયમ)", "Salt (sodium)"], ["Namak", "नमक", "મીઠું", "Salt"], ["Chini ke naam", "चीनी के नाम", "ખાંડના નામ", "Names for sugar"], ["Pack ke label aur Open Food Facts ke data ke hisaab se. Ye doctor ki salah nahi hai. Data:", "पैक के लेबल और Open Food Facts के डेटा के हिसाब से। यह डॉक्टर की सलाह नहीं है। डेटा:", "પેકના લેબલ અને Open Food Facts ના ડેટા મુજબ. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Based on the pack label and Open Food Facts data. This is not medical advice. Data:"], ["Data:", "डेटा:", "ડેટા:", "Data:"], ["Kya galat laga:", "क्या गलत लगा:", "શું ખોટું લાગ્યું:", "What looked wrong:"], ["Label aur Open Food Facts contributors ke data ke hisaab se. Doctor ki salah nahi.", "लेबल और Open Food Facts contributors के डेटा के हिसाब से। डॉक्टर की सलाह नहीं।", "લેબલ અને Open Food Facts contributors ના ડેટા મુજબ. ડૉક્ટરની સલાહ નથી.", "Based on the label and Open Food Facts contributors' data. Not medical advice."], ["Poora sach", "पूरा सच", "પૂરું સાચું", "The full truth"], ["Kis desh mein kya rule hai", "किस देश में क्या नियम है", "કયા દેશમાં શું નિયમ છે", "Rules in each country"], ["Ingredients, aam bhasha mein", "ingredients, आम भाषा में", "ingredients, સાદી ભાષામાં", "Ingredients in plain words"], ["Pack ka reference", "पैक का संदर्भ", "પેકનો સંદર્ભ", "Pack reference"], ["Desh-wise rules ke source: EU ki food-safety body (EFSA), US FDA, California aur FSSAI ke official pages. Rules badalte rehte hain. Ye doctor ki salah nahi hai. Data:", "देशों के नियमों के स्रोत: EU की फ़ूड-सेफ़्टी संस्था (EFSA), US FDA, कैलिफ़ोर्निया और FSSAI के आधिकारिक पन्ने। नियम बदलते रहते हैं। यह डॉक्टर की सलाह नहीं है। डेटा:", "દેશ પ્રમાણે નિયમોના સ્રોત: EU ની ફૂડ-સેફ્ટી સંસ્થા (EFSA), US FDA, કેલિફોર્નિયા અને FSSAI ના સત્તાવાર પેજ. નિયમો બદલાતા રહે છે. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Sources for country rules: EU's food-safety body (EFSA), US FDA, California and FSSAI official pages. Rules change over time. This is not medical advice. Data:"], ["Koi internationally banned ya restricted additive nahi mila.", "कोई अंतरराष्ट्रीय स्तर पर बैन या सीमित additive नहीं मिला।", "કોઈ આંતરરાષ્ટ્રીય સ્તરે બૅન કે મર્યાદિત additive નથી મળ્યું.", "No internationally banned or restricted additive found."], ["High risk", "ज़्यादा जोखिम", "વધારે જોખમ", "High risk"], ["Dhyan se", "सावधानी से", "સાવધાનીથી", "Be careful"], ["Dhyan do", "ध्यान दें", "ધ્યાન આપો", "Note"], ["Jaano", "जानें", "જાણો", "Know"], ["Normal", "सामान्य", "સામાન્ય", "Normal"], ["Zyada lene par:", "ज़्यादा लेने पर:", "વધારે લેવાથી:", "If you have too much:"], ["Theme", "थीम", "થીમ", "Theme"],
       ["System default", "फ़ोन की थीम", "ફોનની થીમ", "System default"],
       ["Phone ki theme follow kare", "फ़ोन की सेटिंग के हिसाब से अपने आप बदले", "ફોનના સેટિંગ મુજબ આપમેળે બદલાય", "Follows your phone's light or dark mode"],
       ["Light (Chalk)", "लाइट (Chalk)", "લાઇટ (Chalk)", "Light (Chalk)"],
@@ -2142,10 +2316,10 @@ textarea.field{resize:none;font-size:15px}
     // Source text in the code is Hinglish; table maps it to the other languages.
     // =========================================================================
     const LANGS = [
-      { id: 'hn', short: 'Aअ', name: 'Hinglish', hint: 'Hindi, Roman letters mein', html: 'hi-Latn', col: -1 },
+      { id: 'en', short: 'EN', name: 'English', hint: 'Simple English', html: 'en', col: 2 },
       { id: 'hi', short: 'हि', name: 'हिन्दी', hint: 'देवनागरी लिपि में', html: 'hi', col: 0 },
-      { id: 'gu', short: 'ગુ', name: 'ગુજરાતી', hint: 'ગુજરાતી લિપિમાં', html: 'gu', col: 1 },
-      { id: 'en', short: 'EN', name: 'English', hint: 'Simple English', html: 'en', col: 2 }
+      { id: 'hn', short: 'Aअ', name: 'Hinglish', hint: 'Hindi, Roman letters mein', html: 'hi-Latn', col: -1 },
+      { id: 'gu', short: 'ગુ', name: 'ગુજરાતી', hint: 'ગુજરાતી લિપિમાં', html: 'gu', col: 1 }
     ];
     const I18N = { lang: 'hn', exact: new Map(), pats: [] };
     const I_SRC = new WeakMap(), I_OUT = new WeakMap();
@@ -2266,14 +2440,7 @@ textarea.field{resize:none;font-size:15px}
     const sysDarkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     function syncMetaThemeColor() {
       const m = document.querySelector('meta[name="theme-color"]');
-      if (!m) return;
-      const ts = document.getElementById('truth-sheet');
-      if (ts && !ts.classList.contains('hidden')) {
-        const t = ts.dataset.tone;
-        m.setAttribute('content', t === 'red' ? '#D6322B' : t === 'amber' ? '#E8A009' : '#118C4F');
-      } else {
-        m.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#000000' : '#F3F4F1');
-      }
+      if (m) m.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#121714' : '#F7F5EE');
     }
     function applyTheme(pref, persist = true) {
       themePref = (pref === 'light' || pref === 'dark') ? pref : 'auto';
@@ -2281,7 +2448,7 @@ textarea.field{resize:none;font-size:15px}
       const isDark = themePref === 'dark' || (themePref === 'auto' && Boolean(sysDarkMQ && sysDarkMQ.matches));
       document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
       const icUse = document.getElementById('theme-icon-use');
-      if (icUse) icUse.setAttribute('href', themePref === 'auto' ? '#i-auto' : (isDark ? '#i-moon' : '#i-sun'));
+      if (icUse) icUse.setAttribute('href', isDark ? '#i-moon' : '#i-sun');
       syncMetaThemeColor();
       renderThemeList();
     }
@@ -2310,7 +2477,7 @@ textarea.field{resize:none;font-size:15px}
       const btn = document.getElementById('btn-theme');
       const modal = document.getElementById('theme-modal');
       const closeBtn = document.getElementById('btn-close-theme');
-      if (btn && modal) btn.addEventListener('click', () => { renderThemeList(); modal.classList.remove('hidden'); });
+      if (btn) btn.addEventListener('click', () => { applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true); });
       if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
       if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
     }
