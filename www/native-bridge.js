@@ -7,7 +7,6 @@
 
   var g = function (id) { return document.getElementById(id); };
   var BS = C.registerPlugin('BarcodeScanner');
-  var OCR = C.registerPlugin('SaafOcr');
   var APP = C.registerPlugin('App');
   var HTTP = C.Plugins.CapacitorHttp;
 
@@ -49,94 +48,66 @@
   g('btn-fallback-photo').addEventListener('click', function (e) {
     e.stopImmediatePropagation();
     switchTab('paste');
-    g('photo-input').click();
+    g('btn-photo').click();
   }, true);
 
-  /* ---------------------------------------------------------------- label text parser (OCR + web pages) */
-  var STOP = '(?:allergen|contains\\s+(?:permitted|added|no|milk|soy|wheat|nuts)|may contain|nutrition|nutritional|manufactured|marketed|mfd|best before|net\\s*(?:wt|weight|qty|quantity)|fssai|store in|storage|directions|customer care|use by|packed|consume)';
-  function num(s) { return parseFloat(String(s).replace(',', '.')); }
-  function parseLabelText(raw, opt) {
-    opt = opt || {};
-    var flat = String(raw || '').replace(/\\u0026/g, '&').replace(/\\"/g, '"').replace(/\\n/g, ' ')
-      .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ');
-    var sep = opt.web ? '["\']?\\s*[:\\-–]\\s*["\']?' : '\\s*[:\\-–]?\\s*';
-    var re = new RegExp('ingredients?' + sep + '(.{15,900}?)(?=\\s' + STOP + '\\b|["\']\\s*[,}]|$)', 'ig');
-    var ing = '', m;
-    while ((m = re.exec(flat))) {
-      var c = m[1].trim().replace(/[.\s]+$/, '');
-      if ((c.match(/,/g) || []).length >= 2 && c.length > 15) { ing = c; break; }
-    }
-    var part = flat, ni = flat.search(/nutrition|nutritional|per\s*100/i);
-    if (ni >= 0) part = flat.slice(ni);
-    function pick(rx, max) { var x = part.match(rx); if (!x) return null; var v = num(x[1]); return isFinite(v) && v >= 0 && v <= max ? v : null; }
-    var sugar = pick(/sugars?\b[^0-9a-z]{0,12}(\d+(?:[.,]\d+)?)\s*g\b/i, 100);
-    var satFat = pick(/saturated\s*fat[^0-9a-z]{0,12}(\d+(?:[.,]\d+)?)\s*g\b/i, 100);
-    var kcal = pick(/(?:energy|calories)[^0-9]{0,15}(\d+(?:[.,]\d+)?)\s*kcal/i, 900);
-    var sodiumMg = null, sm = part.match(/sodium\b[^0-9a-z]{0,12}(\d+(?:[.,]\d+)?)\s*(mg|g)\b/i);
-    if (sm) { var sv = num(sm[1]) * (sm[2].toLowerCase() === 'g' ? 1000 : 1); if (sv >= 0 && sv <= 5000) sodiumMg = sv; }
-    else { var salt = pick(/salt\b[^0-9a-z]{0,12}(\d+(?:[.,]\d+)?)\s*g\b/i, 20); if (salt != null) sodiumMg = salt * 400; }
-    var pack = 0, unit = '', pm = flat.match(/(?:net\s*(?:wt|weight|qty|quantity|content|contents)?\.?|nett?\.?\s*wt\.?)\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*(kg|gm|g|ml|l)\b/i);
-    if (pm) {
-      var u = pm[2].toLowerCase(); pack = parseFloat(pm[1]);
-      if (u === 'kg' || u === 'l') pack *= 1000;
-      unit = (u === 'ml' || u === 'l') ? 'ml' : 'g';
-    }
-    return { ingredients: ing, sugar: sugar, satFat: satFat, kcal: kcal, sodiumMg: sodiumMg, pack: pack, unit: unit, flat: flat };
+  /* ---------------------------------------------------------------- 2. Offline label OCR (ML Kit, row-aligned) */
+  var CAM = C.registerPlugin('Camera');
+  var TR = C.registerPlugin('TextRecognition');
+
+  // Group OCR lines that share (about) the same y-centre into one row, left to right: "Total Sugar g   3.2"
+  function rowAlign(res) {
+    var lines = [];
+    ((res && res.blocks) || []).forEach(function (b) {
+      var ls = (b.lines && b.lines.length) ? b.lines : [b];
+      ls.forEach(function (l) {
+        var r = l.boundingBox;
+        if (!r || !l.text) return;
+        lines.push({ t: String(l.text).replace(/\s*\n\s*/g, ' '), x: r.left, cy: (r.top + r.bottom) / 2, h: Math.max(1, r.bottom - r.top) });
+      });
+    });
+    if (!lines.length) return (res && res.text) || '';
+    lines.sort(function (a, b) { return a.cy - b.cy; });
+    var rows = [];
+    lines.forEach(function (l) {
+      var row = rows[rows.length - 1];
+      if (row && Math.abs(l.cy - row.cy) <= 0.5 * Math.max(l.h, row.h)) {
+        row.items.push(l);
+        row.cy = (row.cy * (row.items.length - 1) + l.cy) / row.items.length;
+        row.h = Math.max(row.h, l.h);
+      } else rows.push({ cy: l.cy, h: l.h, items: [l] });
+    });
+    return rows.map(function (r) {
+      return r.items.sort(function (a, b) { return a.x - b.x; }).map(function (i) { return i.t; }).join('   ');
+    }).join('\n');
   }
 
-  /* ---------------------------------------------------------------- 2. Offline photo OCR (ML Kit) */
-  function fileToB64(file) {
-    return new Promise(function (resolve, reject) {
-      var img = new Image(), url = URL.createObjectURL(file);
-      img.onload = function () {
-        URL.revokeObjectURL(url);
-        var max = 1800, w = img.width, h = img.height;
-        if (w > max || h > max) { var s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
-        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-        cv.getContext('2d').drawImage(img, 0, 0, w, h);
-        resolve(cv.toDataURL('image/jpeg', 0.9).split(',')[1]);
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Image load failed')); };
-      img.src = url;
-    });
-  }
-  g('photo-input').addEventListener('change', async function (e) {
-    if (e._gem) return; // let original Gemini handler run
-    var input = e.target, file = input.files && input.files[0];
-    if (!file) return;
+  g('btn-photo').addEventListener('click', async function (e) {
     e.stopImmediatePropagation();
     var st = g('photo-status');
-    st.textContent = 'Packet padh raha hoon (offline)…';
-    st.classList.remove('hidden');
     try {
-      var b64 = await fileToB64(file);
-      var out = await OCR.recognize({ base64: b64 });
-      var p = parseLabelText(out.text || '');
-      if (!p.ingredients && p.sugar == null && p.sodiumMg == null) throw new Error('Text nahi mila');
-      g('paste-ingredients').value = p.ingredients;
-      if (p.sugar != null) g('paste-sugar').value = p.sugar;
-      var size = p.pack > 0 ? p.pack : 100;
-      var raw = {
+      var ph = await CAM.getPhoto({ quality: 90, resultType: 'uri', source: 'PROMPT', correctOrientation: true, saveToGallery: false });
+      if (!ph || !ph.path) throw new Error('no path');
+      st.textContent = 'Packet padh raha hoon (offline)…';
+      st.classList.remove('hidden');
+      var res = await TR.processImage({ path: ph.path });
+      var text = rowAlign(res);
+      g('paste-ingredients').value = text;
+      var raw = analyzeLabelText(text, {
         barcode: 'Photo OCR', name: 'Scanned Packet', brand: 'Offline OCR (ML Kit)', source: 'Photo Scan',
-        unit: p.unit, sugarMissing: p.sugar == null, sugarPer100: p.sugar || 0,
-        sodiumMg100: p.sodiumMg || 0, satFat100: p.satFat || 0, calories100: p.kcal || 0,
-        servingSize: size, servingLabel: p.pack > 0 ? '1 Pack (' + size + p.unit + ')' : 'Standard 100',
-        ingredientsText: p.ingredients || '',
-        claimVsReality: 'Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.',
-        extraFlags: []
-      };
+        claim: 'Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.'
+      });
+      if (!raw.ingredientsText && raw.sugarMissing && !raw.sodiumMg100 && !raw.calories100 && !raw.satFat100) {
+        st.textContent = 'Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.';
+        return;
+      }
       st.classList.add('hidden');
-      input.value = '';
       openTruthSheet(evaluateProduct(raw));
     } catch (err) {
-      var key = ''; try { key = localStorage.getItem('saaf_gemini_key') || ''; } catch (x) {}
-      if (key) {
-        st.textContent = 'Offline OCR fail, Gemini try ho raha hai…';
-        var ev = new Event('change'); ev._gem = true; input.dispatchEvent(ev);
-      } else {
-        st.textContent = 'Photo se text nahi padh paya (' + ((err && err.message) || 'error') + '). Dobara saaf photo lo ya text paste karo.';
-        input.value = '';
-      }
+      var m = String((err && err.message) || err);
+      if (/cancel/i.test(m)) { st.classList.add('hidden'); return; }
+      st.textContent = 'Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.';
+      st.classList.remove('hidden');
     }
   }, true);
 
@@ -251,7 +222,7 @@
   /* ---------------------------------------------------------------- Android back button */
   try {
     APP.addListener('backButton', function () {
-      var open = ['details-modal', 'api-modal', 'lang-modal'].map(g).find(function (m) { return !m.classList.contains('hidden'); });
+      var open = ['details-modal', 'lang-modal'].map(g).find(function (m) { return !m.classList.contains('hidden'); });
       if (open) { open.classList.add('hidden'); return; }
       if (!g('truth-sheet').classList.contains('hidden')) { backToHome(); return; }
       if (state.activeTab !== 'scan') { switchTab('scan'); return; }
