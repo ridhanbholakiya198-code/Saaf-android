@@ -216,9 +216,17 @@
       var cleanName = String(name || '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!cleanName || /^Product \d+/i.test(cleanName)) return null;
       try {
-        var url = 'https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(cleanName) + '&search_simple=1&action=process&json=1&page_size=6&fields=code,product_name,brands,nutriments,ingredients_text,ingredients_text_en,product_quantity,quantity';
-        var data = await httpJson(url, 3500);
-        var prods = (data && data.products) || [];
+        var qs = encodeURIComponent(cleanName) + '&search_simple=1&action=process&json=1&page_size=6&fields=code,product_name,brands,nutriments,ingredients_text,ingredients_text_en,product_quantity,quantity';
+        var resps = await Promise.allSettled([
+          httpJson('https://in.openfoodfacts.org/cgi/search.pl?search_terms=' + qs, 3500),
+          httpJson('https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + qs, 3500)
+        ]);
+        var prods = [];
+        for (var rIdx = 0; rIdx < resps.length; rIdx++) {
+          if (resps[rIdx].status === 'fulfilled' && resps[rIdx].value && resps[rIdx].value.products) {
+            prods = prods.concat(resps[rIdx].value.products);
+          }
+        }
         var bestIng = '', bestNut = null;
         for (var i = 0; i < prods.length; i++) {
           var pr = prods[i];
@@ -292,7 +300,7 @@
       return p;
     }
 
-    var PREF = ['bigbasket', 'jiomart', 'blinkit', 'zepto', 'amazon.in', 'openfoodfacts', 'swiggy', 'flipkart', 'nestle', 'britannia', 'parle', 'itcportal', 'dabur', 'mondelez', 'pepsico'];
+    var PREF = ['bigbasket', 'jiomart', 'blinkit', 'zepto', '1mg', 'pharmeasy', 'netmeds', 'healthkart', 'amazon.in', 'openfoodfacts', 'swiggy', 'flipkart', 'tatacliq', 'nykaa', 'nestle', 'britannia', 'parle', 'itcportal', 'dabur', 'mondelez', 'pepsico'];
     var SKIP = /youtube|facebook|instagram|twitter|pinterest|\.pdf(\?|$)/i;
     function ddgParse(html) {
       var d = new DOMParser().parseFromString(html, 'text/html'), links = [], snippets = [];
@@ -364,7 +372,7 @@
       var cleanName = String(name || '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!cleanName || /^Product \d+/i.test(cleanName)) return null;
       try {
-        var url = 'https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=' + encodeURIComponent(cleanName) + '&dataType=Branded&pageSize=3';
+        var url = 'https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=' + encodeURIComponent(cleanName) + '&dataType=Branded,Foundation,SR%20Legacy&pageSize=5';
         var data = await httpJson(url, 3500);
         var foods = (data && data.foods) || [];
         for (var i = 0; i < foods.length; i++) {
@@ -386,8 +394,8 @@
 
     function mergeWeb(base, f) {
       var raw = Object.assign({}, base);
-      if (f.ingredients) raw.ingredientsText = f.ingredients;
-      if (base.sugarMissing && f.sugar != null) { raw.sugarPer100 = f.sugar; raw.sugarMissing = false; }
+      if (f.ingredients && (!raw.ingredientsText || raw.ingMissing)) raw.ingredientsText = f.ingredients;
+      if (raw.sugarMissing && f.sugar != null) { raw.sugarPer100 = f.sugar; raw.sugarMissing = false; }
       if (!base.sodium100 && f.sodiumMg != null) raw.sodiumMg100 = f.sodiumMg;
       if (!base.satFat100 && f.satFat != null) raw.satFat100 = f.satFat;
       if (!base.calories100 && f.kcal != null) raw.calories100 = f.kcal;
@@ -421,9 +429,18 @@
       for (var i = 0; i < resList.length; i++) {
         var r = resList[i].status === 'fulfilled' ? resList[i].value : null;
         if (!r) continue;
-        if (!prodName && r.title) merged = Object.assign({}, merged, { name: r.title });
+        if (!prodName && r.title) { prodName = r.title; merged = Object.assign({}, merged, { name: r.title }); }
         merged = mergeWeb(merged, r);
         changed = true;
+      }
+      if ((merged.ingMissing || merged.sugarMissing) && prodName) {
+        var altName = String(prodName)
+          .replace(/\b\d+(?:\.\d+)?\s*(?:g|gm|gms|kg|ml|l|ltr|litre|litres|pack|pcs|pc|units?)\b/gi, ' ')
+          .replace(/\s+/g, ' ').trim();
+        if (altName && altName.toLowerCase() !== prodName.toLowerCase()) {
+          var fAlt = await offNameLookup(altName, merged.barcode);
+          if (fAlt) { merged = mergeWeb(merged, fAlt); changed = true; }
+        }
       }
       return changed ? merged : null;
     }
@@ -496,7 +513,7 @@
       };
       async function bgEnrich(p) {
         var tag = g('verdict-source'), keep = tag ? tag.textContent : '';
-        if (tag) tag.textContent = 'Web se ingredients dhundh raha hoon…';
+        if (tag) tag.textContent = (typeof L === 'function' ? L('Web se dhundh raha hoon…') : 'Web searching…');
         try {
           var w = await enrich(p);
           var cur = state.currentProduct;
