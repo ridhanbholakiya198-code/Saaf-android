@@ -8,7 +8,7 @@
   var g = function (id) { return document.getElementById(id); };
   var BS = C.registerPlugin('BarcodeScanner');
   var APP = C.registerPlugin('App');
-  var HTTP = C.Plugins.CapacitorHttp;
+  var HTTP = (C.Plugins && C.Plugins.CapacitorHttp) || C.registerPlugin('CapacitorHttp');
 
   /* ---------------------------------------------------------------- 1. Native barcode scan */
   function showMsg(t, withPhoto) {
