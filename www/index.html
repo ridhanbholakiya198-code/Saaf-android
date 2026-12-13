@@ -644,8 +644,6 @@ button:active{transform:none;opacity:.8}
     <div class="sec hidden" id="sec-order"><h3>Ingredients (zyada se kam)</h3><div id="order-line" class="ord"></div></div>
     <div class="sec hidden" id="sec-sugarnames"><h3 id="sugarnames-title"></h3><div id="sugarnames" class="ord"></div></div>
     <div class="sec hidden" id="sec-words"><h3>Naam ka matlab</h3><div id="words-list" style="display:flex;flex-direction:column;gap:8px"></div></div>
-    </div>
-  <div id="dock">
     <div class="sec hidden" id="sec-category">
       <span style="font-size:14px;font-weight:600;color:var(--mute)">Category</span>
       <button id="btn-cat-browse" type="button"><span id="cat-name"></span><svg class="ic" style="width:16px;height:16px"><use href="#i-next"/></svg></button>
@@ -654,6 +652,8 @@ button:active{transform:none;opacity:.8}
       <h3>Safe alternative (ingredients ke hisaab se)</h3>
       <div id="safe-alt-list"></div>
     </div>
+    </div>
+  <div id="dock">
     <button id="btn-open-details" type="button"><span>Poori detail aur desh-wise ban</span><svg class="ic"><use href="#i-arrow"/></svg></button>
 
     <div class="row" id="action-row">
@@ -2064,7 +2064,7 @@ button:active{transform:none;opacity:.8}
         b.textContent = lbl; b.disabled = !!disabled;
         if (!disabled && !active) b.onclick = () => {
           runOnlineSearch(q, pg);
-          const sc = document.getElementById('search-status');
+          const sc = document.getElementById('lookup-status');
           if (sc) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
         return b;
@@ -2076,7 +2076,7 @@ button:active{transform:none;opacity:.8}
     }
 
     async function runOnlineSearch(q, page = 1, preMatches = []) {
-      const statusEl = document.getElementById('search-status');
+      const statusEl = document.getElementById('lookup-status');
       const resultsBox = document.getElementById('search-results');
       const pagerEl = document.getElementById('search-pager');
       const skelEl2 = document.getElementById('search-skeleton');
@@ -2402,31 +2402,81 @@ button:active{transform:none;opacity:.8}
 
     // ---- Category & Safe Alternatives (based on ingredients)
     const CAT_MAP = [
-      { id: 'Health Drinks & Powders', q: 'horlicks bournvita protein malt', rx: /\b(horlicks|bournvita|complan|boost|protinex|protein|malt|energy drink powder)\b/i },
-      { id: 'Drinks & Juices', q: 'juice drink soda beverage', rx: /\b(juice|frooti|maaza|slice|tropicana|real|coke|pepsi|sprite|soda|cola|beverage|nectar|lemonade|drink)\b/i },
-      { id: 'Chips & Snacks', q: 'chips kurkure namkeen snacks', rx: /\b(chips|kurkure|lays|balaji|namkeen|puff|nachos|popcorn|snack|sev|bhujia|tapioca|wafer)\b/i },
-      { id: 'Biscuits & Cookies', q: 'biscuits cookies crackers', rx: /\b(biscuit|cookie|parle|oreo|marie|bourbon|digestive|rusk|cracker|cream biscuit)\b/i },
-      { id: 'Chocolates & Sweets', q: 'chocolate cocoa candy', rx: /\b(choco|chocolate|cocoa|nutella|candy|toffee|barfi|laddu|sweet|hazelnut spread)\b/i },
-      { id: 'Noodles & Pasta', q: 'noodles pasta maggi', rx: /\b(noodle|maggi|yippee|pasta|ramen|vermicelli|macaroni)\b/i },
-      { id: 'Breakfast & Oats', q: 'oats muesli cornflakes cereal', rx: /\b(oats|muesli|cornflakes|cereal|chocos|granola)\b/i },
-      { id: 'Staples & Atta', q: 'atta rice dal oil ghee', rx: /\b(atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|oil|ghee)\b/i }
+      { id: 'Health Drinks & Powders', q: 'malt', rx: /\b(horlicks|bournvita|complan|boost|protinex|protein|malt|energy drink powder)\b/i },
+      { id: 'Drinks & Juices', q: 'juice', rx: /\b(juice|frooti|maaza|slice|tropicana|real|coke|pepsi|sprite|soda|cola|beverage|nectar|lemonade|drink)\b/i },
+      { id: 'Chips & Snacks', q: 'snacks', rx: /\b(chips|kurkure|lays|balaji|namkeen|puff|nachos|popcorn|snack|sev|bhujia|tapioca|wafer)\b/i },
+      { id: 'Biscuits & Cookies', q: 'biscuits', rx: /\b(biscuit|cookie|parle|oreo|marie|bourbon|digestive|rusk|cracker|cream biscuit)\b/i },
+      { id: 'Chocolates & Sweets', q: 'chocolate', rx: /\b(choco|chocolate|cocoa|nutella|candy|toffee|barfi|laddu|sweet|hazelnut spread)\b/i },
+      { id: 'Noodles & Pasta', q: 'noodles', rx: /\b(noodle|maggi|yippee|pasta|ramen|vermicelli|macaroni)\b/i },
+      { id: 'Breakfast & Oats', q: 'oats', rx: /\b(oats|muesli|cornflakes|cereal|chocos|granola)\b/i },
+      { id: 'Staples & Atta', q: 'atta', rx: /\b(atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|oil|ghee)\b/i }
     ];
+    const CAT_ALT_CACHE = new Map();
     function detectCategory(p) {
       const hay = [p && p.category, p && p.name, p && p.brand].filter(Boolean).join(' ');
       const hit = CAT_MAP.find(c => c.rx.test(hay));
       return hit || { id: 'Packaged Foods', q: String((p && p.name) || '').split(/\s+/)[0] || 'snacks' };
     }
-    function buildSafeSwapTips(p) {
-      const ing = String((p && p.ingredientsText) || '').toLowerCase();
-      const tips = [];
-      if (/palm|palmolein|vegetable fat/.test(ing)) tips.push('Palm / vegetable oil ke bina (rice bran, groundnut ya baked/roasted) option dekho.');
-      if ((p && p.spoonsServing >= 3) || (p && p.spoons100 >= 2.5) || /maltodextrin|liquid glucose|invert/.test(ing)) tips.push('Kam chini ya bina added sugar / maltodextrin wala option chuno.');
-      if (/refined wheat|maida/.test(ing)) tips.push('Maida ki jagah 100% whole wheat, oats ya millet wala pack behtar rahega.');
-      if (/635|621|102|110|129|150d|211/.test(ing) || (p && (p.matchedRules || []).some(r => r.severity === 'red'))) tips.push('Artificial colour / flavour enhancer (INS 635/102/110) ke bina plain variant dekho.');
-      if (!tips.length) tips.push('Kam ingredients aur kam chini/namak wala simple pack behtar rahega.');
-      return tips.slice(0, 2);
+    function isSaferAlt(cand, cur) {
+      if (!cand || !cur || cand.name === cur.name) return false;
+      if (cand.ingMissing && cand.sugarMissing) return false;
+      if (cand.verdictTone === 'emerald') return true;
+      if (cur.verdictTone === 'red' && cand.verdictTone === 'amber' && !cand.sugarMissing && cand.spoons100 <= cur.spoons100) return true;
+      return false;
     }
-    function renderCategoryAndAlts(p) {
+    function offProdToRaw(prod) {
+      const nutr = prod.nutriments || {};
+      const hasSugarVal = nutr.sugars_100g != null || nutr['sugars_100ml'] != null || (nutr.sugars_serving != null && prod.serving_quantity);
+      let sugar100 = Number(nutr.sugars_100g ?? nutr['sugars_100ml'] ?? 0);
+      if (nutr.sugars_100g == null && nutr['sugars_100ml'] == null && nutr.sugars_serving != null && prod.serving_quantity) {
+        sugar100 = Math.round(((Number(nutr.sugars_serving) / Number(prod.serving_quantity)) * 100) * 10) / 10;
+      }
+      let packQty = Number(prod.product_quantity) || 0;
+      if (!packQty && prod.quantity) {
+        const m = String(prod.quantity).match(/(\d+(?:\.\d+)?)\s*(ml|g|l|kg)/i);
+        if (m) {
+          packQty = parseFloat(m[1]);
+          if (m[2].toLowerCase() === 'l' || m[2].toLowerCase() === 'kg') packQty *= 1000;
+        }
+      }
+      const unitStr = detectUnit(prod);
+      const packMeta = detectPackUsage(prod, packQty, unitStr);
+      return {
+        barcode: prod.code || prod._id || 'Live',
+        name: prod.product_name,
+        brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
+        category: prod.categories || '',
+        imageUrl: prod.image_front_small_url || prod.image_thumb_url || '',
+        unit: packMeta.unit,
+        source: 'Live Search (Cached)',
+        sugarMissing: !hasSugarVal,
+        sugarPer100: sugar100,
+        sodiumMg100: Math.round(Number(nutr.sodium_100g ?? nutr['sodium_100ml'] ?? 0) * 1000),
+        satFat100: Number(nutr['saturated-fat_100g'] ?? 0),
+        calories100: Number(nutr['energy-kcal_100g'] ?? 0),
+        servingSize: packMeta.servingSize,
+        fullPackSize: packMeta.fullPackSize,
+        isDailyPack: packMeta.isDailyPack,
+        servingLabel: packMeta.servingLabel,
+        ingredientsText: prod.ingredients_text_en || prod.ingredients_text || 'Ingredients not listed',
+        claimVsReality: 'Live search se mila aur offline cache mein save ho gaya.',
+        extraFlags: []
+      };
+    }
+    function drawAltButtons(altList, alts) {
+      altList.innerHTML = '';
+      alts.forEach(alt => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'alt-item';
+        const thumb = alt.imageUrl ? `<img src="${esc(alt.imageUrl)}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none" onerror="this.remove()" />` : '';
+        b.innerHTML = `${thumb}<div style="flex:1;min-width:0"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><small></small></div><svg class="ic" style="width:16px;height:16px;flex:none"><use href="#i-next"/></svg>`;
+        b.querySelector('b').textContent = alt.name;
+        b.querySelector('small').textContent = (alt.verdictTone === 'emerald' ? L('Theek-thaak') : L('Be Careful')) + (alt.sugarMissing ? '' : ' • ' + alt.spoonsServing + ' ' + L('Chammach'));
+        b.onclick = () => openTruthSheet(alt);
+        altList.appendChild(b);
+      });
+    }
+    async function renderCategoryAndAlts(p) {
       const cat = detectCategory(p);
       const secCat = $('sec-category'), catBtn = $('btn-cat-browse'), catLbl = $('cat-name');
       if (secCat && catBtn && catLbl) {
@@ -2445,24 +2495,42 @@ button:active{transform:none;opacity:.8}
       const showAlt = p && (p.verdictTone === 'red' || p.verdictTone === 'amber') && !p.allDataMissing;
       altBox.classList.toggle('hidden', !showAlt);
       if (!showAlt) return;
-      altList.innerHTML = '';
-      const pool = getAllOfflineProducts().filter(x => x.name !== p.name && detectCategory(x).id === cat.id)
+
+      const localPool = getAllOfflineProducts()
+        .filter(x => detectCategory(x).id === cat.id)
         .map(x => evaluateProduct(x))
-        .filter(x => x.verdictTone === 'emerald' || (x.verdictTone === 'amber' && p.verdictTone === 'red' && !x.sugarMissing && x.spoons100 < p.spoons100))
-        .slice(0, 2);
-      pool.forEach(alt => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'alt-item';
-        b.innerHTML = '<div><b></b><small></small></div><svg class="ic" style="width:16px;height:16px"><use href="#i-next"/></svg>';
-        b.querySelector('b').textContent = alt.name;
-        b.querySelector('small').textContent = (alt.verdictTone === 'emerald' ? L('Theek-thaak') : L('Be Careful')) + (alt.sugarMissing ? '' : ' • ' + alt.spoonsServing + ' ' + L('Chammach'));
-        b.onclick = () => openTruthSheet(alt);
-        altList.appendChild(b);
-      });
-      const tipDiv = document.createElement('div');
-      tipDiv.className = 'alt-tip';
-      tipDiv.textContent = buildSafeSwapTips(p).map(L).join(' ');
-      altList.appendChild(tipDiv);
+        .filter(x => isSaferAlt(x, p));
+      if (localPool.length >= 2) {
+        drawAltButtons(altList, localPool.slice(0, 3));
+        return;
+      }
+      if (localPool.length > 0) drawAltButtons(altList, localPool);
+      else altList.innerHTML = `<p style="font-size:13.5px;color:var(--mute)">${esc(L('Safe alternatives dhundh raha hoon…'))}</p>`;
+
+      try {
+        let fetched = CAT_ALT_CACHE.get(cat.q);
+        if (!fetched) {
+          const data = await offSearchJson(cat.q, 1);
+          fetched = (data.products || []).filter(pr => pr.product_name).map(pr => {
+            const raw = offProdToRaw(pr);
+            saveToOfflineCache(raw);
+            return evaluateProduct(raw);
+          });
+          CAT_ALT_CACHE.set(cat.q, fetched);
+        }
+        if (!state.currentProduct || state.currentProduct.name !== p.name) return;
+        const combined = [...localPool, ...fetched.filter(x => isSaferAlt(x, p) && !localPool.some(l => l.name === x.name))];
+        const unique = [];
+        combined.forEach(x => { if (!unique.some(u => u.name === x.name)) unique.push(x); });
+        unique.sort((a, b) => (a.verdictTone === 'emerald' ? 0 : 1) - (b.verdictTone === 'emerald' ? 0 : 1) || (a.spoons100 - b.spoons100));
+        if (unique.length > 0) {
+          drawAltButtons(altList, unique.slice(0, 3));
+        } else {
+          altList.innerHTML = `<p style="font-size:13.5px;color:var(--mute)">${esc(L('Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.'))}</p>`;
+        }
+      } catch {
+        if (!localPool.length) altBox.classList.add('hidden');
+      }
     }
 
     // ---- Tulna
@@ -2778,7 +2846,9 @@ button:active{transform:none;opacity:.8}
 ["Kam chini ya bina added sugar / maltodextrin wala option chuno.", "कम चीनी या बिना अलग से चीनी / माल्टोडेक्स्ट्रिन वाला विकल्प चुनें।", "ઓછી ખાંડ કે ઉમેરેલી ખાંડ / માલ્ટોડેક્સ્ટ્રિન વગરનો વિકલ્પ પસંદ કરો.", "Pick a lower-sugar option without added sugar or maltodextrin."],
 ["Maida ki jagah 100% whole wheat, oats ya millet wala pack behtar rahega.", "मैदे की जगह 100% साबुत गेहूँ, ओट्स या बाजरा/मिलेट वाला पैक बेहतर रहेगा।", "મેંદાની જગ્યાએ 100% ઘઉં, ઓટ્સ કે મિલેટ વાળું પેક વધુ સારું રહેશે.", "Choose 100% whole wheat, oats, or millet instead of maida."],
 ["Artificial colour / flavour enhancer (INS 635/102/110) ke bina plain variant dekho.", "कृत्रिम रंग / फ्लेवर एन्हांसर (INS 635/102/110) के बिना सादा विकल्प देखें।", "કૃત્રિમ રંગ / ફ્લેવર એન્હાન્સર (INS 635/102/110) વગરનો સાદો વિકલ્પ જુઓ.", "Look for a plain variant without artificial colours or flavour enhancers (INS 635/102/110)."],
-["Kam ingredients aur kam chini/namak wala simple pack behtar rahega.", "कम ingredients और कम चीनी/नमक वाला सादा पैक बेहतर रहेगा।", "ઓછા ingredients અને ઓછી ખાંડ/મીઠા વાળું સાદું પેક સારું રહેશે.", "A simpler pack with fewer ingredients and less sugar/salt is a safer pick."]];
+["Kam ingredients aur kam chini/namak wala simple pack behtar rahega.", "कम ingredients और कम चीनी/नमक वाला सादा पैक बेहतर रहेगा।", "ઓછા ingredients અને ઓછી ખાંડ/મીઠા વાળું સાદું પેક સારું રહેશે.", "A simpler pack with fewer ingredients and less sugar/salt is a safer pick."],
+["Safe alternatives dhundh raha hoon…", "सुरक्षित विकल्प ढूँढ रहे हैं…", "સુરક્ષિત વિકલ્પો શોધી રહ્યા છીએ…", "Finding safe alternatives…"],
+["Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.", "अभी इस कैटेगरी में कोई सुरक्षित विकल्प नहीं मिला — कैटेगरी पर टैप करके और देखें।", "હાલ આ કેટેગરીમાં કોઈ સુરક્ષિત વિકલ્પ મળ્યો નથી — કેટેગરી પર ટૅપ કરીને વધુ જુઓ.", "No safer option found here yet — tap Category to browse more."]];
     // =========================================================================
     // LANGUAGES: Hinglish (default) / हिन्दी / ગુજરાતી / English
     // Source text in the code is Hinglish; table maps it to the other languages.
