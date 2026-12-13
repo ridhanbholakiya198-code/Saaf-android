@@ -394,16 +394,20 @@
 
     function mergeWeb(base, f) {
       var raw = Object.assign({}, base);
-      if (f.ingredients && (!raw.ingredientsText || raw.ingMissing)) raw.ingredientsText = f.ingredients;
-      if (raw.sugarMissing && f.sugar != null) { raw.sugarPer100 = f.sugar; raw.sugarMissing = false; }
-      if (!base.sodium100 && f.sodiumMg != null) raw.sodiumMg100 = f.sodiumMg;
-      if (!base.satFat100 && f.satFat != null) raw.satFat100 = f.satFat;
-      if (!base.calories100 && f.kcal != null) raw.calories100 = f.kcal;
+      var used = false;
+      var cleanIng = typeof cleanIngredientsText === 'function' ? cleanIngredientsText(f.ingredients) : String(f.ingredients || '').trim();
+      if (cleanIng && (!raw.ingredientsText || raw.ingMissing)) { raw.ingredientsText = cleanIng; raw.ingMissing = false; used = true; }
+      if (raw.sugarMissing && f.sugar != null) { raw.sugarPer100 = f.sugar; raw.sugarMissing = false; used = true; }
+      if (!base.sodium100 && f.sodiumMg != null) { raw.sodiumMg100 = f.sodiumMg; used = true; }
+      if (!base.satFat100 && f.satFat != null) { raw.satFat100 = f.satFat; used = true; }
+      if (!base.calories100 && f.kcal != null) { raw.calories100 = f.kcal; used = true; }
       if (String(base.servingLabel).indexOf('Standard') === 0 && f.pack > 0) {
         raw.servingSize = f.pack; raw.unit = f.unit; raw.servingLabel = '1 Pack (' + f.pack + f.unit + ')';
+        used = true;
       }
+      if (!used) return base;
       raw.source = f.sourceLabel || 'Web search se (verify karo)';
-      raw.claimVsReality = 'Open Food Facts mein poora data nahi tha; ' + raw.source + ' mila. Pack ke label se match karke dekho.';
+      raw.claimVsReality = (typeof L === 'function') ? L('Open Food Facts mein poora data nahi tha; {0} mila. Pack ke label se match karke dekho.', L(raw.source)) : ('Open Food Facts mein poora data nahi tha; ' + raw.source + ' mila. Pack ke label se match karke dekho.');
       var ev = evaluateProduct(raw);
       saveToOfflineCache(ev);
       return ev;
