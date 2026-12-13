@@ -1613,9 +1613,9 @@ button:active{transform:none;opacity:.8}
         missingCta.classList.remove('hidden');
       } else {
         missingCta.classList.add('hidden');
-        if (spoons >= 3) {
+        if (spoons >= 3 || (state.unitMode === 'serving' && p.spoons100 >= 5)) {
           levelTag.textContent = 'Zyada';
-        } else if (spoons >= 1.5) {
+        } else if (spoons >= 1.5 || p.spoons100 >= 2.5) {
           levelTag.textContent = 'Beech';
         } else {
           levelTag.textContent = 'Kam';
@@ -1882,7 +1882,8 @@ button:active{transform:none;opacity:.8}
     // 6. BARCODE SCANNER & OFFLINE + LIVE SEARCH
     // =========================================================================
     // Search: 3 raaste ek saath (naya search server + India + world). Jo pehle sahi jawab de wahi use hoga.
-    const SEARCH_FIELDS = 'code,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_ingredients_url,image_nutrition_url';
+    const SEARCH_FIELDS = 'code,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url,image_ingredients_url,image_nutrition_url';
+    const SEARCH_MEM_CACHE = new Map();
     function detectUnit(prod) {
       const pqUnit = String(prod.product_quantity_unit || '').trim().toLowerCase();
       if (pqUnit === 'g' || pqUnit === 'kg') return 'g';
@@ -1902,22 +1903,66 @@ button:active{transform:none;opacity:.8}
     function getJson(url, ms) {
       return fetchT(url, ms).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
-    function offSearchJson(q, page = 1) {
+    function scoreOffProd(p, isIndia) {
+      const nu = p.nutriments || {};
+      const hasImg = !!(p.image_front_small_url || p.image_thumb_url || p.image_front_url || p.image_url);
+      const hasSug = numVal(nu.sugars_100g) !== null || numVal(nu['sugars_100ml']) !== null || numVal(nu.sugars_serving) !== null;
+      const hasIng = !!((p.ingredients_text_en || p.ingredients_text || '').trim().length > 5);
+      return (isIndia ? 8 : 0) + (hasImg ? 4 : 0) + (hasSug ? 3 : 0) + (hasIng ? 2 : 0) + (p.brands ? 1 : 0);
+    }
+    async function offSearchJson(q, page = 1, retry = 1) {
       const enc = encodeURIComponent(q);
       const pg = Math.max(1, Number(page) || 1);
-      const legacy = (h) => getJson(`https://${h}.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page=${pg}&page_size=12&fields=${SEARCH_FIELDS}`, 12000)
-        .then(d => { if (!d.products || !d.products.length) throw new Error('EMPTY'); return d; });
-      const modern = getJson(`https://search.openfoodfacts.org/search?q=${enc}&page=${pg}&page_size=12&fields=code`, 8000)
+      const cacheKey = q.toLowerCase().trim() + '|' + pg;
+      if (SEARCH_MEM_CACHE.has(cacheKey)) return SEARCH_MEM_CACHE.get(cacheKey);
+      const legacy = (h) => getJson(`https://${h}.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page=${pg}&page_size=16&fields=${SEARCH_FIELDS}`, 10000);
+      const modern = () => getJson(`https://search.openfoodfacts.org/search?q=${enc}&page=${pg}&page_size=16&fields=code`, 7500)
         .then(d => {
           const codes = (d.hits || d.products || []).map(h => h.code || h._id).filter(Boolean);
-          if (!codes.length) throw new Error('EMPTY');
-          return getJson(`https://world.openfoodfacts.org/api/v2/search?code=${codes.join(',')}&fields=${SEARCH_FIELDS}`, 8000);
+          if (!codes.length) return { products: [] };
+          return getJson(`https://world.openfoodfacts.org/api/v2/search?code=${codes.join(',')}&fields=${SEARCH_FIELDS}`, 7500);
         });
-      return Promise.any([modern, legacy('in'), legacy('world')]).catch(agg => {
-        const errs = (agg.errors || []).map(e => (e && e.message) || 'fail');
-        if (errs.includes('EMPTY')) return { products: [] };
-        const err = new Error(errs.join(', ')); err.detail = errs.join(' | '); throw err;
-      });
+      const res = await Promise.allSettled([legacy('in'), modern()]);
+      let inProds = res[0].status === 'fulfilled' && res[0].value && Array.isArray(res[0].value.products) ? res[0].value.products : [];
+      let wProds = res[1].status === 'fulfilled' && res[1].value && Array.isArray(res[1].value.products) ? res[1].value.products : [];
+      if (!inProds.length && !wProds.length) {
+        try {
+          const wd = await legacy('world');
+          if (wd && Array.isArray(wd.products)) wProds = wd.products;
+        } catch {}
+      }
+      if (!inProds.length && !wProds.length) {
+        const allFailed = res.every(r => r.status === 'rejected');
+        if (allFailed && retry > 0) {
+          await new Promise(r => setTimeout(r, 500));
+          return offSearchJson(q, page, retry - 1);
+        }
+        if (allFailed) {
+          const errs = res.map(r => (r.reason && r.reason.message) || 'fail');
+          const err = new Error(errs.join(', ')); err.detail = errs.join(' | '); throw err;
+        }
+        return { products: [] };
+      }
+      const seenCode = new Set(), seenKey = new Set(), merged = [];
+      const addList = (arr, isIn) => {
+        arr.forEach(p => {
+          if (!p || !p.product_name) return;
+          const code = String(p.code || p._id || '');
+          const nk = String(p.product_name).toLowerCase().trim() + '|' + String(p.brands || '').toLowerCase().split(',')[0].trim() + '|' + String(p.quantity || '').toLowerCase().trim();
+          if ((code && seenCode.has(code)) || seenKey.has(nk)) return;
+          if (code) seenCode.add(code);
+          seenKey.add(nk);
+          merged.push({ p, sc: scoreOffProd(p, isIn) });
+        });
+      };
+      addList(inProds, true);
+      addList(wProds, false);
+      merged.sort((a, b) => b.sc - a.sc);
+      const rich = merged.filter(x => x.sc >= 5);
+      const finalProds = (rich.length >= 6 ? rich : merged).slice(0, 12).map(x => x.p);
+      const out = { products: finalProds };
+      SEARCH_MEM_CACHE.set(cacheKey, out);
+      return out;
     }
 
     async function fetchOpenFoodFacts(barcode) {
@@ -1928,7 +1973,7 @@ button:active{transform:none;opacity:.8}
       if (localMatch) return evaluateProduct(localMatch);
 
       try {
-        const res = await fetchT(`https://world.openfoodfacts.org/api/v2/product/${cleanCode}.json?fields=product_name,brands,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url`, 7000);
+        const res = await fetchT(`https://world.openfoodfacts.org/api/v2/product/${cleanCode}.json?fields=product_name,brands,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url`, 7000);
         if (!res.ok) throw new Error('Network error');
         const data = await res.json();
         if (data.status !== 1 || !data.product) return null;
@@ -1962,7 +2007,7 @@ button:active{transform:none;opacity:.8}
           barcode: cleanCode,
           name: prod.product_name || `Product ${cleanCode}`,
           brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
-          imageUrl: prod.image_front_small_url || prod.image_thumb_url || '',
+          imageUrl: prod.image_front_small_url || prod.image_thumb_url || prod.image_front_url || prod.image_url || '',
           ingImageUrl: prod.image_ingredients_url || '',
           nutriImageUrl: prod.image_nutrition_url || '',
           unit: packMeta.unit,
@@ -2000,7 +2045,9 @@ button:active{transform:none;opacity:.8}
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'res';
-        const thumbHtml = item.imageUrl ? `<img class="thumb" src="${esc(item.imageUrl)}" alt="" loading="lazy" onerror="this.remove()" />` : '';
+        const thumbHtml = item.imageUrl
+          ? `<img class="thumb" src="${esc(item.imageUrl)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\'thumb\' style=\'display:grid;place-items:center;color:var(--mute)\'><svg class=\'ic\' style=\'width:20px;height:20px\'><use href=\'#i-scan\'/></svg></span>'" />`
+          : `<span class="thumb" style="display:grid;place-items:center;color:var(--mute)"><svg class="ic" style="width:20px;height:20px"><use href="#i-scan"/></svg></span>`;
         btn.innerHTML = `${thumbHtml}<i class="dot ${evaled.verdictTone === 'red' ? 'red' : evaled.verdictTone === 'amber' ? 'amber' : 'green'}"></i><div><b>${esc(item.name)}</b><small>${esc(item.brand || 'Saved / Global')} • ${item.sugarMissing ? 'Sugar data missing' : evaled.spoonsServing + ' chammach'}</small></div><svg class="ic"><use href="#i-next"/></svg>`;
         btn.addEventListener('click', () => {
           statusEl.classList.add('hidden');
@@ -2083,7 +2130,7 @@ button:active{transform:none;opacity:.8}
       if (rBox) { rBox.innerHTML = ''; rBox.classList.add('hidden'); rBox.classList.remove('flex'); }
       if (pEl) { pEl.innerHTML = ''; pEl.classList.add('hidden'); }
       if (skEl) skEl.classList.add('hidden');
-      if (stEl) { stEl.textContent = L('Product ka naam (e.g. Oreo, Frooti, Lays) ya barcode number daalo.'); stEl.classList.remove('hidden'); }
+      if (stEl) { stEl.textContent = ''; stEl.classList.add('hidden'); }
     }
     window.clearSearchUI = clearSearchUI;
     ['input', 'search'].forEach(evName => {
@@ -2154,7 +2201,7 @@ button:active{transform:none;opacity:.8}
             name: prod.product_name,
             brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
             category: prod.categories || '',
-            imageUrl: prod.image_front_small_url || prod.image_thumb_url || '',
+            imageUrl: prod.image_front_small_url || prod.image_thumb_url || prod.image_front_url || prod.image_url || '',
             unit: packMeta.unit,
             source: 'Live Search (Cached)',
             sugarMissing: !hasSugarVal,
@@ -2195,7 +2242,7 @@ button:active{transform:none;opacity:.8}
         }
         statusEl.textContent = navigator.onLine === false
           ? L('Internet nahi hai. Photo / Text tab use karo!')
-          : L('Search server abhi busy hai. Dobara "Dhundo" dabao ya barcode scan karo. (' + (err && err.detail ? err.detail : 'error') + ')');
+          : L('Search server abhi busy hai. Dobara "Dhundo" dabao ya barcode scan karo.');
       }
     }
 
@@ -2493,7 +2540,7 @@ button:active{transform:none;opacity:.8}
         name: prod.product_name,
         brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
         category: prod.categories || '',
-        imageUrl: prod.image_front_small_url || prod.image_thumb_url || '',
+        imageUrl: prod.image_front_small_url || prod.image_thumb_url || prod.image_front_url || prod.image_url || '',
         unit: packMeta.unit,
         source: 'Live Search (Cached)',
         sugarMissing: !hasSugarVal,
@@ -2589,7 +2636,7 @@ button:active{transform:none;opacity:.8}
           altList.innerHTML = `<p style="font-size:13.5px;color:var(--mute)">${esc(L('Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.'))}</p>`;
         }
       } catch {
-        if (!localPool.length) altBox.classList.add('hidden');
+        if (!localPool.length) altList.innerHTML = `<p style="font-size:13.5px;color:var(--mute)">${esc(L('Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.'))}</p>`;
       }
     }
 
