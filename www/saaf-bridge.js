@@ -169,7 +169,7 @@
       }
     }
 
-    async function takePhoto() {
+    async function takePhoto(append) {
       var st = g('photo-status');
       try {
         var ph = await takePhotoSafe();
@@ -178,14 +178,25 @@
         if (st) { st.textContent = 'Packet padh raha hoon (offline)…'; st.classList.remove('hidden'); }
         if (!TR) throw new Error('TextRecognition plugin missing');
         var res = await TR.processImage({ path: imgPath });
-        var text = rowAlign(res);
-        if (g('paste-ingredients')) g('paste-ingredients').value = text;
+        var newText = rowAlign(res);
+        var pasteEl = g('paste-ingredients');
+        var prevText = (append && pasteEl && pasteEl.value) ? pasteEl.value.trim() : '';
+        var text = prevText ? (prevText + '\n' + newText) : newText;
+        if (pasteEl) pasteEl.value = text;
+        if (g('btn-photo-add')) g('btn-photo-add').classList.toggle('hidden', !text.trim());
         var raw = analyzeLabelText(text, {
           barcode: 'Photo OCR', name: 'Scanned Packet', brand: 'Offline OCR (ML Kit)', source: 'Photo Scan',
           claim: 'Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.'
         });
         if (!raw.ingredientsText && raw.sugarMissing && !raw.sodiumMg100 && !raw.calories100 && !raw.satFat100) {
-          if (st) { st.textContent = 'Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.'; st.classList.remove('hidden'); }
+          var isWrongSide = /\b(fssai|lic\.?\s*no|manufactured\s+by|mktd\.?\s*by|marketed\s+by|batch\s+no|mrp|customer\s+care|consumer\s+care|regd\.?\s*office|best\s+before|net\s*wt)\b/i.test(newText);
+          if (st) {
+            st.textContent = isWrongSide
+              ? 'Ye side sirf address/FSSAI/barcode hai. Pack ke us hisse ki photo lo jahan "Ingredients" ya "Nutrition Information" likha ho.'
+              : 'Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.';
+            st.classList.remove('hidden');
+          }
+          if (!append && pasteEl) { pasteEl.value = ''; if (g('btn-photo-add')) g('btn-photo-add').classList.add('hidden'); }
           return;
         }
         if (st) st.classList.add('hidden');
