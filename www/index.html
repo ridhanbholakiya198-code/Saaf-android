@@ -1692,7 +1692,18 @@ button:active{transform:none;opacity:.8}
 
       const line = document.getElementById('sugar-line'), note = document.getElementById('sugar-note');
       const basis = state.unitMode === 'serving' ? p.servingLabel : '100 ke hisaab se';
-      line.textContent = isSugarMissing ? '' : `Chini: ${basis} • din ki limit ka ${Math.round((spoons / 6) * 100)}%`;
+      if (isSugarMissing) {
+        line.textContent = '';
+      } else {
+        const whoRem = Math.round((6 - spoons) * 10) / 10;
+        const whoOver = Math.round((spoons - 6) * 10) / 10;
+        const whoNote = spoons > 6
+          ? L(`WHO daily limit: max 6 chammach/din (25g) • ${whoOver} chammach zyada`)
+          : spoons === 6
+            ? L('WHO daily limit: max 6 chammach/din (25g) • Poori limit bhar gayi')
+            : L(`WHO daily limit: max 6 chammach/din (25g) • ${whoRem} chammach baaki`);
+        line.textContent = `${L('Chini: ' + basis)} • ${whoNote}`;
+      }
       note.textContent = /verify/i.test(String(p.source || '')) ? p.source : (!isSugarMissing && Math.round(spoons) === 0 ? 'Almost 0 added spoons' : '');
       line.classList.toggle('hidden', isSugarMissing);
 
@@ -1913,8 +1924,10 @@ button:active{transform:none;opacity:.8}
       const hasImg = !!(p.image_front_small_url || p.image_thumb_url || p.image_front_url || p.image_url);
       const hasSug = numVal(nu.sugars_100g) !== null || numVal(nu['sugars_100ml']) !== null || numVal(nu.sugars_serving) !== null;
       const hasIng = !!((p.ingredients_text_en || p.ingredients_text || '').trim().length > 5);
+      const ingRaw = (p.ingredients_text_en || p.ingredients_text || '').toLowerCase();
+      const isForeign = /\b(farine de|huile de|sucre|pâte de|germe de|amidon|poudres à|arôme|lait|blé|zutaten|zucker|milch|aceite|azúcar|agua|leche|harina)\b/i.test(ingRaw) && !p.ingredients_text_en;
       const pop = Math.min(4, Math.floor(Math.log10((Number(p.unique_scans_n) || 0) + 1)));
-      return (isIndia ? 8 : 0) + (hasImg ? 4 : 0) + (hasSug ? 3 : 0) + (hasIng ? 2 : 0) + (p.brands ? 1 : 0) + pop;
+      return (isIndia ? 8 : 0) + (hasImg ? 4 : 0) + (hasSug ? 3 : 0) + (hasIng ? 2 : 0) + (p.brands ? 1 : 0) + pop - (isForeign ? 6 : 0);
     }
     async function offSearchJson(q, page = 1, retry = 1) {
       const enc = encodeURIComponent(q);
@@ -2017,7 +2030,7 @@ button:active{transform:none;opacity:.8}
         const rawObj = {
           barcode: cleanCode,
           name: prod.product_name || `Product ${cleanCode}`,
-          brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
+          brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + String(prod.quantity).replace(/(\d+(?:\.\d+)?\s*(?:g|ml|kg|l))\s+(?:g|ml|kg|l)\b/gi, '$1').trim() : ''}`,
           imageUrl: prod.image_front_small_url || prod.image_thumb_url || prod.image_front_url || prod.image_url || '',
           ingImageUrl: prod.image_ingredients_url || '',
           nutriImageUrl: prod.image_nutrition_url || '',
@@ -2210,7 +2223,7 @@ button:active{transform:none;opacity:.8}
           const obj = {
             barcode: prod.code || prod._id || 'Live',
             name: prod.product_name,
-            brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
+            brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + String(prod.quantity).replace(/(\d+(?:\.\d+)?\s*(?:g|ml|kg|l))\s+(?:g|ml|kg|l)\b/gi, '$1').trim() : ''}`,
             category: prod.categories || '',
             imageUrl: prod.image_front_small_url || prod.image_thumb_url || prod.image_front_url || prod.image_url || '',
             unit: packMeta.unit,
@@ -2407,13 +2420,24 @@ button:active{transform:none;opacity:.8}
       const out = [], used = new Set();
       const add = (key, front, real) => { if (!used.has(key) && out.length < 3) { used.add(key); out.push({ front, real }); } };
       let m;
-      if ((m = n.match(/\b(fruit|juice|mango|orange|apple|guava|lychee|litchi|pineapple|coconut|pulp)\b/))) {
-        const pct = pctOf(tokens, /(fruit|juice|pulp|puree|concentrate|mango|orange|apple|guava|lychee|litchi|pineapple|coconut)/);
+      if ((m = (n + ' ' + (p.category || '').toLowerCase()).match(/\b(fruit|juice|nectar|pulp|frooti|maaza|slice|tropicana|real|appy|paper boat|minute maid|mango|orange|apple|guava|lychee|litchi|pineapple|coconut)\b/)) && !/\b(biscuit|cookie|choco|cake)\b/.test(n)) {
+        let sumPct = 0;
+        tokens.forEach(t => {
+          if (/(fruit|juice|pulp|puree|concentrate|mango|orange|apple|guava|lychee|litchi|pineapple|coconut)/i.test(t)) {
+            const pm = t.match(/(\d+(?:\.\d+)?)\s*%/);
+            if (pm) sumPct += parseFloat(pm[1]);
+          }
+        });
+        const pct = sumPct > 0 ? Math.min(100, Math.round(sumPct * 10) / 10) : pctOf(tokens, /(fruit|juice|pulp|puree|concentrate)/);
         add('fruit', `"${m[1].charAt(0).toUpperCase() + m[1].slice(1)}" (naam mein)`, `${pct ? 'Fruit wala hissa: ' + pct + '%' : 'Fruit ka % label mein nahi likha'}. Pehla ingredient: ${first}.`);
       }
+      if (/\b(ketchup|sauce)\b/.test(n)) {
+        const tPct = pctOf(tokens, /(tomato|paste|puree)/);
+        add('ketchup', `"${/fresh/i.test(n) ? 'Fresh ' : ''}Ketchup / Sauce"`, `${tPct ? 'Tomato paste: ' + tPct + '%' : 'Tomato % label mein nahi likha'}. Baaki hissa chini, paani aur namak ho sakta hai.`);
+      }
       const hasDairy = /(milk|cream(?!e)|butter|dairy|whey)/.test(ing);
-      if (/\bcreme\b/.test(n)) add('cream', '"Creme"', hasDairy ? 'Ingredients mein doodh/cream ka naam hai.' : `Ingredients mein doodh ya cream nahi likha. Pehle 3: ${tokens.slice(0, 3).map(cleanTok).join(', ')}.`);
-      else if (/\bcream\b/.test(n) && !hasDairy) add('cream', '"Cream"', `Ingredients mein doodh ya cream nahi likha. Pehle 3: ${tokens.slice(0, 3).map(cleanTok).join(', ')}.`);
+      if (/\bcreme\b/.test(n + ' ' + ing)) add('cream', '"Creme"', hasDairy ? 'Ingredients mein doodh/cream ka naam hai.' : `Ingredients mein doodh ya cream nahi likha. Pehle 3: ${tokens.slice(0, 3).map(cleanTok).join(', ')}.`);
+      else if (/\b(cream|oreo|bourbon)\b/.test(n) && !hasDairy) add('cream', '"Cream / Filling"', `Ingredients mein doodh ya cream nahi likha. Pehle 3: ${tokens.slice(0, 3).map(cleanTok).join(', ')}.`);
       if (/\b(choco|chocolate|chocolatey|cocoa)\b/.test(n)) {
         const pct = pctOf(tokens, /(cocoa|chocolate)/), pal = /(palm|vegetable fat|vegetable oil)/.test(ing), cb = /cocoa butter/.test(ing);
         add('choco', '"Choco" / "Chocolate"', `Cocoa ya chocolate: ${pct ? pct + '%' : '% label mein nahi likha'}.${pal && !cb ? ' Cocoa butter ki jagah palm/vegetable fat likha hai.' : ''}`);
@@ -2439,6 +2463,8 @@ button:active{transform:none;opacity:.8}
 
     const TERMS = [
       [/\bcreme\b/, 'Creme', '"Creme" aksar doodh ki cream nahi hoti; chini aur tel jaisi filling hoti hai. Ingredients dekho.'],
+      [/\bfresh\b/, 'Fresh', '"Fresh" sirf brand name ya marketing word ho sakta hai — asli ingredients peeche label mein dekho.'],
+      [/\b(original|classic)\b/, 'Original / Classic', '"Original" ya "Classic" ka matlab kam chini ya healthy hona nahi hota.'],
       [/frozen dessert/, 'Frozen dessert', 'Ye "ice cream" naam nahi hai. Aksar doodh ki jagah vegetable tel (palm) se banta hai.'],
       [/\bnectar\b/, 'Nectar', 'Nectar mein juice ke saath paani aur chini milayi jaati hai.'],
       [/\bdrink\b/, 'Drink', '"Drink" ka matlab juice nahi hota. Aksar paani + chini + thoda fruit concentrate.'],
@@ -2488,7 +2514,7 @@ button:active{transform:none;opacity:.8}
       $('sugarnames-title').textContent = `Chini ke ${names.length} alag naam mile`;
 
       // 4. Naam ka matlab
-      const nm = (p.name || '').toLowerCase(), wl = $('words-list'); wl.innerHTML = '';
+      const nm = [p.name, p.brand, p.ingredientsText].filter(Boolean).join(' ').toLowerCase(), wl = $('words-list'); wl.innerHTML = '';
       TERMS.filter(t => t[0].test(nm)).slice(0, 3).forEach(t => {
         const d = document.createElement('div'); d.className = 'wd'; d.innerHTML = '<b></b><span></span>';
         d.querySelector('b').textContent = t[1]; d.querySelector('span').textContent = t[2]; wl.appendChild(d);
@@ -2506,25 +2532,30 @@ button:active{transform:none;opacity:.8}
     // ---- Category & Safe Alternatives (based on ingredients)
     const CAT_MAP = [
       { id: 'Health Drinks & Powders', q: 'malt', rx: /\b(horlicks|bournvita|complan|boost|protinex|protein|malt|energy drink powder)\b/i },
-      { id: 'Drinks & Juices', q: 'juice', rx: /\b(juice|frooti|maaza|slice|tropicana|real|coke|pepsi|sprite|soda|cola|beverage|nectar|lemonade|drink)\b/i },
-      { id: 'Chips & Snacks', q: 'snacks', rx: /\b(chips|kurkure|lays|balaji|namkeen|puff|nachos|popcorn|snack|sev|bhujia|tapioca|wafer)\b/i },
-      { id: 'Biscuits & Cookies', q: 'biscuits', rx: /\b(biscuit|cookie|parle|oreo|marie|bourbon|digestive|rusk|cracker|cream biscuit)\b/i },
+      { id: 'Biscuits & Cookies', q: 'biscuits', rx: /\b(biscuit|biscuits|cookie|cookies|parle|oreo|marie|bourbon|digestive|rusk|cracker|cream biscuit|krackjack)\b/i },
       { id: 'Chocolates & Sweets', q: 'chocolate', rx: /\b(choco|chocolate|cocoa|nutella|candy|toffee|barfi|laddu|sweet|hazelnut spread)\b/i },
-      { id: 'Noodles & Pasta', q: 'noodles', rx: /\b(noodle|maggi|yippee|pasta|ramen|vermicelli|macaroni)\b/i },
+      { id: 'Noodles & Pasta', q: 'noodles', rx: /\b(noodle|noodles|maggi|yippee|pasta|ramen|vermicelli|macaroni)\b/i },
       { id: 'Breakfast & Oats', q: 'oats', rx: /\b(oats|muesli|cornflakes|cereal|chocos|granola)\b/i },
-      { id: 'Staples & Atta', q: 'atta', rx: /\b(atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|oil|ghee)\b/i }
+      { id: 'Staples & Atta', q: 'atta', rx: /\b(atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|oil|ghee|ketchup|sauce)\b/i },
+      { id: 'Drinks & Juices', q: 'juice', rx: /\b(juice|frooti|maaza|slice|tropicana|real|coke|pepsi|sprite|soda|cola|beverage|nectar|lemonade|drink)\b/i },
+      { id: 'Chips & Snacks', q: 'snacks', rx: /\b(chips|kurkure|lays|balaji|namkeen|puff|nachos|popcorn|snack|sev|bhujia|tapioca|wafer)\b/i }
     ];
     const CAT_ALT_CACHE = new Map();
     function detectCategory(p) {
-      const hay = [p && p.category, p && p.name, p && p.brand].filter(Boolean).join(' ');
-      const hit = CAT_MAP.find(c => c.rx.test(hay));
-      return hit || { id: 'Packaged Foods', q: String((p && p.name) || '').split(/\s+/)[0] || 'snacks' };
+      const primary = [p && p.name, p && p.brand].filter(Boolean).join(' ');
+      const hit1 = CAT_MAP.find(c => c.rx.test(primary));
+      if (hit1) return hit1;
+      const catStr = String((p && p.category) || '');
+      const hit2 = CAT_MAP.find(c => c.rx.test(catStr));
+      return hit2 || { id: 'Packaged Foods', q: String((p && p.name) || '').split(/\s+/)[0] || 'snacks' };
     }
     const NON_SNACK_RX = /\b(eggs?|vinegar|charcuterie|meat|pork|beef|chicken|fish|tuna|salmon|mutton|prawn)\b/i;
+    const FOREIGN_ING_RX = /\b(farine de|huile de|sucre|pâte de|germe de|amidon|poudres à|arôme|lait|blé|zutaten|zucker|milch|aceite|azúcar|agua|leche|harina)\b/i;
     function isSaferAlt(cand, cur) {
       if (!cand || !cur || cand.name === cur.name) return false;
       if (cand.ingMissing || cand.sugarMissing) return false;
       if (NON_SNACK_RX.test((cand.name || '') + ' ' + (cand.ingredientsText || ''))) return false;
+      if (FOREIGN_ING_RX.test(cand.ingredientsText || '')) return false;
       return cand.verdictTone === 'emerald';
     }
     function offProdToRaw(prod) {
@@ -2549,7 +2580,7 @@ button:active{transform:none;opacity:.8}
       return {
         barcode: prod.code || prod._id || 'Live',
         name: prod.product_name,
-        brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
+        brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + String(prod.quantity).replace(/(\d+(?:\.\d+)?\s*(?:g|ml|kg|l))\s+(?:g|ml|kg|l)\b/gi, '$1').trim() : ''}`,
         category: prod.categories || '',
         imageUrl: prod.image_front_small_url || prod.image_thumb_url || prod.image_front_url || prod.image_url || '',
         unit: packMeta.unit,
@@ -2597,6 +2628,7 @@ button:active{transform:none;opacity:.8}
       }
       const altBox = $('safe-alt-box'), altList = $('safe-alt-list');
       if (!altBox || !altList) return;
+      altList.innerHTML = '';
       const isAllMissing = Boolean(p && p.ingMissing && p.sugarMissing && !p.sodium100 && !p.satFat100 && !p.calories100);
       const showAlt = p && (p.verdictTone === 'red' || p.verdictTone === 'amber') && !isAllMissing;
       altBox.classList.toggle('hidden', !showAlt);
@@ -2968,7 +3000,15 @@ button:active{transform:none;opacity:.8}
 ["Kam ingredients aur kam chini/namak wala simple pack behtar rahega.", "कम ingredients और कम चीनी/नमक वाला सादा पैक बेहतर रहेगा।", "ઓછા ingredients અને ઓછી ખાંડ/મીઠા વાળું સાદું પેક સારું રહેશે.", "A simpler pack with fewer ingredients and less sugar/salt is a safer pick."],
 ["Safe alternatives dhundh raha hoon…", "सुरक्षित विकल्प ढूँढ रहे हैं…", "સુરક્ષિત વિકલ્પો શોધી રહ્યા છીએ…", "Finding safe alternatives…"],
 ["Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.", "अभी इस कैटेगरी में कोई सुरक्षित विकल्प नहीं मिला — कैटेगरी पर टैप करके और देखें।", "હાલ આ કેટેગરીમાં કોઈ સુરક્ષિત વિકલ્પ મળ્યો નથી — કેટેગરી પર ટૅપ કરીને વધુ જુઓ.", "No safer option found here yet — tap Category to browse more."],
-      ["Ek baar aur back dabao exit karne ke liye", "बाहर निकलने के लिए एक बार और बैक दबाएं", "બહાર નીકળવા માટે ફરી એકવાર બૅક દબાવો", "Press back again to exit"]];
+      ["Ek baar aur back dabao exit karne ke liye", "बाहर निकलने के लिए एक बार और बैक दबाएं", "બહાર નીકળવા માટે ફરી એકવાર બૅક દબાવો", "Press back again to exit"],
+      ["WHO daily limit: max 6 chammach/din (25g) • {0} chammach zyada", "WHO दैनिक सीमा: अधिकतम 6 चम्मच/दिन (25g) • {0} चम्मच अधिक", "WHO દૈનિક મર્યાદા: વધુમાં વધુ 6 ચમચી/દિવસ (25g) • {0} ચમચી વધુ", "WHO daily limit: max 6 spoons/day (25g) • {0} spoons over"],
+      ["WHO daily limit: max 6 chammach/din (25g) • Poori limit bhar gayi", "WHO दैनिक सीमा: अधिकतम 6 चम्मच/दिन (25g) • पूरी सीमा हो गई", "WHO દૈનિક મર્યાદા: વધુમાં વધુ 6 ચમચી/દિવસ (25g) • પૂરી મર્યાદા થઈ ગઈ", "WHO daily limit: max 6 spoons/day (25g) • Full limit reached"],
+      ["WHO daily limit: max 6 chammach/din (25g) • {0} chammach baaki", "WHO दैनिक सीमा: अधिकतम 6 चम्मच/दिन (25g) • {0} चम्मच बाकी", "WHO દૈનિક મર્યાદા: વધુમાં વધુ 6 ચમચી/દિવસ (25g) • {0} ચમચી બાકી", "WHO daily limit: max 6 spoons/day (25g) • {0} spoons left"],
+      ["Fresh", "फ्रेश (Fresh)", "ફ્રેશ (Fresh)", "Fresh"],
+      ['"Fresh" sirf brand name ya marketing word ho sakta hai — asli ingredients peeche label mein dekho.', '"फ्रेश" सिर्फ ब्रांड नाम या मार्केटिंग शब्द हो सकता है — असली सामग्री पीछे लेबल में देखें।', '"ફ્રેશ" ફક્ત બ્રાન્ડ નામ કે માર્કેટિંગ શબ્દ હોઈ શકે છે — અસલી સામગ્રી પાછળ લેબલમાં જુઓ.', '"Fresh" can just be a brand name or marketing word — check the real ingredients on the back label.'],
+      ["Original / Classic", "ओरिजिनल / क्लासिक", "ઓરિજિનલ / ક્લાસિક", "Original / Classic"],
+      ['"Original" ya "Classic" ka matlab kam chini ya healthy hona nahi hota.', '"ओरिजिनल" या "क्लासिक" का मतलब कम चीनी या स्वस्थ होना नहीं होता।', '"ઓરિજિનલ" કે "ક્લાસિક" નો અર્થ ઓછી ખાંડ કે હેલ્ધી હોવું નથી.', '"Original" or "Classic" does not mean low sugar or healthier.'],
+      ['"Cream / Filling"', '"क्रीम / फिलिंग"', '"ક્રીમ / ફિલિંગ"', '"Cream / Filling"']];
     // =========================================================================
     // LANGUAGES: Hinglish (default) / हिन्दी / ગુજરાતી / English
     // Source text in the code is Hinglish; table maps it to the other languages.
