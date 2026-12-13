@@ -1186,6 +1186,7 @@ button:active{transform:none;opacity:.8}
           if (NOISE_TOK.test(x) || JUNK_ING_TOK.test(x)) return false;
           if (/^[\d\s.,%:\/()\-–gmkclJ]+$/i.test(x)) return false;
           if (/\\u00[0-9a-f]{2}|<\/?[a-z]+|https?:\/\/|www\./i.test(x)) return false;
+          if (/[{}\[\]"]|":|:"|\b(?:declaredname|position|@context|@type|sku|gtin)\b/i.test(x)) return false;
           return true;
         });
       const out = toks.join(', ');
@@ -1193,8 +1194,16 @@ button:active{transform:none;opacity:.8}
     }
     const ING_STOP = '(?:allergen|contains\\s+(?:permitted|added|no|milk|soy|wheat|nuts)|may contain|nutrition(?:al)?|per\\s*100|approximate values|manufactured|marketed|mfd|best before|net\\s*(?:wt|weight|qty|quantity)|fssai|store in|storage|directions|customer care|use by|packed|consume)';
     function pNum(s) { return parseFloat(String(s).replace(',', '.')); }
+    function numVal(v) { if (v === '' || v == null) return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
     const DAILY_PACK_RX = /\b(horlicks|bournvita|complan|boost|protinex|protein|malt|oats|muesli|cornflakes|chocos|atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|honey|jam|spread|peanut butter|butter|ghee|oil|ketchup|sauce|mayo|coffee|tea|milk powder|jaggery)\b/i;
     function detectPackUsage(prod, packQty, unitStr) {
+      if (!packQty && prod) {
+        const qm = String((prod.product_name || '') + ' ' + (prod.brands || '')).match(/\b(\d+(?:\.\d+)?)\s*(ml|g|l|kg)\b/i);
+        if (qm) {
+          packQty = parseFloat(qm[1]);
+          if (qm[2].toLowerCase() === 'l' || qm[2].toLowerCase() === 'kg') packQty *= 1000;
+        }
+      }
       let srv = Number(prod && prod.serving_quantity) || 0;
       if (!srv && prod && prod.serving_size) {
         const sm = String(prod.serving_size).match(/(\d+(?:\.\d+)?)\s*(ml|g)/i);
@@ -1344,6 +1353,11 @@ button:active{transform:none;opacity:.8}
 
     function evaluateProduct(raw) {
       raw = { ...raw, ingredientsText: cleanIngredientsText(raw.ingredientsText) };
+      if (raw.isDailyPack === undefined) {
+        const pm = detectPackUsage({ product_name: raw.name, categories: raw.category, serving_quantity: raw.servingSize }, raw.fullPackSize || 0, raw.unit);
+        raw.isDailyPack = pm.isDailyPack;
+        if (!raw.fullPackSize && pm.fullPackSize) raw.fullPackSize = pm.fullPackSize;
+      }
       const textLower = (raw.ingredientsText || '').toLowerCase();
       const matchedRules = ADDITIVE_RULES.filter(rule =>
         rule.patterns.some(p => matchesPattern(textLower, p))
@@ -1658,17 +1672,18 @@ button:active{transform:none;opacity:.8}
       const fpBox = document.getElementById('full-pack-box');
       const fpToggle = document.getElementById('btn-full-pack-toggle');
       const fullSz = Number(p.fullPackSize) || 0;
-      const showFullPack = !isSugarMissing && p.isDailyPack && fullSz > 0 && fullSz !== Number(p.servingSize);
+      const effFullSz = fullSz > 0 ? fullSz : (p.isDailyPack ? 500 : 0);
+      const showFullPack = !isSugarMissing && p.isDailyPack && effFullSz > 0 && effFullSz !== Number(p.servingSize);
       if (fpWrap && fpBox && fpToggle) {
         fpWrap.classList.toggle('hidden', !showFullPack);
         fpBox.classList.add('hidden');
         fpToggle.setAttribute('aria-expanded', 'false');
         if (showFullPack) {
-          const fpSpoons = Math.round((((Number(p.sugarPer100) || 0) * fullSz / 100) / 4) * 10) / 10;
+          const fpSpoons = Math.round((((Number(p.sugarPer100) || 0) * effFullSz / 100) / 4) * 10) / 10;
           const u = (p.unit === 'g' || p.unit === 'ml') ? p.unit : 'g';
           const dailySp = Math.round((((Number(p.sugarPer100) || 0) * (Number(p.servingSize) || 25) / 100) / 4) * 10) / 10;
           const monthlySp = Math.round(dailySp * 30);
-          document.getElementById('full-pack-spoons').textContent = L(`${fullSz}${u} pack = ${fpSpoons} chammach total`);
+          document.getElementById('full-pack-spoons').textContent = L(`${effFullSz}${u} pack = ${fpSpoons} chammach total`);
           document.getElementById('full-pack-habit').textContent = L(`Daily-use pack: roz 1 serving lene par mahine mein ~${monthlySp} chammach sugar sirf isse aati hai.`);
           document.getElementById('full-pack-toggle-lbl').textContent = L('Poora pack dekhna hai?');
           document.getElementById('btn-use-full-pack').textContent = L('Pack size lagao');
@@ -1920,11 +1935,13 @@ button:active{transform:none;opacity:.8}
 
         const prod = data.product;
         const nutr = prod.nutriments || {};
-        const hasSugarVal = nutr.sugars_100g != null || nutr['sugars_100ml'] != null || (nutr.sugars_serving != null && prod.serving_quantity);
-        let sugar100 = Number(nutr.sugars_100g ?? nutr['sugars_100ml'] ?? 0);
-        if (nutr.sugars_100g == null && nutr['sugars_100ml'] == null && nutr.sugars_serving != null && prod.serving_quantity) {
-          sugar100 = Math.round(((Number(nutr.sugars_serving) / Number(prod.serving_quantity)) * 100) * 10) / 10;
+        const s100g = numVal(nutr.sugars_100g), s100ml = numVal(nutr['sugars_100ml']), sServ = numVal(nutr.sugars_serving), sQty = numVal(prod.serving_quantity);
+        const hasSugarVal = s100g !== null || s100ml !== null || (sServ !== null && sQty > 0);
+        let sugar100 = s100g !== null ? s100g : (s100ml !== null ? s100ml : 0);
+        if (s100g === null && s100ml === null && sServ !== null && sQty > 0) {
+          sugar100 = Math.round(((sServ / sQty) * 100) * 10) / 10;
         }
+        if (sugar100 < 0 || sugar100 > 100) sugar100 = 0;
         const sodium100mg = Math.round(Number(nutr.sodium_100g ?? nutr['sodium_100ml'] ?? 0) * 1000);
         const satFat100 = Number(nutr['saturated-fat_100g'] ?? nutr['saturated-fat_100ml'] ?? 0);
         const calories100 = Number(nutr['energy-kcal_100g'] ?? nutr['energy-kcal_100ml'] ?? 0);
@@ -1999,7 +2016,9 @@ button:active{transform:none;opacity:.8}
       const resultsBox = document.getElementById('search-results');
       resultsBox.classList.add('hidden');
 
+      const pgEl0 = document.getElementById('search-pager');
       if (!q) {
+        if (pgEl0) { pgEl0.innerHTML = ''; pgEl0.classList.add('hidden'); }
         statusEl.textContent = 'Product ka naam (e.g. Oreo, Frooti, Lays) ya barcode number daalo.';
         statusEl.classList.remove('hidden');
         return;
@@ -2052,6 +2071,27 @@ button:active{transform:none;opacity:.8}
       await runOnlineSearch(q, 1, offlineMatches);
     });
 
+    let searchSeq = 0;
+    function clearSearchUI() {
+      searchSeq++;
+      const inp = document.getElementById('barcode-input');
+      if (inp) inp.value = '';
+      const rBox = document.getElementById('search-results');
+      const pEl = document.getElementById('search-pager');
+      const skEl = document.getElementById('search-skeleton');
+      const stEl = document.getElementById('lookup-status');
+      if (rBox) { rBox.innerHTML = ''; rBox.classList.add('hidden'); rBox.classList.remove('flex'); }
+      if (pEl) { pEl.innerHTML = ''; pEl.classList.add('hidden'); }
+      if (skEl) skEl.classList.add('hidden');
+      if (stEl) { stEl.textContent = L('Product ka naam (e.g. Oreo, Frooti, Lays) ya barcode number daalo.'); stEl.classList.remove('hidden'); }
+    }
+    window.clearSearchUI = clearSearchUI;
+    ['input', 'search'].forEach(evName => {
+      document.getElementById('barcode-input').addEventListener(evName, function () {
+        if (!this.value.trim()) clearSearchUI();
+      });
+    });
+
     function renderSearchPager(q, page, hasMore) {
       const pagerEl = document.getElementById('search-pager');
       if (!pagerEl) return;
@@ -2076,6 +2116,7 @@ button:active{transform:none;opacity:.8}
     }
 
     async function runOnlineSearch(q, page = 1, preMatches = []) {
+      const mySeq = ++searchSeq;
       const statusEl = document.getElementById('lookup-status');
       const resultsBox = document.getElementById('search-results');
       const pagerEl = document.getElementById('search-pager');
@@ -2087,14 +2128,17 @@ button:active{transform:none;opacity:.8}
       if (skelEl2) skelEl2.classList.remove('hidden');
       try {
         const data = await offSearchJson(q, page);
+        if (mySeq !== searchSeq || !document.getElementById('barcode-input').value.trim()) return;
         if (skelEl2) skelEl2.classList.add('hidden');
         const prods = (data.products || []).filter(pr => pr.product_name).map(prod => {
           const nutr = prod.nutriments || {};
-          const hasSugarVal = nutr.sugars_100g != null || nutr['sugars_100ml'] != null || (nutr.sugars_serving != null && prod.serving_quantity);
-          let sugar100 = Number(nutr.sugars_100g ?? nutr['sugars_100ml'] ?? 0);
-          if (nutr.sugars_100g == null && nutr['sugars_100ml'] == null && nutr.sugars_serving != null && prod.serving_quantity) {
-            sugar100 = Math.round(((Number(nutr.sugars_serving) / Number(prod.serving_quantity)) * 100) * 10) / 10;
+          const s100g = numVal(nutr.sugars_100g), s100ml = numVal(nutr['sugars_100ml']), sServ = numVal(nutr.sugars_serving), sQty = numVal(prod.serving_quantity);
+          const hasSugarVal = s100g !== null || s100ml !== null || (sServ !== null && sQty > 0);
+          let sugar100 = s100g !== null ? s100g : (s100ml !== null ? s100ml : 0);
+          if (s100g === null && s100ml === null && sServ !== null && sQty > 0) {
+            sugar100 = Math.round(((sServ / sQty) * 100) * 10) / 10;
           }
+          if (sugar100 < 0 || sugar100 > 100) sugar100 = 0;
           let packQty = Number(prod.product_quantity) || 0;
           if (!packQty && prod.quantity) {
             const m = String(prod.quantity).match(/(\d+(?:\.\d+)?)\s*(ml|g|l|kg)/i);
@@ -2136,6 +2180,7 @@ button:active{transform:none;opacity:.8}
 
         if (merged.length === 0) {
           statusEl.textContent = L('Koi match nahi mila. "Photo / Text" tab se scan karo!');
+          if (page > 1) renderSearchPager(q, page, false);
         } else {
           statusEl.textContent = page > 1 ? L(`Page ${page} • ${merged.length} products:`) : L(`${merged.length} products mile (ab offline saved hain):`);
           renderSearchResults(merged, statusEl, resultsBox);
@@ -2417,20 +2462,22 @@ button:active{transform:none;opacity:.8}
       const hit = CAT_MAP.find(c => c.rx.test(hay));
       return hit || { id: 'Packaged Foods', q: String((p && p.name) || '').split(/\s+/)[0] || 'snacks' };
     }
+    const NON_SNACK_RX = /\b(eggs?|vinegar|charcuterie|meat|pork|beef|chicken|fish|tuna|salmon|mutton|prawn)\b/i;
     function isSaferAlt(cand, cur) {
       if (!cand || !cur || cand.name === cur.name) return false;
-      if (cand.ingMissing && cand.sugarMissing) return false;
-      if (cand.verdictTone === 'emerald') return true;
-      if (cur.verdictTone === 'red' && cand.verdictTone === 'amber' && !cand.sugarMissing && cand.spoons100 <= cur.spoons100) return true;
-      return false;
+      if (cand.ingMissing || cand.sugarMissing) return false;
+      if (NON_SNACK_RX.test((cand.name || '') + ' ' + (cand.ingredientsText || ''))) return false;
+      return cand.verdictTone === 'emerald';
     }
     function offProdToRaw(prod) {
       const nutr = prod.nutriments || {};
-      const hasSugarVal = nutr.sugars_100g != null || nutr['sugars_100ml'] != null || (nutr.sugars_serving != null && prod.serving_quantity);
-      let sugar100 = Number(nutr.sugars_100g ?? nutr['sugars_100ml'] ?? 0);
-      if (nutr.sugars_100g == null && nutr['sugars_100ml'] == null && nutr.sugars_serving != null && prod.serving_quantity) {
-        sugar100 = Math.round(((Number(nutr.sugars_serving) / Number(prod.serving_quantity)) * 100) * 10) / 10;
+      const s100g = numVal(nutr.sugars_100g), s100ml = numVal(nutr['sugars_100ml']), sServ = numVal(nutr.sugars_serving), sQty = numVal(prod.serving_quantity);
+      const hasSugarVal = s100g !== null || s100ml !== null || (sServ !== null && sQty > 0);
+      let sugar100 = s100g !== null ? s100g : (s100ml !== null ? s100ml : 0);
+      if (s100g === null && s100ml === null && sServ !== null && sQty > 0) {
+        sugar100 = Math.round(((sServ / sQty) * 100) * 10) / 10;
       }
+      if (sugar100 < 0 || sugar100 > 100) sugar100 = 0;
       let packQty = Number(prod.product_quantity) || 0;
       if (!packQty && prod.quantity) {
         const m = String(prod.quantity).match(/(\d+(?:\.\d+)?)\s*(ml|g|l|kg)/i);
@@ -2471,7 +2518,7 @@ button:active{transform:none;opacity:.8}
         const thumb = alt.imageUrl ? `<img src="${esc(alt.imageUrl)}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none" onerror="this.remove()" />` : '';
         b.innerHTML = `${thumb}<div style="flex:1;min-width:0"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><small></small></div><svg class="ic" style="width:16px;height:16px;flex:none"><use href="#i-next"/></svg>`;
         b.querySelector('b').textContent = alt.name;
-        b.querySelector('small').textContent = (alt.verdictTone === 'emerald' ? L('Theek-thaak') : L('Be Careful')) + (alt.sugarMissing ? '' : ' • ' + alt.spoonsServing + ' ' + L('Chammach'));
+        b.querySelector('small').textContent = (alt.verdictTone === 'emerald' ? L('Theek-thaak') : L('Moderate')) + (alt.sugarMissing ? '' : ' • ' + alt.spoonsServing + ' ' + L('Chammach'));
         b.onclick = () => openTruthSheet(alt);
         altList.appendChild(b);
       });
@@ -2492,7 +2539,8 @@ button:active{transform:none;opacity:.8}
       }
       const altBox = $('safe-alt-box'), altList = $('safe-alt-list');
       if (!altBox || !altList) return;
-      const showAlt = p && (p.verdictTone === 'red' || p.verdictTone === 'amber') && !p.allDataMissing;
+      const isAllMissing = Boolean(p && p.ingMissing && p.sugarMissing && !p.sodium100 && !p.satFat100 && !p.calories100);
+      const showAlt = p && (p.verdictTone === 'red' || p.verdictTone === 'amber') && !isAllMissing;
       altBox.classList.toggle('hidden', !showAlt);
       if (!showAlt) return;
 
@@ -2510,12 +2558,24 @@ button:active{transform:none;opacity:.8}
       try {
         let fetched = CAT_ALT_CACHE.get(cat.q);
         if (!fetched) {
-          const data = await offSearchJson(cat.q, 1);
-          fetched = (data.products || []).filter(pr => pr.product_name).map(pr => {
+          const data1 = await offSearchJson(cat.q, 1);
+          let list1 = (data1.products || []).filter(pr => pr.product_name).map(pr => {
             const raw = offProdToRaw(pr);
             saveToOfflineCache(raw);
             return evaluateProduct(raw);
           });
+          if (!list1.some(x => isSaferAlt(x, p))) {
+            try {
+              const data2 = await offSearchJson(cat.q, 2);
+              const list2 = (data2.products || []).filter(pr => pr.product_name).map(pr => {
+                const raw = offProdToRaw(pr);
+                saveToOfflineCache(raw);
+                return evaluateProduct(raw);
+              });
+              list1 = [...list1, ...list2];
+            } catch {}
+          }
+          fetched = list1;
           CAT_ALT_CACHE.set(cat.q, fetched);
         }
         if (!state.currentProduct || state.currentProduct.name !== p.name) return;
@@ -2539,12 +2599,13 @@ button:active{transform:none;opacity:.8}
       const A = state.compare, box = $('cmp-box');
       if (!A || (A.name === p.name && A.barcode === p.barcode)) { box.classList.add('hidden'); return; }
       const val = (x) => x.sugarMissing ? '—' : x.spoons100;
-      const sa = SUGAR_NAMES && findSugarNames(splitIng(A.ingredientsText)).length, sb = findSugarNames(splitIng(p.ingredientsText)).length;
+      const sa = A.ingMissing ? '—' : findSugarNames(splitIng(A.ingredientsText)).length;
+      const sb = p.ingMissing ? '—' : findSugarNames(splitIng(p.ingredientsText)).length;
       const rows = [
         ['Chini (100 mein)', val(A), val(p), A.sugarMissing || p.sugarMissing ? 0 : A.spoons100 - p.spoons100, ' chammach'],
         ['Namak (din ki limit ka)', Math.round(A.sodium100 / 20), Math.round(p.sodium100 / 20), A.sodium100 - p.sodium100, '%'],
         ['Dhyan wali cheezein', flagCount(A), flagCount(p), flagCount(A) - flagCount(p), ''],
-        ['Chini ke naam', sa, sb, sa - sb, '']
+        ['Chini ke naam', sa, sb, (A.ingMissing || p.ingMissing) ? 0 : sa - sb, '']
       ];
       const short = (x) => esc(String(x.name || '').split('—')[0].trim().slice(0, 22));
       let h = `<div class="ch"><b>Tulna</b><button type="button" id="cmp-x">Hatao</button></div><div class="g"><span></span><b>${short(A)}</b><b>${short(p)}</b>`;
@@ -2761,7 +2822,7 @@ button:active{transform:none;opacity:.8}
         const reason = ev.sodiumServing >= 400 || ev.sodium100 >= 600 ? 'High salt' : ev.satFat100 >= 4 ? 'High fat' : (ev.matchedRules[0] ? ev.matchedRules[0].shortFlag : '');
         const why = reason ? ` • <span>${esc(reason)}</span>` : '';
         const size = String(r.brand || '').split('•')[1];
-        const sp = h.miss ? '' : `<small><span data-nolang>${(Math.round(Number(h.spoons || 0) * 10) / 10)}</span> <span>Spoons sugar</span>${why}</small>`;
+        const sp = h.miss ? '' : (r.sugarMissing || ev.sugarMissing) ? `<small><span>Sugar data missing</span>${why}</small>` : `<small><span data-nolang>${(Math.round(Number(h.spoons || 0) * 10) / 10)}</span> <span>Spoons sugar</span>${why}</small>`;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'rrow';
         b.innerHTML = `${img}<div class="mt"><b data-nolang>${esc(r.name)}${size ? ' • ' + esc(size.trim()) : ''}</b>${sp}</div><span class="tg ${cls}">${lab}</span>`;
         b.addEventListener('click', () => { openTruthSheet(evaluateProduct(r)); });
@@ -2848,7 +2909,8 @@ button:active{transform:none;opacity:.8}
 ["Artificial colour / flavour enhancer (INS 635/102/110) ke bina plain variant dekho.", "कृत्रिम रंग / फ्लेवर एन्हांसर (INS 635/102/110) के बिना सादा विकल्प देखें।", "કૃત્રિમ રંગ / ફ્લેવર એન્હાન્સર (INS 635/102/110) વગરનો સાદો વિકલ્પ જુઓ.", "Look for a plain variant without artificial colours or flavour enhancers (INS 635/102/110)."],
 ["Kam ingredients aur kam chini/namak wala simple pack behtar rahega.", "कम ingredients और कम चीनी/नमक वाला सादा पैक बेहतर रहेगा।", "ઓછા ingredients અને ઓછી ખાંડ/મીઠા વાળું સાદું પેક સારું રહેશે.", "A simpler pack with fewer ingredients and less sugar/salt is a safer pick."],
 ["Safe alternatives dhundh raha hoon…", "सुरक्षित विकल्प ढूँढ रहे हैं…", "સુરક્ષિત વિકલ્પો શોધી રહ્યા છીએ…", "Finding safe alternatives…"],
-["Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.", "अभी इस कैटेगरी में कोई सुरक्षित विकल्प नहीं मिला — कैटेगरी पर टैप करके और देखें।", "હાલ આ કેટેગરીમાં કોઈ સુરક્ષિત વિકલ્પ મળ્યો નથી — કેટેગરી પર ટૅપ કરીને વધુ જુઓ.", "No safer option found here yet — tap Category to browse more."]];
+["Abhi is category mein koi safer option nahi mila — Category par tap karke aur dekho.", "अभी इस कैटेगरी में कोई सुरक्षित विकल्प नहीं मिला — कैटेगरी पर टैप करके और देखें।", "હાલ આ કેટેગરીમાં કોઈ સુરક્ષિત વિકલ્પ મળ્યો નથી — કેટેગરી પર ટૅપ કરીને વધુ જુઓ.", "No safer option found here yet — tap Category to browse more."],
+      ["Ek baar aur back dabao exit karne ke liye", "बाहर निकलने के लिए एक बार और बैक दबाएं", "બહાર નીકળવા માટે ફરી એકવાર બૅક દબાવો", "Press back again to exit"]];
     // =========================================================================
     // LANGUAGES: Hinglish (default) / हिन्दी / ગુજરાતી / English
     // Source text in the code is Hinglish; table maps it to the other languages.
@@ -3103,8 +3165,8 @@ button:active{transform:none;opacity:.8}
       const fpUseBtn = document.getElementById('btn-use-full-pack');
       if (fpUseBtn) {
         fpUseBtn.addEventListener('click', () => {
-          if (!state.currentProduct || !state.currentProduct.fullPackSize) return;
-          const sz = Number(state.currentProduct.fullPackSize);
+          if (!state.currentProduct || !state.currentProduct.isDailyPack) return;
+          const sz = Number(state.currentProduct.fullPackSize) || 500;
           const u = (state.currentProduct.unit === 'g' || state.currentProduct.unit === 'ml') ? state.currentProduct.unit : '';
           state.unitMode = 'serving';
           state.currentProduct = evaluateProduct({

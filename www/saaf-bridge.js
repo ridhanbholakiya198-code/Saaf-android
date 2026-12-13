@@ -231,9 +231,12 @@
         for (var i = 0; i < prods.length; i++) {
           var pr = prods[i];
           if (!pr || pr.code === excludeCode) continue;
-          var ing = pr.ingredients_text_en || pr.ingredients_text || '';
+          var rawIng = pr.ingredients_text_en || pr.ingredients_text || '';
+          var ing = typeof cleanIngredientsText === 'function' ? cleanIngredientsText(rawIng) : rawIng.trim();
           var nu = pr.nutriments || {};
-          var sug = nu.sugars_100g != null ? Number(nu.sugars_100g) : (nu.sugars_100ml != null ? Number(nu.sugars_100ml) : null);
+          var s1 = nu.sugars_100g !== '' && nu.sugars_100g != null ? Number(nu.sugars_100g) : null;
+          var s2 = nu.sugars_100ml !== '' && nu.sugars_100ml != null ? Number(nu.sugars_100ml) : null;
+          var sug = Number.isFinite(s1) && s1 >= 0 && s1 <= 100 ? s1 : (Number.isFinite(s2) && s2 >= 0 && s2 <= 100 ? s2 : null);
           if (ing.length > 10 && sug != null) {
             return {
               ingredients: ing, sugar: sug,
@@ -359,7 +362,8 @@
         var relevant = low.indexOf(barcode) >= 0 || (toks.length > 0 && toks.every(function (t) { return low.indexOf(t) >= 0; }));
         if (!relevant) continue;
         var structured = extractStructuredText(page);
-        var p = parseLabelText((structured ? structured + '\n' : '') + page.slice(0, 450000), { web: true });
+        var cleanPage = page.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+        var p = parseLabelText((structured ? structured + '\n' : '') + cleanPage.slice(0, 350000), { web: true });
         p.title = cleanTitle(lk.title);
         p.sourceLabel = 'Web search se (verify karo)';
         if (p.ingredients) { best = p; break; }
@@ -397,12 +401,15 @@
       var used = false;
       var cleanIng = typeof cleanIngredientsText === 'function' ? cleanIngredientsText(f.ingredients) : String(f.ingredients || '').trim();
       if (cleanIng && (!raw.ingredientsText || raw.ingMissing)) { raw.ingredientsText = cleanIng; raw.ingMissing = false; used = true; }
-      if (raw.sugarMissing && f.sugar != null) { raw.sugarPer100 = f.sugar; raw.sugarMissing = false; used = true; }
-      if (!base.sodium100 && f.sodiumMg != null) { raw.sodiumMg100 = f.sodiumMg; used = true; }
-      if (!base.satFat100 && f.satFat != null) { raw.satFat100 = f.satFat; used = true; }
-      if (!base.calories100 && f.kcal != null) { raw.calories100 = f.kcal; used = true; }
+      if (raw.sugarMissing && f.sugar != null && Number.isFinite(Number(f.sugar)) && Number(f.sugar) >= 0 && Number(f.sugar) <= 100) { raw.sugarPer100 = Number(f.sugar); raw.sugarMissing = false; used = true; }
+      if (!base.sodium100 && f.sodiumMg != null && Number.isFinite(Number(f.sodiumMg)) && Number(f.sodiumMg) >= 0 && Number(f.sodiumMg) <= 40000) { raw.sodiumMg100 = Number(f.sodiumMg); used = true; }
+      if (!base.satFat100 && f.satFat != null && Number.isFinite(Number(f.satFat)) && Number(f.satFat) >= 0 && Number(f.satFat) <= 100) { raw.satFat100 = Number(f.satFat); used = true; }
+      if (!base.calories100 && f.kcal != null && Number.isFinite(Number(f.kcal)) && Number(f.kcal) >= 0 && Number(f.kcal) <= 1000) { raw.calories100 = Number(f.kcal); used = true; }
       if (String(base.servingLabel).indexOf('Standard') === 0 && f.pack > 0) {
         raw.servingSize = f.pack; raw.unit = f.unit; raw.servingLabel = '1 Pack (' + f.pack + f.unit + ')';
+        used = true;
+      } else if (raw.isDailyPack && !raw.fullPackSize && f.pack >= 100) {
+        raw.fullPackSize = f.pack;
         used = true;
       }
       if (!used) return base;
@@ -530,12 +537,54 @@
 
     try {
       if (APP) {
+        var lastBackTs = 0;
+        function showExitToast() {
+          var t = g('saaf-exit-toast');
+          if (!t) {
+            t = document.createElement('div');
+            t.id = 'saaf-exit-toast';
+            t.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:rgba(24,33,28,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:9999;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .2s';
+            document.body.appendChild(t);
+          }
+          t.textContent = typeof L === 'function' ? L('Ek baar aur back dabao exit karne ke liye') : 'Press back again to exit';
+          t.style.opacity = '1';
+          clearTimeout(t._tm);
+          t._tm = setTimeout(function () { t.style.opacity = '0'; }, 1800);
+        }
         APP.addListener('backButton', function () {
-          var open = ['details-modal', 'lang-modal', 'theme-modal'].map(g).find(function (m) { return m && !m.classList.contains('hidden'); });
+          var open = ['info-modal', 'about-modal', 'details-modal', 'lang-modal', 'theme-modal'].map(g).find(function (m) { return m && !m.classList.contains('hidden'); });
           if (open) { open.classList.add('hidden'); return; }
-          if (g('truth-sheet') && !g('truth-sheet').classList.contains('hidden')) { backToHome(); return; }
-          if (state.activeTab !== 'scan') { switchTab('scan'); return; }
-          APP.exitApp();
+          var camOv = g('camera-overlay');
+          if (camOv && !camOv.classList.contains('hidden')) {
+            var stopBtn = g('btn-stop-live-cam');
+            if (stopBtn) stopBtn.click();
+            else camOv.classList.add('hidden');
+            return;
+          }
+          var ts = g('truth-sheet');
+          if (ts && !ts.classList.contains('hidden')) {
+            var fe = g('flag-explainer');
+            if (fe && !fe.classList.contains('hidden')) { fe.classList.add('hidden'); return; }
+            if (typeof backToHome === 'function') backToHome();
+            return;
+          }
+          var sr = g('search-results');
+          var inp = g('barcode-input');
+          if (typeof state !== 'undefined' && state.activeTab === 'search' && ((sr && !sr.classList.contains('hidden') && sr.children.length > 0) || (inp && inp.value.trim()))) {
+            if (typeof window.clearSearchUI === 'function') window.clearSearchUI();
+            return;
+          }
+          if (typeof state !== 'undefined' && state.activeTab !== 'scan') {
+            if (typeof switchTab === 'function') switchTab('scan');
+            return;
+          }
+          var now = Date.now();
+          if (now - lastBackTs < 2000) {
+            APP.exitApp();
+          } else {
+            lastBackTs = now;
+            showExitToast();
+          }
         });
       }
     } catch (e) {}
