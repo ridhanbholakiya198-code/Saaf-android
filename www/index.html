@@ -1716,17 +1716,18 @@ button:active{transform:none;opacity:.8}
         b.classList.toggle('on', Number(b.dataset.size) === curSz);
         b.textContent = b.dataset.size + pillUnit;
       });
-      // Sodium box ONLY when >= 15% of daily 2000mg limit (keeps sweet drinks uncluttered)
+      // Show Sodium/Salt limit bar by default whenever sodium data > 0
       const secBox = document.getElementById('secondary-limit-box');
       const sodiumVal = state.unitMode === 'serving' ? p.sodiumServing : p.sodium100;
-      const sodPct = Math.round((sodiumVal / 2000) * 100);
-      if (sodPct >= 15) {
+      const sodPct = sodiumVal > 0 ? Math.max(1, Math.round((sodiumVal / 2000) * 100)) : 0;
+      if (sodiumVal > 0) {
         secBox.classList.remove('hidden'); secBox.classList.add('flex');
         document.getElementById('sec-limit-title').textContent = `Namak`;
         const secPctEl = document.getElementById('sec-limit-pct');
         const secBarEl = document.getElementById('sec-limit-bar');
         secPctEl.textContent = `${sodPct}% bhar gaya`;
         secBarEl.style.width = `${Math.min(sodPct, 100)}%`;
+        secBarEl.style.background = sodPct >= 40 ? '#C9372C' : sodPct >= 15 ? '#D98A0B' : '#2E7D52';
       } else {
         secBox.classList.add('hidden');
       }
@@ -2687,12 +2688,13 @@ button:active{transform:none;opacity:.8}
       return hit2 || { id: 'Packaged Foods', q: String((p && p.name) || '').split(/\s+/)[0] || 'snacks' };
     }
     const NON_SNACK_RX = /\b(eggs?|vinegar|charcuterie|meat|pork|beef|chicken|fish|tuna|salmon|mutton|prawn)\b/i;
-    const FOREIGN_ING_RX = /\b(farine de|huile de|sucre|pâte de|germe de|amidon|poudres à|arôme|lait|blé|zutaten|zucker|milch|aceite|azúcar|agua|leche|harina)\b/i;
+    const FOREIGN_ING_RX = /\b(farine de|huile de|sucre|pâte de|germe de|amidon|poudres à|arôme|lait|blé|beurre|pommes|saveur|goûter|gouter|chocolat|noisette|zutaten|zucker|milch|weizen|aceite|azúcar|agua|leche|harina)\b/i;
     function isSaferAlt(cand, cur) {
       if (!cand || !cur || cand.name === cur.name) return false;
       if (cand.ingMissing || cand.sugarMissing) return false;
-      if (NON_SNACK_RX.test((cand.name || '') + ' ' + (cand.ingredientsText || ''))) return false;
-      if (FOREIGN_ING_RX.test(cand.ingredientsText || '')) return false;
+      const blob = (cand.name || '') + ' ' + (cand.brand || '') + ' ' + (cand.ingredientsText || '');
+      if (NON_SNACK_RX.test(blob)) return false;
+      if (FOREIGN_ING_RX.test(blob)) return false;
       return cand.verdictTone === 'emerald';
     }
     function offProdToRaw(prod) {
@@ -3188,7 +3190,13 @@ button:active{transform:none;opacity:.8}
       if (window.__SAAF_DEBUG) (window.__SEEN = window.__SEEN || new Set()).add(k);
       return s;
     }
-    const L = translate;
+    function L(src, ...args) {
+      let s = String(src == null ? '' : src);
+      if (args.length) {
+        s = s.replace(/\{(\d+)\}/g, (_, i) => args[Number(i)] == null ? '' : String(args[Number(i)]));
+      }
+      return translate(s);
+    }
 
     function i18nText(n) {
       const cur = n.nodeValue;
