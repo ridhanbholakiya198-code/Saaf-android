@@ -1882,7 +1882,7 @@ button:active{transform:none;opacity:.8}
     // 6. BARCODE SCANNER & OFFLINE + LIVE SEARCH
     // =========================================================================
     // Search: 3 raaste ek saath (naya search server + India + world). Jo pehle sahi jawab de wahi use hoga.
-    const SEARCH_FIELDS = 'code,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url,image_ingredients_url,image_nutrition_url';
+    const SEARCH_FIELDS = 'code,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,unique_scans_n,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url,image_ingredients_url,image_nutrition_url';
     const SEARCH_MEM_CACHE = new Map();
     function detectUnit(prod) {
       const pqUnit = String(prod.product_quantity_unit || '').trim().toLowerCase();
@@ -1903,26 +1903,37 @@ button:active{transform:none;opacity:.8}
     function getJson(url, ms) {
       return fetchT(url, ms).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
+    const CAT_TAG_MAP = {
+      biscuits: 'biscuits', drinks: 'beverages', juice: 'fruit-juices',
+      snacks: 'snacks', chocolates: 'chocolates', chocolate: 'chocolates',
+      noodles: 'noodles', oats: 'oats', atta: 'flours', malt: 'chocolate-powdered-drinks'
+    };
     function scoreOffProd(p, isIndia) {
       const nu = p.nutriments || {};
       const hasImg = !!(p.image_front_small_url || p.image_thumb_url || p.image_front_url || p.image_url);
       const hasSug = numVal(nu.sugars_100g) !== null || numVal(nu['sugars_100ml']) !== null || numVal(nu.sugars_serving) !== null;
       const hasIng = !!((p.ingredients_text_en || p.ingredients_text || '').trim().length > 5);
-      return (isIndia ? 8 : 0) + (hasImg ? 4 : 0) + (hasSug ? 3 : 0) + (hasIng ? 2 : 0) + (p.brands ? 1 : 0);
+      const pop = Math.min(4, Math.floor(Math.log10((Number(p.unique_scans_n) || 0) + 1)));
+      return (isIndia ? 8 : 0) + (hasImg ? 4 : 0) + (hasSug ? 3 : 0) + (hasIng ? 2 : 0) + (p.brands ? 1 : 0) + pop;
     }
     async function offSearchJson(q, page = 1, retry = 1) {
       const enc = encodeURIComponent(q);
+      const qKey = q.toLowerCase().trim();
       const pg = Math.max(1, Number(page) || 1);
-      const cacheKey = q.toLowerCase().trim() + '|' + pg;
+      const cacheKey = qKey + '|' + pg;
       if (SEARCH_MEM_CACHE.has(cacheKey)) return SEARCH_MEM_CACHE.get(cacheKey);
-      const legacy = (h) => getJson(`https://${h}.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page=${pg}&page_size=16&fields=${SEARCH_FIELDS}`, 10000);
+      const catTag = CAT_TAG_MAP[qKey];
+      const v2Cat = () => getJson(`https://world.openfoodfacts.org/api/v2/search?categories_tags_en=${encodeURIComponent(catTag)}&countries_tags_en=india&sort_by=unique_scans_n&page=${pg}&page_size=16&fields=${SEARCH_FIELDS}`, 8500);
+      const legacy = (h) => getJson(`https://${h}.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&sort_by=unique_scans_n&page=${pg}&page_size=16&fields=${SEARCH_FIELDS}`, 10000);
       const modern = () => getJson(`https://search.openfoodfacts.org/search?q=${enc}&page=${pg}&page_size=16&fields=code`, 7500)
         .then(d => {
           const codes = (d.hits || d.products || []).map(h => h.code || h._id).filter(Boolean);
           if (!codes.length) return { products: [] };
           return getJson(`https://world.openfoodfacts.org/api/v2/search?code=${codes.join(',')}&fields=${SEARCH_FIELDS}`, 7500);
         });
-      const res = await Promise.allSettled([legacy('in'), modern()]);
+      const res = catTag
+        ? await Promise.allSettled([v2Cat(), legacy('in')])
+        : await Promise.allSettled([legacy('in'), modern()]);
       let inProds = res[0].status === 'fulfilled' && res[0].value && Array.isArray(res[0].value.products) ? res[0].value.products : [];
       let wProds = res[1].status === 'fulfilled' && res[1].value && Array.isArray(res[1].value.products) ? res[1].value.products : [];
       if (!inProds.length && !wProds.length) {
