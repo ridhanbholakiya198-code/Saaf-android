@@ -2603,6 +2603,9 @@ button:active{transform:none;opacity:.8}
 
     function renderExtras(p) {
       if (!p) return;
+      const ingTxt = String(p.ingredientsText || '');
+      const has = ingTxt && !/not listed/i.test(ingTxt);
+      const tokens = has ? splitIng(ingTxt) : [];
       const hb = $('half-data-box');
       const missingParts = [];
       if (!has) missingParts.push(L('Ingredients'));
@@ -2620,9 +2623,6 @@ button:active{transform:none;opacity:.8}
         hb.textContent = '';
         hb.classList.add('hidden');
       }
-      const ingTxt = String(p.ingredientsText || '');
-      const has = ingTxt && !/not listed/i.test(ingTxt);
-      const tokens = has ? splitIng(ingTxt) : [];
 
       // 1. Front pe vs label mein
       const claims = tokens.length ? buildClaims(p, tokens) : [];
