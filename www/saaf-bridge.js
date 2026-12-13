@@ -407,7 +407,7 @@
       }
       if (!used) return base;
       raw.source = f.sourceLabel || 'Web search se (verify karo)';
-      raw.claimVsReality = (typeof L === 'function') ? L('Open Food Facts mein poora data nahi tha; {0} mila. Pack ke label se match karke dekho.', L(raw.source)) : ('Open Food Facts mein poora data nahi tha; ' + raw.source + ' mila. Pack ke label se match karke dekho.');
+      raw.claimVsReality = 'Open Food Facts mein poora data nahi tha; ' + raw.source + ' mila. Pack ke label se match karke dekho.';
       var ev = evaluateProduct(raw);
       saveToOfflineCache(ev);
       return ev;

@@ -218,6 +218,18 @@ textarea.field{resize:none;font-size:15px;min-height:140px}
 .ord .i{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500;font-size:14.5px}
 #btn-open-details{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--cta);color:#fff;border-radius:999px;padding:17px 18px;font-weight:600;font-size:17px;margin-top:6px;box-shadow:0 6px 16px rgba(42,92,67,.22)}
 #btn-open-details:active{background:var(--cta-hv)}
+#search-pager{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 0 4px}
+.pg-btn{min-width:36px;height:36px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.pg-btn.on{background:var(--cta);border-color:var(--cta);color:var(--cta-on)}
+.pg-btn:disabled{opacity:.4;pointer-events:none}
+#sec-category{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#btn-cat-browse{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--pill);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600}
+#safe-alt-box{display:flex;flex-direction:column;gap:10px}
+#safe-alt-box h3{margin-bottom:2px;color:var(--green)}
+.alt-tip{font-size:14px;color:var(--ink2);line-height:1.45;background:var(--greenbg);border:1px solid color-mix(in srgb,var(--green) 22%,transparent);border-radius:14px;padding:12px 14px}
+.alt-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.alt-item b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
+.alt-item small{font-size:12.5px;color:var(--green);font-weight:600}
 #action-row{padding-top:0}
 #action-row .btn.alt{background:var(--card2);color:var(--ink);border:0;box-shadow:none;font-size:16px;font-weight:600;padding:15px}
 .foot{font-size:12.5px;color:var(--mute);line-height:1.55;text-align:center}.foot a{color:inherit;text-decoration:underline}
@@ -531,6 +543,7 @@ button:active{transform:none;opacity:.8}
       <div class="skel-row"><div class="skel-box"></div><div class="skel-lines"><div class="skel-line"></div><div class="skel-line sm"></div></div></div>
     </div>
     <div id="search-results" class="hidden"></div>
+    <div id="search-pager" class="hidden"></div>
     <div id="sugg-wrap"><h3 class="sec-h">Quick Suggestions</h3>
       <div class="sg-row"><button class="sg" type="button" data-q="biscuits"><span>Biscuits</span></button><button class="sg" type="button" data-q="drinks"><span>Drinks</span></button><button class="sg" type="button" data-q="snacks"><span>Snacks</span></button><button class="sg" type="button" data-q="chocolates"><span>Chocolates</span></button><button class="sg" type="button" data-q="noodles"><span>Noodles</span></button></div>
     </div>
@@ -570,16 +583,6 @@ button:active{transform:none;opacity:.8}
       <div class="t"><span>Din ki limit: 6 chammach</span><span id="sugar-limit-pct"></span></div>
       <div class="track"><div id="sugar-limit-bar"></div></div>
       <p id="sugar-risk-note"></p>
-      <div id="full-pack-wrap" class="hidden">
-        <button id="btn-full-pack-toggle" type="button" aria-expanded="false">
-          <span id="full-pack-toggle-lbl">Poora pack dekhna hai?</span>
-          <span class="fp-chev">▾</span>
-        </button>
-        <div id="full-pack-box" class="hidden">
-          <div class="fp-row"><strong id="full-pack-spoons"></strong><button id="btn-use-full-pack" type="button">Pack size lagao</button></div>
-          <p id="full-pack-habit"></p>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -604,6 +607,16 @@ button:active{transform:none;opacity:.8}
         <button type="button" data-size="500" class="size-pill">500</button>
         
         <input id="custom-size-input" type="number" inputmode="numeric" min="1" step="1" placeholder="Apna" aria-label="Apna size" />
+      </div>
+      <div id="full-pack-wrap" class="hidden">
+        <button id="btn-full-pack-toggle" type="button" aria-expanded="false">
+          <span id="full-pack-toggle-lbl">Poora pack dekhna hai?</span>
+          <span class="fp-chev">▾</span>
+        </button>
+        <div id="full-pack-box" class="hidden">
+          <div class="fp-row"><strong id="full-pack-spoons"></strong><button id="btn-use-full-pack" type="button">Pack size lagao</button></div>
+          <p id="full-pack-habit"></p>
+        </div>
       </div>
     </div>
 
@@ -633,6 +646,14 @@ button:active{transform:none;opacity:.8}
     <div class="sec hidden" id="sec-words"><h3>Naam ka matlab</h3><div id="words-list" style="display:flex;flex-direction:column;gap:8px"></div></div>
     </div>
   <div id="dock">
+    <div class="sec hidden" id="sec-category">
+      <span style="font-size:14px;font-weight:600;color:var(--mute)">Category</span>
+      <button id="btn-cat-browse" type="button"><span id="cat-name"></span><svg class="ic" style="width:16px;height:16px"><use href="#i-next"/></svg></button>
+    </div>
+    <div class="sec hidden" id="safe-alt-box">
+      <h3>Safe alternative (ingredients ke hisaab se)</h3>
+      <div id="safe-alt-list"></div>
+    </div>
     <button id="btn-open-details" type="button"><span>Poori detail aur desh-wise ban</span><svg class="ic"><use href="#i-arrow"/></svg></button>
 
     <div class="row" id="action-row">
@@ -1647,8 +1668,8 @@ button:active{transform:none;opacity:.8}
           const u = (p.unit === 'g' || p.unit === 'ml') ? p.unit : 'g';
           const dailySp = Math.round((((Number(p.sugarPer100) || 0) * (Number(p.servingSize) || 25) / 100) / 4) * 10) / 10;
           const monthlySp = Math.round(dailySp * 30);
-          document.getElementById('full-pack-spoons').textContent = L('{0} pack = {1} chammach total', fullSz + u, fpSpoons);
-          document.getElementById('full-pack-habit').textContent = L('Daily-use pack: roz 1 serving lene par mahine mein ~{0} chammach sugar sirf isse aati hai.', monthlySp);
+          document.getElementById('full-pack-spoons').textContent = L(`${fullSz}${u} pack = ${fpSpoons} chammach total`);
+          document.getElementById('full-pack-habit').textContent = L(`Daily-use pack: roz 1 serving lene par mahine mein ~${monthlySp} chammach sugar sirf isse aati hai.`);
           document.getElementById('full-pack-toggle-lbl').textContent = L('Poora pack dekhna hai?');
           document.getElementById('btn-use-full-pack').textContent = L('Pack size lagao');
         }
@@ -1846,7 +1867,7 @@ button:active{transform:none;opacity:.8}
     // 6. BARCODE SCANNER & OFFLINE + LIVE SEARCH
     // =========================================================================
     // Search: 3 raaste ek saath (naya search server + India + world). Jo pehle sahi jawab de wahi use hoga.
-    const SEARCH_FIELDS = 'code,product_name,brands,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_ingredients_url,image_nutrition_url';
+    const SEARCH_FIELDS = 'code,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_ingredients_url,image_nutrition_url';
     function detectUnit(prod) {
       const pqUnit = String(prod.product_quantity_unit || '').trim().toLowerCase();
       if (pqUnit === 'g' || pqUnit === 'kg') return 'g';
@@ -1866,11 +1887,12 @@ button:active{transform:none;opacity:.8}
     function getJson(url, ms) {
       return fetchT(url, ms).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
-    function offSearchJson(q) {
+    function offSearchJson(q, page = 1) {
       const enc = encodeURIComponent(q);
-      const legacy = (h) => getJson(`https://${h}.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page_size=8&fields=${SEARCH_FIELDS}`, 12000)
+      const pg = Math.max(1, Number(page) || 1);
+      const legacy = (h) => getJson(`https://${h}.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page=${pg}&page_size=12&fields=${SEARCH_FIELDS}`, 12000)
         .then(d => { if (!d.products || !d.products.length) throw new Error('EMPTY'); return d; });
-      const modern = getJson(`https://search.openfoodfacts.org/search?q=${enc}&page_size=8&fields=code`, 8000)
+      const modern = getJson(`https://search.openfoodfacts.org/search?q=${enc}&page=${pg}&page_size=12&fields=code`, 8000)
         .then(d => {
           const codes = (d.hits || d.products || []).map(h => h.code || h._id).filter(Boolean);
           if (!codes.length) throw new Error('EMPTY');
@@ -2007,23 +2029,64 @@ button:active{transform:none;opacity:.8}
         return;
       }
 
+      const pagerEl = document.getElementById('search-pager');
+      if (pagerEl) { pagerEl.innerHTML = ''; pagerEl.classList.add('hidden'); }
       const qLow = q.toLowerCase();
       const offlineMatches = getAllOfflineProducts().filter(p =>
         (p.name || '').toLowerCase().includes(qLow) || (p.brand || '').toLowerCase().includes(qLow)
       );
-      if (offlineMatches.length > 0) {
-        statusEl.textContent = `Offline/Saved mein ${offlineMatches.length} match mila:`;
+      if (offlineMatches.length >= 6) {
+        statusEl.textContent = L(`Offline/Saved mein ${offlineMatches.length} match mila:`);
         statusEl.classList.remove('hidden');
         renderSearchResults(offlineMatches, statusEl, resultsBox);
+        if (pagerEl) {
+          pagerEl.classList.remove('hidden');
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button'; moreBtn.className = 'pg-btn';
+          moreBtn.textContent = L('Online aur dhundo');
+          moreBtn.onclick = () => runOnlineSearch(q, 1);
+          pagerEl.appendChild(moreBtn);
+        }
         return;
       }
+      await runOnlineSearch(q, 1, offlineMatches);
+    });
 
+    function renderSearchPager(q, page, hasMore) {
+      const pagerEl = document.getElementById('search-pager');
+      if (!pagerEl) return;
+      pagerEl.innerHTML = '';
+      if (page <= 1 && !hasMore) { pagerEl.classList.add('hidden'); return; }
+      pagerEl.classList.remove('hidden');
+      const mk = (lbl, pg, active, disabled) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pg-btn' + (active ? ' on' : '');
+        b.textContent = lbl; b.disabled = !!disabled;
+        if (!disabled && !active) b.onclick = () => {
+          runOnlineSearch(q, pg);
+          const sc = document.getElementById('search-status');
+          if (sc) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        return b;
+      };
+      pagerEl.appendChild(mk('‹ ' + L('Prev'), page - 1, false, page <= 1));
+      const startP = Math.max(1, page - 1), endP = hasMore ? Math.max(page + 1, 3) : page;
+      for (let p = startP; p <= endP; p++) pagerEl.appendChild(mk(String(p), p, p === page, false));
+      pagerEl.appendChild(mk(L('Next') + ' ›', page + 1, false, !hasMore));
+    }
+
+    async function runOnlineSearch(q, page = 1, preMatches = []) {
+      const statusEl = document.getElementById('search-status');
+      const resultsBox = document.getElementById('search-results');
+      const pagerEl = document.getElementById('search-pager');
       const skelEl2 = document.getElementById('search-skeleton');
-      statusEl.textContent = `"${q}" offline mein nahi mila — online search ho raha hai...`;
+      if (pagerEl) pagerEl.classList.add('hidden');
+      resultsBox.classList.add('hidden');
+      statusEl.textContent = page > 1 ? L(`Page ${page} load ho raha hai…`) : L(`"${q}" offline mein nahi mila — online search ho raha hai...`);
       statusEl.classList.remove('hidden');
       if (skelEl2) skelEl2.classList.remove('hidden');
       try {
-        const data = await offSearchJson(q);
+        const data = await offSearchJson(q, page);
         if (skelEl2) skelEl2.classList.add('hidden');
         const prods = (data.products || []).filter(pr => pr.product_name).map(prod => {
           const nutr = prod.nutriments || {};
@@ -2046,6 +2109,7 @@ button:active{transform:none;opacity:.8}
             barcode: prod.code || prod._id || 'Live',
             name: prod.product_name,
             brand: `${prod.brands || 'Open Food Facts'}${prod.quantity ? ' • ' + prod.quantity : ''}`,
+            category: prod.categories || '',
             imageUrl: prod.image_front_small_url || prod.image_thumb_url || '',
             unit: packMeta.unit,
             source: 'Live Search (Cached)',
@@ -2066,19 +2130,29 @@ button:active{transform:none;opacity:.8}
           return obj;
         });
 
-        if (prods.length === 0) {
-          statusEl.textContent = 'Koi match nahi mila. "Photo / Text" tab se scan karo!';
+        const merged = page === 1 && preMatches && preMatches.length
+          ? [...preMatches, ...prods.filter(np => !preMatches.some(op => op.barcode === np.barcode && op.name === np.name))]
+          : prods;
+
+        if (merged.length === 0) {
+          statusEl.textContent = L('Koi match nahi mila. "Photo / Text" tab se scan karo!');
         } else {
-          statusEl.textContent = `${prods.length} products mile (ab offline saved hain):`;
-          renderSearchResults(prods, statusEl, resultsBox);
+          statusEl.textContent = page > 1 ? L(`Page ${page} • ${merged.length} products:`) : L(`${merged.length} products mile (ab offline saved hain):`);
+          renderSearchResults(merged, statusEl, resultsBox);
+          renderSearchPager(q, page, prods.length >= 10);
         }
       } catch (err) {
         if (skelEl2) skelEl2.classList.add('hidden');
+        if (page === 1 && preMatches && preMatches.length) {
+          statusEl.textContent = L(`Offline/Saved mein ${preMatches.length} match mila:`);
+          renderSearchResults(preMatches, statusEl, resultsBox);
+          return;
+        }
         statusEl.textContent = navigator.onLine === false
-          ? 'Internet nahi hai. Photo / Text tab use karo!'
-          : 'Search server abhi busy hai. Dobara "Dhundo" dabao ya barcode scan karo. (' + (err && err.detail ? err.detail : 'error') + ')';
+          ? L('Internet nahi hai. Photo / Text tab use karo!')
+          : L('Search server abhi busy hai. Dobara "Dhundo" dabao ya barcode scan karo. (' + (err && err.detail ? err.detail : 'error') + ')');
       }
-    });
+    }
 
     async function stopCamera() {
       state.scanning = false;
@@ -2323,6 +2397,72 @@ button:active{transform:none;opacity:.8}
       if (/^\d{6,14}$/.test(String(p.barcode || ''))) { add.href = 'https://world.openfoodfacts.org/cgi/product.pl?type=edit&code=' + p.barcode; add.classList.remove('hidden'); } else add.classList.add('hidden');
 
       renderCompare(p);
+      renderCategoryAndAlts(p);
+    }
+
+    // ---- Category & Safe Alternatives (based on ingredients)
+    const CAT_MAP = [
+      { id: 'Health Drinks & Powders', q: 'horlicks bournvita protein malt', rx: /\b(horlicks|bournvita|complan|boost|protinex|protein|malt|energy drink powder)\b/i },
+      { id: 'Drinks & Juices', q: 'juice drink soda beverage', rx: /\b(juice|frooti|maaza|slice|tropicana|real|coke|pepsi|sprite|soda|cola|beverage|nectar|lemonade|drink)\b/i },
+      { id: 'Chips & Snacks', q: 'chips kurkure namkeen snacks', rx: /\b(chips|kurkure|lays|balaji|namkeen|puff|nachos|popcorn|snack|sev|bhujia|tapioca|wafer)\b/i },
+      { id: 'Biscuits & Cookies', q: 'biscuits cookies crackers', rx: /\b(biscuit|cookie|parle|oreo|marie|bourbon|digestive|rusk|cracker|cream biscuit)\b/i },
+      { id: 'Chocolates & Sweets', q: 'chocolate cocoa candy', rx: /\b(choco|chocolate|cocoa|nutella|candy|toffee|barfi|laddu|sweet|hazelnut spread)\b/i },
+      { id: 'Noodles & Pasta', q: 'noodles pasta maggi', rx: /\b(noodle|maggi|yippee|pasta|ramen|vermicelli|macaroni)\b/i },
+      { id: 'Breakfast & Oats', q: 'oats muesli cornflakes cereal', rx: /\b(oats|muesli|cornflakes|cereal|chocos|granola)\b/i },
+      { id: 'Staples & Atta', q: 'atta rice dal oil ghee', rx: /\b(atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|oil|ghee)\b/i }
+    ];
+    function detectCategory(p) {
+      const hay = [p && p.category, p && p.name, p && p.brand].filter(Boolean).join(' ');
+      const hit = CAT_MAP.find(c => c.rx.test(hay));
+      return hit || { id: 'Packaged Foods', q: String((p && p.name) || '').split(/\s+/)[0] || 'snacks' };
+    }
+    function buildSafeSwapTips(p) {
+      const ing = String((p && p.ingredientsText) || '').toLowerCase();
+      const tips = [];
+      if (/palm|palmolein|vegetable fat/.test(ing)) tips.push('Palm / vegetable oil ke bina (rice bran, groundnut ya baked/roasted) option dekho.');
+      if ((p && p.spoonsServing >= 3) || (p && p.spoons100 >= 2.5) || /maltodextrin|liquid glucose|invert/.test(ing)) tips.push('Kam chini ya bina added sugar / maltodextrin wala option chuno.');
+      if (/refined wheat|maida/.test(ing)) tips.push('Maida ki jagah 100% whole wheat, oats ya millet wala pack behtar rahega.');
+      if (/635|621|102|110|129|150d|211/.test(ing) || (p && (p.matchedRules || []).some(r => r.severity === 'red'))) tips.push('Artificial colour / flavour enhancer (INS 635/102/110) ke bina plain variant dekho.');
+      if (!tips.length) tips.push('Kam ingredients aur kam chini/namak wala simple pack behtar rahega.');
+      return tips.slice(0, 2);
+    }
+    function renderCategoryAndAlts(p) {
+      const cat = detectCategory(p);
+      const secCat = $('sec-category'), catBtn = $('btn-cat-browse'), catLbl = $('cat-name');
+      if (secCat && catBtn && catLbl) {
+        secCat.classList.remove('hidden');
+        catLbl.textContent = L(cat.id);
+        catBtn.onclick = () => {
+          backToHome();
+          switchTab('search');
+          const inp = $('barcode-input');
+          if (inp) inp.value = cat.q;
+          runOnlineSearch(cat.q, 1);
+        };
+      }
+      const altBox = $('safe-alt-box'), altList = $('safe-alt-list');
+      if (!altBox || !altList) return;
+      const showAlt = p && (p.verdictTone === 'red' || p.verdictTone === 'amber') && !p.allDataMissing;
+      altBox.classList.toggle('hidden', !showAlt);
+      if (!showAlt) return;
+      altList.innerHTML = '';
+      const pool = getAllOfflineProducts().filter(x => x.name !== p.name && detectCategory(x).id === cat.id)
+        .map(x => evaluateProduct(x))
+        .filter(x => x.verdictTone === 'emerald' || (x.verdictTone === 'amber' && p.verdictTone === 'red' && !x.sugarMissing && x.spoons100 < p.spoons100))
+        .slice(0, 2);
+      pool.forEach(alt => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'alt-item';
+        b.innerHTML = '<div><b></b><small></small></div><svg class="ic" style="width:16px;height:16px"><use href="#i-next"/></svg>';
+        b.querySelector('b').textContent = alt.name;
+        b.querySelector('small').textContent = (alt.verdictTone === 'emerald' ? L('Theek-thaak') : L('Be Careful')) + (alt.sugarMissing ? '' : ' • ' + alt.spoonsServing + ' ' + L('Chammach'));
+        b.onclick = () => openTruthSheet(alt);
+        altList.appendChild(b);
+      });
+      const tipDiv = document.createElement('div');
+      tipDiv.className = 'alt-tip';
+      tipDiv.textContent = buildSafeSwapTips(p).map(L).join(' ');
+      altList.appendChild(tipDiv);
     }
 
     // ---- Tulna
@@ -2417,7 +2557,7 @@ button:active{transform:none;opacity:.8}
         const barY = heroY + 44;
         const pct = p.sugarMissing ? 0 : Math.round((Number(sp) / 6) * 100);
         x.fillStyle = ink; x.font = '600 28px ' + F; x.fillText(L('Din ki limit: 6 chammach'), 64, barY);
-        const pctTxt = p.sugarMissing ? 'N/A' : L('{0}% bhar gaya', pct);
+        const pctTxt = p.sugarMissing ? 'N/A' : L(`${pct}% bhar gaya`);
         x.fillStyle = toneC; const pw = x.measureText(pctTxt).width;
         x.fillText(pctTxt, W - 64 - pw, barY);
         x.fillStyle = lineC; x.beginPath(); x.roundRect(64, barY + 20, W - 128, 16, 8); x.fill();
@@ -2617,7 +2757,28 @@ button:active{transform:none;opacity:.8}
 ["{0} pack = {1} chammach total", "{0} पैक = कुल {1} चम्मच", "{0} પેક = કુલ {1} ચમચી", "{0} pack = {1} spoons total"],
 ["Pack size lagao", "पैक साइज़ लगाएँ", "પેક સાઇઝ લગાવો", "Apply pack size"],
 ["Daily-use pack: roz 1 serving lene par mahine mein ~{0} chammach sugar sirf isse aati hai.", "रोज़ाना इस्तेमाल का पैक: रोज़ 1 सर्विंग से महीने में ~{0} चम्मच चीनी सिर्फ़ इसी से आती है।", "રોજિંદા વપરાશનું પેક: રોજ 1 સર્વિંગ લેવાથી મહિનામાં ~{0} ચમચી ખાંડ ફક્ત આમાંથી આવે છે.", "Daily-use pack: having 1 serving a day adds ~{0} spoons of sugar a month from this alone."],
-["Open Food Facts mein poora data nahi tha; {0} mila. Pack ke label se match karke dekho.", "Open Food Facts में पूरा डेटा नहीं था; {0} मिला। पैक के लेबल से मिलाकर देखें।", "Open Food Facts માં પૂરો ડેટા નહોતો; {0} મળ્યું. પેકના લેબલ સાથે મેળવીને જુઓ.", "Open Food Facts didn't have full data; {0} was used. Match it against the pack label."]];
+["Open Food Facts mein poora data nahi tha; {0} mila. Pack ke label se match karke dekho.", "Open Food Facts में पूरा डेटा नहीं था; {0} मिला। पैक के लेबल से मिलाकर देखें।", "Open Food Facts માં પૂરો ડેટા નહોતો; {0} મળ્યું. પેકના લેબલ સાથે મેળવીને જુઓ.", "Open Food Facts didn't have full data; {0} was used. Match it against the pack label."],
+["Prev", "पिछला", "પાછળ", "Prev"],
+["Next", "अगला", "આગળ", "Next"],
+["Online aur dhundo", "ऑनलाइन और खोजें", "ઑનલાઇન વધુ શોધો", "Search more online"],
+["Page {0} load ho raha hai…", "पेज {0} लोड हो रहा है…", "પેજ {0} લોડ થઈ રહ્યું છે…", "Loading page {0}…"],
+["Page {0} • {1} products:", "पेज {0} • {1} प्रोडक्ट:", "પેજ {0} • {1} પ્રોડક્ટ:", "Page {0} • {1} products:"],
+["Category", "कैटेगरी", "કેટેગરી", "Category"],
+["Safe alternative (ingredients ke hisaab se)", "सुरक्षित विकल्प (ingredients के हिसाब से)", "સુરક્ષિત વિકલ્પ (ingredients મુજબ)", "Safe alternative based on ingredients"],
+["Health Drinks & Powders", "हेल्थ ड्रिंक और पाउडर", "હેલ્થ ડ્રિંક અને પાઉડર", "Health Drinks & Powders"],
+["Drinks & Juices", "ड्रिंक्स और जूस", "ડ્રિંક્સ અને જ્યુસ", "Drinks & Juices"],
+["Chips & Snacks", "चिप्स और स्नैक्स", "ચિપ્સ અને સ્નૅક્સ", "Chips & Snacks"],
+["Biscuits & Cookies", "बिस्कुट और कुकीज़", "બિસ્કિટ અને કૂકીઝ", "Biscuits & Cookies"],
+["Chocolates & Sweets", "चॉकलेट और मिठाई", "ચૉકલેટ અને મીઠાઈ", "Chocolates & Sweets"],
+["Noodles & Pasta", "नूडल्स और पास्ता", "નૂડલ્સ અને પાસ્તા", "Noodles & Pasta"],
+["Breakfast & Oats", "नाश्ता और ओट्स", "નાસ્તો અને ઓટ્સ", "Breakfast & Oats"],
+["Staples & Atta", "आटा, चावल और तेल", "લોટ, ચોખા અને તેલ", "Staples & Atta"],
+["Packaged Foods", "पैकेट फूड", "પેકેટ ફૂડ", "Packaged Foods"],
+["Palm / vegetable oil ke bina (rice bran, groundnut ya baked/roasted) option dekho.", "पाम / वनस्पति तेल के बिना (राइस ब्रान, मूँगफली या भुना हुआ) विकल्प देखें।", "પામ / વનસ્પતિ તેલ વગરનો (રાઇસ બ્રાન, શીંગતેલ કે શેકેલો) વિકલ્પ જુઓ.", "Look for an option without palm/vegetable oil (rice bran, groundnut, or baked/roasted)."],
+["Kam chini ya bina added sugar / maltodextrin wala option chuno.", "कम चीनी या बिना अलग से चीनी / माल्टोडेक्स्ट्रिन वाला विकल्प चुनें।", "ઓછી ખાંડ કે ઉમેરેલી ખાંડ / માલ્ટોડેક્સ્ટ્રિન વગરનો વિકલ્પ પસંદ કરો.", "Pick a lower-sugar option without added sugar or maltodextrin."],
+["Maida ki jagah 100% whole wheat, oats ya millet wala pack behtar rahega.", "मैदे की जगह 100% साबुत गेहूँ, ओट्स या बाजरा/मिलेट वाला पैक बेहतर रहेगा।", "મેંદાની જગ્યાએ 100% ઘઉં, ઓટ્સ કે મિલેટ વાળું પેક વધુ સારું રહેશે.", "Choose 100% whole wheat, oats, or millet instead of maida."],
+["Artificial colour / flavour enhancer (INS 635/102/110) ke bina plain variant dekho.", "कृत्रिम रंग / फ्लेवर एन्हांसर (INS 635/102/110) के बिना सादा विकल्प देखें।", "કૃત્રિમ રંગ / ફ્લેવર એન્હાન્સર (INS 635/102/110) વગરનો સાદો વિકલ્પ જુઓ.", "Look for a plain variant without artificial colours or flavour enhancers (INS 635/102/110)."],
+["Kam ingredients aur kam chini/namak wala simple pack behtar rahega.", "कम ingredients और कम चीनी/नमक वाला सादा पैक बेहतर रहेगा।", "ઓછા ingredients અને ઓછી ખાંડ/મીઠા વાળું સાદું પેક સારું રહેશે.", "A simpler pack with fewer ingredients and less sugar/salt is a safer pick."]];
     // =========================================================================
     // LANGUAGES: Hinglish (default) / हिन्दी / ગુજરાતી / English
     // Source text in the code is Hinglish; table maps it to the other languages.
