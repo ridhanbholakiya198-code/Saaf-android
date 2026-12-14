@@ -1,3 +1,4 @@
+var TL = function (s) { try { return typeof L === 'function' ? L(s) : s; } catch (e) { return s; } };
 /* SAAF bridge (saaf-bridge.js) — runs inside the Capacitor Android app.
    In a normal browser this file does nothing and the original web behaviour stays. */
 (function () {
@@ -150,9 +151,9 @@
           quality: 90,
           resultType: 'uri',
           source: 'PROMPT',
-          promptLabelHeader: 'Packet ki photo',
-          promptLabelPhoto: 'Gallery se chuno',
-          promptLabelPicture: 'Camera se lo',
+          promptLabelHeader: TL('Packet ki photo'),
+          promptLabelPhoto: TL('Gallery se chuno'),
+          promptLabelPicture: TL('Camera se lo'),
           correctOrientation: true,
           saveToGallery: false
         });
@@ -491,17 +492,17 @@
         }
       } catch (e) {}
       if (SH && uri) {
-        try { await SH.share({ title: 'SAAF', text: text, files: [uri], dialogTitle: 'SAAF share karo' }); return; } catch (e1) {
+        try { await SH.share({ title: 'SAAF', text: text, files: [uri], dialogTitle: TL('SAAF share karo') }); return; } catch (e1) {
           if (/cancel/i.test(String((e1 && e1.message) || e1))) return;
         }
-        try { await SH.share({ title: 'SAAF', text: text, url: uri, dialogTitle: 'SAAF share karo' }); return; } catch (e2) {
+        try { await SH.share({ title: 'SAAF', text: text, url: uri, dialogTitle: TL('SAAF share karo') }); return; } catch (e2) {
           if (/cancel/i.test(String((e2 && e2.message) || e2))) return;
         }
       }
       if (SH) {
-        try { await SH.share({ title: 'SAAF', text: text, dialogTitle: 'SAAF share karo' }); return; } catch (e3) {
+        try { await SH.share({ title: 'SAAF', text: text, dialogTitle: TL('SAAF share karo') }); return; } catch (e3) {
           if (/cancel/i.test(String((e3 && e3.message) || e3))) return;
-          alert('Share nahi ho paya: ' + String((e3 && e3.message) || e3));
+          alert(TL('Share nahi ho paya: {0}').replace('{0}', String((e3 && e3.message) || e3)));
         }
       }
     }
@@ -563,7 +564,7 @@
           t._tm = setTimeout(function () { t.style.opacity = '0'; }, 1800);
         }
         APP.addListener('backButton', function () {
-          var open = ['info-modal', 'about-modal', 'details-modal', 'lang-modal', 'theme-modal'].map(g).find(function (m) { return m && !m.classList.contains('hidden'); });
+          var open = ['upd-modal', 'info-modal', 'about-modal', 'details-modal', 'lang-modal', 'theme-modal'].map(g).find(function (m) { return m && !m.classList.contains('hidden'); });
           if (open) { open.classList.add('hidden'); return; }
           var camOv = g('camera-overlay');
           if (camOv && !camOv.classList.contains('hidden')) {

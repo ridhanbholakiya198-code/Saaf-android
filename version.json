@@ -1,0 +1,33 @@
+{
+  "versionCode": 2,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/ridhanbholakiya198-code/saaf/releases/latest/download/saaf.apk",
+  "mandatory": false,
+  "date": "2026-12-13",
+  "notes": {
+    "en": [
+      "In-app updates: SAAF now tells you when a new version is ready",
+      "Ingredient lists no longer lose closing brackets",
+      "Salt is now read correctly when only salt is listed",
+      "Full English, Hindi and Gujarati text"
+    ],
+    "hn": [
+      "In-app update: naya version aate hi SAAF khud bata dega",
+      "Ingredient list mein band bracket ab gayab nahi hota",
+      "Sirf salt likha ho tab bhi namak sahi padha jata hai",
+      "English, Hindi aur Gujarati text poora sahi"
+    ],
+    "hi": [
+      "ऐप में अपडेट: नया वर्शन आते ही SAAF खुद बता देगा",
+      "सामग्री सूची में बंद ब्रैकेट अब गायब नहीं होता",
+      "सिर्फ़ नमक लिखा हो तब भी नमक सही पढ़ा जाता है",
+      "अंग्रेज़ी, हिन्दी और गुजराती टेक्स्ट पूरी तरह सही"
+    ],
+    "gu": [
+      "ઍપમાં અપડેટ: નવું વર્ઝન આવતાં જ SAAF પોતે જણાવશે",
+      "સામગ્રી યાદીમાં બંધ કૌંસ હવે ગાયબ થતો નથી",
+      "ફક્ત મીઠું લખ્યું હોય તોય મીઠું સાચું વંચાય છે",
+      "અંગ્રેજી, હિન્દી અને ગુજરાતી લખાણ સંપૂર્ણ સાચું"
+    ]
+  }
+}

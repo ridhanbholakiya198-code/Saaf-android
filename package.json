@@ -1,6 +1,6 @@
 {
   "name": "saaf-food-scanner",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "SAAF - 2-second food truth scanner (Capacitor Android, no API keys)",
   "scripts": {

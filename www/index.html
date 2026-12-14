@@ -431,6 +431,59 @@ button:active{transform:none;opacity:.8}
 .bar button .ic{width:20px;height:20px}
 .bar button[aria-selected=true]{background:var(--cta);color:#fff;font-size:12.5px;font-weight:700}
 .bar button[aria-selected=true] .ic{color:#fff}
+/* ===== In-app update: floating pill (same family as the language popover) + sheet ===== */
+#btn-about{position:relative}
+#btn-about.has-upd::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--cta);box-shadow:0 0 0 2px var(--chalk)}
+.upd-pill{position:fixed;left:12px;right:12px;margin:0 auto;max-width:456px;top:calc(var(--safe-area-inset-top,env(safe-area-inset-top,0px)) + 56px);z-index:40;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(27,38,32,.14);animation:updin .42s cubic-bezier(.2,.8,.2,1) both}
+.upd-pill .ui{position:relative;width:34px;height:34px;border-radius:50%;background:var(--greenbg);color:var(--green);display:grid;place-items:center;flex:none}
+.upd-pill .ui::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--green);opacity:0;animation:updring 2.6s ease-out 1s infinite}
+.upd-pill .ui .ic{width:17px;height:17px;stroke-width:2.2}
+.upd-pill .ut{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:1px;padding:2px 0}
+.upd-pill .ut b{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.upd-pill .ut small{font-size:11.5px;font-weight:500;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upd-pill .ugo{position:relative;overflow:hidden;height:32px;padding:0 15px;border-radius:999px;background:var(--cta);color:var(--cta-on);font-size:13px;font-weight:700;flex:none}
+.upd-pill .ugo::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:updshine 1.1s ease-out .9s 1 both}
+.upd-pill .ux{width:28px;height:28px;display:grid;place-items:center;color:var(--mute);flex:none;border-radius:50%}
+.upd-pill .ux .ic{width:15px;height:15px}
+@keyframes updin{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes updring{0%{opacity:.55;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes updshine{from{left:-60%}to{left:130%}}
+#upd-modal .sheet{max-height:90dvh}
+.upd-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 0 22px;border-bottom:1px solid var(--line)}
+.upd-ring{position:relative;width:64px;height:64px;border-radius:50%;background:var(--greenbg);color:var(--green);display:grid;place-items:center;margin-bottom:10px;box-shadow:0 0 0 8px color-mix(in srgb,var(--green) 9%,transparent),0 0 0 17px color-mix(in srgb,var(--green) 4%,transparent)}
+.upd-ring .ic{width:27px;height:27px;stroke-width:2}
+.upd-k,.upd-sec{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.upd-v{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:2px}
+.upd-cur{font-size:13px;color:var(--mute)}
+.upd-sec{padding:18px 0 2px}
+.upd-n{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.4}
+.upd-n i{width:8px;height:8px;border-radius:50%;background:var(--cta);margin-top:6px;flex:none}
+.upd-ft{display:flex;flex-direction:column;gap:2px;padding:12px 20px calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + 12px);border-top:1px solid var(--line);background:var(--chalk);flex:none}
+.upd-ft .btn{margin-bottom:2px}
+.upd-ft .later{padding:9px;font-size:14px;font-weight:600;color:var(--mute)}
+.upd-hint{font-size:11.5px;color:var(--mute);text-align:center;line-height:1.4}
+.ab-row .ab-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ab-row .ab-l small{font-size:12px;font-weight:500;color:var(--mute);line-height:1.3}
+.ab-row .ab-l small.on{color:var(--green);font-weight:600}
+[data-l=hi] .upd-k,[data-l=gu] .upd-k,[data-l=hi] .upd-sec,[data-l=gu] .upd-sec{letter-spacing:0;text-transform:none}
+@media (prefers-reduced-motion:reduce){.upd-pill,.upd-pill .ui::after,.upd-pill .ugo::after{animation:none}}
+/* ===== calories / grade chips, nutrition strip, ingredient sub-rows ===== */
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.mchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink)}
+.mchip.red{background:var(--redbg);color:var(--red);border-color:transparent}
+.ing.sub{margin-left:16px;border-radius:12px;padding:9px 12px;border-left:3px solid var(--line)}
+.i.more{border:0;background:transparent;font:inherit;font-weight:700;color:var(--green);padding:0 2px}
+.nutg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nutc{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.nutc span{font-size:13px;color:var(--mute);font-weight:500}
+.nutc b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.nutc i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.nutc i.ok{background:var(--green)}.nutc i.amber{background:var(--amber)}
+.nut-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nut-chips:empty{display:none}
+.nut-grade{font-size:12px;color:var(--mute);margin-top:10px}
+.nut-grade:empty{display:none}
+#details-modal[data-f=rules] #dsec-nut,#details-modal[data-f=care] #dsec-nut{display:none}
 </style>
 
 </head>
@@ -445,7 +498,7 @@ button:active{transform:none;opacity:.8}
  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
  <symbol id="i-spoon" viewBox="0 0 24 30"><ellipse cx="12" cy="8" rx="5.5" ry="7" stroke="none"/><path d="M12 14v14"/></symbol>
@@ -473,6 +526,12 @@ button:active{transform:none;opacity:.8}
       <button id="btn-about" type="button" aria-label="About"><svg class="ic"><use href="#i-info"/></svg></button>
     </div>
   </header>
+<div id="upd-pill" class="upd-pill hidden" role="status">
+<span class="ui"><svg class="ic"><use href="#i-up"/></svg></span>
+<button type="button" class="ut" id="upd-open"><b id="upd-pt"></b><small id="upd-ps"></small></button>
+<button type="button" class="ugo" id="upd-go">Dekho</button>
+<button type="button" class="ux" id="upd-x" aria-label="Band karo"><svg class="ic"><use href="#i-x"/></svg></button>
+</div>
 
   <div id="cmp-pill" class="fx hidden"><span id="cmp-pill-text"></span><button id="btn-cmp-clear" type="button" aria-label="Tulna hatao"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
@@ -579,6 +638,7 @@ button:active{transform:none;opacity:.8}
       <span class="u">Chammach<small>chini <span id="sugar-basis"></span></small></span>
       <span id="sugar-level-tag"></span>
     </div>
+    <div id="hero-meta" class="hero-meta hidden"></div>
     <p id="sugar-line"></p><p id="sugar-note"></p>
     <div id="spoon-visuals"></div>
     <div id="missing-data-cta" class="hidden"><span>Database mein nutrition data nahi hai.</span><span style="display:flex;gap:6px;align-items:center"><a id="btn-off-add" class="hidden" href="#" target="_blank" rel="noopener" style="font-size:12px;color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap">OFF par bharo</a><button id="btn-missing-photo" type="button">Photo lo</button></span></div>
@@ -696,7 +756,8 @@ button:active{transform:none;opacity:.8}
       <div id="allergy-strip"><div class="al-h"><svg class="ic"><use href="#i-alert"/></svg><span>Who should avoid / Allergy alerts</span></div><div class="sg-row" id="allergy-chips"></div></div>
       <div class="fp-row" id="filter-row"><button type="button" class="fp on" data-f="all"><span>All</span><span data-nolang id="fc-all"></span></button><button type="button" class="fp" data-f="care"><span>Dhyan se</span><span data-nolang id="fc-care"></span></button><button type="button" class="fp" data-f="rules"><span>Desh ke rules</span><span data-nolang id="fc-rules"></span></button></div>
       <div class="dsec" id="dsec-rules"><div class="lbl">Kis desh mein kya rule hai</div><div id="country-rules-list" style="display:flex;flex-direction:column;gap:12px"></div></div>
-      <div class="dsec" id="dsec-ings"><div class="lbl">Ingredients, aam bhasha mein</div><div id="ingredients-list" style="display:flex;flex-direction:column;gap:10px"></div></div>
+      <div class="dsec" id="dsec-nut"><div class="lbl">Nutrition, 100 ke hisaab se</div><div class="nutg" id="nut-grid"></div><div class="nut-chips" id="nut-chips"></div><p class="nut-grade" id="nut-grade" data-nolang></p></div>
+<div class="dsec" id="dsec-ings"><div class="lbl">Ingredients, aam bhasha mein</div><div id="ingredients-list" style="display:flex;flex-direction:column;gap:10px"></div></div>
       <div class="dsec" id="dsec-raw"><div class="lbl">Pack reference aur sources</div><div class="card"><ul id="raw-meta"></ul><p class="rm-n">Rules badalte rehte hain. Ye doctor ki salah nahi hai.</p></div></div>
     </div>
   </div>
@@ -711,14 +772,26 @@ button:active{transform:none;opacity:.8}
       <p class="ab-txt">SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds.</p>
       <div class="ab-zero"><i></i><span>Zero Login Required — no account needed, and your scan history stays on your device.</span></div>
       <div>
+        <button class="ab-row" type="button" id="ab-update"><span class="ab-l"><span>Updates check karo</span><small id="ab-upd-s"></small></span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="badge"><span>How SAAF Works &amp; Badge Guide</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="privacy"><span>Privacy Policy</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="terms"><span>Terms &amp; Conditions</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="sources"><span>Data Sources &amp; Legal (Open Food Facts, USDA, FSSAI)</span><svg class="ic"><use href="#i-next"/></svg></button>
       </div>
-      <div class="ab-foot"><div class="mk" data-nolang>MADE WITH ❤️ BY</div><a class="me" data-nolang href="https://github.com/ridhanbholakiya198-code" target="_blank" rel="noopener"><svg class="ic" style="width:24px;height:24px"><use href="#i-github"/></svg>Ridhan</a><div data-nolang>© 2026 SAAF · All Rights Reserved<br>SAAF • Build 1.1.0</div></div>
+      <div class="ab-foot"><div class="mk" data-nolang>MADE WITH ❤️ BY</div><a class="me" data-nolang href="https://github.com/ridhanbholakiya198-code" target="_blank" rel="noopener"><svg class="ic" style="width:24px;height:24px"><use href="#i-github"/></svg>Ridhan</a><div data-nolang>© 2026 SAAF · All Rights Reserved<br>SAAF • Build <span id="ab-build">1.2.0</span></div></div>
     </div>
   </div>
+</div>
+
+<div id="upd-modal" class="scrim hidden" style="z-index:60">
+<div class="sheet">
+<div class="sh"><button id="btn-close-upd" type="button" class="bkbtn" aria-label="Back"><svg class="ic"><use href="#i-chev"/></svg></button><div class="tt"><h3>Update</h3></div></div>
+<div class="sb">
+<div class="upd-hero"><div class="upd-ring"><svg class="ic"><use href="#i-up"/></svg></div><span class="upd-k">Naya version</span><b class="upd-v" id="upd-v" data-nolang></b><span class="upd-cur" id="upd-cur"></span></div>
+<div id="upd-nwrap"><div class="upd-sec">Naya kya hai</div><div id="upd-notes"></div></div>
+</div>
+<div class="upd-ft"><button id="upd-now" type="button" class="btn"><svg class="ic"><use href="#i-dl"/></svg>Abhi update karo</button><button id="upd-later" type="button" class="later">Baad mein</button><p class="upd-hint">Download ke baad file kholkar Install dabao.</p></div>
+</div>
 </div>
 
 <div id="info-modal" class="scrim hidden" style="z-index:60">
@@ -762,9 +835,36 @@ button:active{transform:none;opacity:.8}
       { match: ['mixed spices', 'spices'], plain: 'Masale', level: 'safe' }
     ];
 
+    // Remove only unbalanced edge brackets, so "Thickeners (508, 412)" keeps its closing ")".
+    function trimParens(str) {
+      let t = String(str).trim();
+      const o = (t.match(/\(/g) || []).length, c = (t.match(/\)/g) || []).length;
+      if (c > o) t = t.replace(/\)\s*$/, '');
+      else if (o > c) t = t.replace(/^\s*\(/, '');
+      return t.trim();
+    }
+    // "Choco creme (Sugar, Palm oil, Cocoa)" becomes a parent row plus one row per inner ingredient.
+    // Brackets that only hold additive codes or numbers, like "Thickeners (508, 412)", stay in one row.
+    function expandIngTokens(txt) {
+      const out = [];
+      String(txt || '').split(/,(?![^()]*\))/).map(trimParens).filter(Boolean).forEach(tok => {
+        const m = tok.match(/^([^()]{2,}?)\s*\((.+)\)\s*$/);
+        if (m) {
+          const parts = m[2].split(/,(?![^()]*\))/).map(trimParens).filter(Boolean);
+          const real = parts.filter(x => /[a-z]{3,}/i.test(x.replace(/\b(?:ins|e)\s*\d+[a-z]?\b/ig, '')) && !/^\d/.test(x));
+          if (parts.length >= 2 && real.length >= 2) {
+            out.push({ t: m[1].trim(), sub: false });
+            parts.forEach(x => out.push({ t: x, sub: true }));
+            return;
+          }
+        }
+        out.push({ t: tok, sub: false });
+      });
+      return out;
+    }
     function matchesPattern(textLower, pattern) {
       if (/^\d+[a-z]?$/i.test(pattern)) {
-        const re = new RegExp(`(?:^|[^\\d.])(?:ins\\s*|e\\s*)?${pattern}(?![\\d.%])`, 'i');
+        const re = new RegExp(`(?:^|[^\\d.])(?:ins\\s*|e\\s*)?${pattern}(?![\\d.%]|\\s*(?:mg|g|kcal|kj|ml|mcg)\\b)`, 'i');
         return re.test(textLower);
       }
       return textLower.includes(pattern);
@@ -822,7 +922,7 @@ button:active{transform:none;opacity:.8}
         severity: 'red',
         shortFlag: 'US Ban (Red 3)',
         countries: [
-          { country: 'US (FDA)', status: 'Revoked (2027 Deadline)', level: 'red', reason: 'FDA ne food approval cancel kar diya hai (Jan 2027 tak hatana hoga).' },
+          { country: 'US (FDA)', status: 'Revoked (2027 Deadline)', level: 'red', reason: 'US FDA ne iska approval cancel kar diya hai (Jan 2027 tak hatana hoga)' },
           { country: 'India (FSSAI)', status: 'Permitted', level: 'warn', reason: 'India mein abhi bhi permitted hai.' }
         ]
       },
@@ -1126,6 +1226,29 @@ button:active{transform:none;opacity:.8}
       scanning: false
     };
 
+    // Sodium (g/100) from Open Food Facts; falls back to salt/2.5 when only salt is listed.
+    function sodiumGFrom(n) {
+      n = n || {};
+      const na = n.sodium_100g ?? n['sodium_100ml'];
+      if (na != null && na !== '') return Number(na) || 0;
+      const salt = n.salt_100g ?? n['salt_100ml'];
+      return salt != null && salt !== '' ? (Number(salt) || 0) / 2.5 : 0;
+    }
+    // Extra Open Food Facts data: protein/fibre/fat/trans fat/carbs per 100, NOVA group, Nutri-Score, allergens and E-codes.
+    function offExtras(prod) {
+      const n = (prod && prod.nutriments) || {};
+      const g = (k) => { const v = n[k + '_100g'] ?? n[k + '_100ml']; return v === undefined || v === null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v); };
+      const tags = (a) => Array.isArray(a) ? a : [];
+      const nova = Number(prod && prod.nova_group);
+      const ns = String((prod && prod.nutriscore_grade) || '').toUpperCase();
+      return {
+        protein100: g('proteins'), fiber100: g('fiber'), fat100: g('fat'), trans100: g('trans-fat'), carbs100: g('carbohydrates'),
+        nova: nova >= 1 && nova <= 4 ? nova : 0,
+        nutri: /^[A-E]$/.test(ns) ? ns : '',
+        allergens: tags(prod && prod.allergens_tags).map(t => String(t).replace(/^[a-z]{2}:/, '').replace(/-/g, ' ')).filter(Boolean),
+        addCodes: tags(prod && prod.additives_tags).map(t => String(t).replace(/^[a-z]{2}:/, '').toUpperCase()).filter(c => /^E\d/.test(c)).join(' ')
+      };
+    }
     function gramsToSpoons(grams) {
       return Math.round((grams / 4) * 10) / 10;
     }
@@ -1187,6 +1310,7 @@ button:active{transform:none;opacity:.8}
         .filter(x => {
           if (x.length < 2 || !/[a-zA-Z\u0900-\u097F\u0A80-\u0AFF]{2,}/.test(x)) return false;
           if (NOISE_TOK.test(x) || JUNK_ING_TOK.test(x)) return false;
+          if (/^(?:contains|may contain)\b/i.test(x)) return false;
           if (/^[\d\s.,%:\/()\-–gmkclJ]+$/i.test(x)) return false;
           if (/\\u00[0-9a-f]{2}|<\/?[a-z]+|https?:\/\/|www\./i.test(x)) return false;
           if (/[{}\[\]"]|":|:"|\b(?:declaredname|position|@context|@type|sku|gtin)\b/i.test(x)) return false;
@@ -1196,6 +1320,9 @@ button:active{transform:none;opacity:.8}
       return (out.length < 4 || JUNK_ING_TOK.test(out)) ? '' : out;
     }
     const ING_STOP = '(?:allergen|contains\\s+(?:permitted|added|no|milk|soy|wheat|nuts)|may contain|nutrition(?:al)?|per\\s*100|approximate values|manufactured|marketed|mfd|best before|net\\s*(?:wt|weight|qty|quantity)|fssai|store in|storage|directions|customer care|use by|packed|consume)';
+    const ING_STOP_HARD = '(?:allergen|nutrition(?:al)?|per\\s*100|approximate values|manufactured|marketed|mfd|best before|net\\s*(?:wt|weight|qty|quantity)|fssai|store in|storage|directions|customer care|use by|packed|consume)';
+    // "Contains milk / may contain..." only ends the list when it starts a new sentence; mid-list it is just dropped.
+    function softCutIng(t) { const i = String(t).search(/[.;]\s+(?:contains\s+(?:permitted|added|no|milk|soy|wheat|nuts)|may contain)\b/i); return i >= 0 ? String(t).slice(0, i) : String(t); }
     function pNum(s) { return parseFloat(String(s).replace(',', '.')); }
     function numVal(v) { if (v === '' || v == null) return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
     const DAILY_PACK_RX = /\b(horlicks|bournvita|complan|boost|protinex|protein|malt|oats|muesli|cornflakes|chocos|atta|wheat flour|maida|besan|sooji|rava|rice|chawal|dal|honey|jam|spread|peanut butter|butter|ghee|oil|ketchup|sauce|mayo|coffee|tea|milk powder|jaggery)\b/i;
@@ -1245,10 +1372,10 @@ button:active{transform:none;opacity:.8}
 
       // 1. Ingredients (only when an "Ingredients" heading exists; plain lists handled below)
       const sep = opt.web ? '["\']?\\s*[:\\-–]\\s*["\']?' : '\\s*[:\\-–]?\\s*';
-      const re = new RegExp('ingredients?' + sep + '(.{15,900}?)(?=\\s' + ING_STOP + '\\b|["\']\\s*[,}]|$)', 'ig');
+      const re = new RegExp('ingredients?' + sep + '(.{15,1800}?)(?=\\s' + ING_STOP_HARD + '\\b|["\']\\s*[,}]|$)', 'ig');
       let ing = '', ingSpan = '', m;
       while ((m = re.exec(flat))) {
-        const c = cleanIngredientsText(m[1].trim().replace(/[.,\s]+$/, ''));
+        const c = cleanIngredientsText(softCutIng(m[1]).trim().replace(/[.,\s]+$/, ''));
         if ((c.match(/,/g) || []).length >= 2 && c.length > 15) { ing = c; ingSpan = m[0]; break; }
       }
 
@@ -1361,7 +1488,7 @@ button:active{transform:none;opacity:.8}
         raw.isDailyPack = pm.isDailyPack;
         if (!raw.fullPackSize && pm.fullPackSize) raw.fullPackSize = pm.fullPackSize;
       }
-      const textLower = (raw.ingredientsText || '').toLowerCase();
+      const textLower = ((raw.ingredientsText || '') + ' ' + (raw.addCodes || '')).toLowerCase();
       const matchedRules = ADDITIVE_RULES.filter(rule =>
         rule.patterns.some(p => matchesPattern(textLower, p))
       );
@@ -1390,7 +1517,7 @@ button:active{transform:none;opacity:.8}
 
       const mexicoStamps = [];
       if (sugar100 >= 10 || spoonsServing >= 3) mexicoStamps.push('EXCESS SUGAR');
-      if (satFat100 >= 4 || textLower.includes('palm oil') || textLower.includes('palmolein') || textLower.includes('vegetable fat') || textLower.includes('fractionated fat')) {
+      if (satFat100 >= 4) {
         mexicoStamps.push('EXCESS SAT-FAT');
       }
       if (sodium100 >= 350 || sodiumServing >= 400) mexicoStamps.push('EXCESS SODIUM');
@@ -1444,6 +1571,8 @@ button:active{transform:none;opacity:.8}
         satFat100,
         satFatServing,
         calories100,
+        protein100: raw.protein100 ?? null, fiber100: raw.fiber100 ?? null, fat100: raw.fat100 ?? null, trans100: raw.trans100 ?? null, carbs100: raw.carbs100 ?? null,
+        nova: Number(raw.nova) || 0, nutri: raw.nutri || '', allergens: raw.allergens || [], addCodes: raw.addCodes || '',
         verdict2Word,
         verdictTone
       };
@@ -1503,6 +1632,7 @@ button:active{transform:none;opacity:.8}
     function renderTruthCard() {
       renderTruthCardBase();
       renderExtras(state.currentProduct);
+      renderHeroMeta(state.currentProduct);
       const p = state.currentProduct;
       const allDataMissing = Boolean(p && p.ingMissing && p.sugarMissing && !p.sodium100 && !p.satFat100 && !p.calories100);
       const hideSugarBlock = Boolean(allDataMissing || (p && p.sugarMissing));
@@ -1829,14 +1959,11 @@ button:active{transform:none;opacity:.8}
       if (p.ingMissing) {
         ingBox.innerHTML = '<div class="ing"><div style="min-width:0"><b>Ingredients list database mein nahi hai</b><small>Exact sach ke liye packet ki photo lo</small></div><span class="tg">Missing</span></div>';
       } else {
-      const rawTokens = (p.ingredientsText || '')
-        .split(/,(?![^()]*\))/)
-        .map(s => s.replace(/^\s*\(|\)\s*$/g, '').trim())
-        .filter(Boolean);
+      const rawTokens = expandIngTokens(p.ingredientsText);
 
       const seen = new Set();
-      rawTokens.forEach(tok => {
-        const key = tok.toLowerCase();
+      rawTokens.forEach(({ t: tok, sub }) => {
+        const key = (sub ? '> ' : '') + tok.toLowerCase();
         if (seen.has(key)) return;
         seen.add(key);
 
@@ -1845,7 +1972,7 @@ button:active{transform:none;opacity:.8}
         const badgeCls = tr.level === 'avoid' ? 'red' : tr.level === 'watch' ? '' : 'ok';
         const badgeLabel = tr.level === 'avoid' ? 'Dhyan do' : tr.level === 'watch' ? 'Jaano' : 'Normal';
 
-        row.className = 'ing';
+        row.className = 'ing' + (sub ? ' sub' : '');
         row.innerHTML = `
           <div style="min-width:0"><b>${esc(tr.plain)}</b><small>Pack pe likha: ${esc(tr.raw)}</small></div>
           <span class="tg ${badgeCls}">${badgeLabel}</span>`;
@@ -1897,7 +2024,7 @@ button:active{transform:none;opacity:.8}
     // 6. BARCODE SCANNER & OFFLINE + LIVE SEARCH
     // =========================================================================
     // Search: 3 raaste ek saath (naya search server + India + world). Jo pehle sahi jawab de wahi use hoga.
-    const SEARCH_FIELDS = 'code,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,unique_scans_n,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url,image_ingredients_url,image_nutrition_url';
+    const SEARCH_FIELDS = 'code,nova_group,nutriscore_grade,allergens_tags,additives_tags,product_name,brands,categories,quantity,product_quantity,product_quantity_unit,serving_quantity,unique_scans_n,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url,image_ingredients_url,image_nutrition_url';
     const SEARCH_MEM_CACHE = new Map();
     function detectUnit(prod) {
       const pqUnit = String(prod.product_quantity_unit || '').trim().toLowerCase();
@@ -2001,7 +2128,7 @@ button:active{transform:none;opacity:.8}
       if (localMatch) return evaluateProduct(localMatch);
 
       try {
-        const res = await fetchT(`https://world.openfoodfacts.org/api/v2/product/${cleanCode}.json?fields=product_name,brands,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url`, 7000);
+        const res = await fetchT(`https://world.openfoodfacts.org/api/v2/product/${cleanCode}.json?fields=nova_group,nutriscore_grade,allergens_tags,additives_tags,product_name,brands,quantity,product_quantity,product_quantity_unit,serving_quantity,nutriments,ingredients_text,ingredients_text_en,image_front_small_url,image_thumb_url,image_front_url,image_url`, 7000);
         if (!res.ok) throw new Error('Network error');
         const data = await res.json();
         if (data.status !== 1 || !data.product) return null;
@@ -2015,7 +2142,7 @@ button:active{transform:none;opacity:.8}
           sugar100 = Math.round(((sServ / sQty) * 100) * 10) / 10;
         }
         if (sugar100 < 0 || sugar100 > 100) sugar100 = 0;
-        const sodium100mg = Math.round(Number(nutr.sodium_100g ?? nutr['sodium_100ml'] ?? 0) * 1000);
+        const sodium100mg = Math.round(sodiumGFrom(nutr) * 1000);
         const satFat100 = Number(nutr['saturated-fat_100g'] ?? nutr['saturated-fat_100ml'] ?? 0);
         const calories100 = Number(nutr['energy-kcal_100g'] ?? nutr['energy-kcal_100ml'] ?? 0);
         const ingText = prod.ingredients_text_en || prod.ingredients_text || 'Ingredients not listed in Open Food Facts';
@@ -2045,6 +2172,7 @@ button:active{transform:none;opacity:.8}
           sodiumMg100: sodium100mg,
           satFat100,
           calories100,
+          ...offExtras(prod),
           servingSize: packMeta.servingSize,
           fullPackSize: packMeta.fullPackSize,
           isDailyPack: packMeta.isDailyPack,
@@ -2234,9 +2362,10 @@ button:active{transform:none;opacity:.8}
             source: 'Live Search (Cached)',
             sugarMissing: !hasSugarVal,
             sugarPer100: sugar100,
-            sodiumMg100: Math.round(Number(nutr.sodium_100g ?? nutr['sodium_100ml'] ?? 0) * 1000),
+            sodiumMg100: Math.round(sodiumGFrom(nutr) * 1000),
             satFat100: Number(nutr['saturated-fat_100g'] ?? 0),
             calories100: Number(nutr['energy-kcal_100g'] ?? 0),
+            ...offExtras(prod),
             servingSize: packMeta.servingSize,
             fullPackSize: packMeta.fullPackSize,
             isDailyPack: packMeta.isDailyPack,
@@ -2409,7 +2538,7 @@ button:active{transform:none;opacity:.8}
     // =========================================================================
     const $ = (id) => document.getElementById(id);
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-    function splitIng(txt) { return String(txt || '').split(/,(?![^()]*\))/).map(s => s.replace(/^\s*\(|\)\s*$/g, '').trim()).filter(Boolean); }
+    function splitIng(txt) { return String(txt || '').split(/,(?![^()]*\))/).map(trimParens).filter(Boolean); }
     function cleanTok(t) { const s = String(t).replace(/\(.*?\)/g, '').replace(/\(.*$/, '').replace(/\d+(\.\d+)?\s*%/g, '').replace(/\s+/g, ' ').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : String(t); }
     function pctOf(tokens, re) { for (const t of tokens) { if (re.test(t.toLowerCase())) { const m = t.match(/(\d+(?:\.\d+)?)\s*%/); if (m) return m[1]; } } return null; }
 
@@ -2642,6 +2771,12 @@ button:active{transform:none;opacity:.8}
         if (i) { const b = document.createElement('b'); b.textContent = '›'; ord.appendChild(b); }
         const s = document.createElement('span'); s.className = 'i'; s.textContent = (i + 1) + '. ' + cleanTok(t).slice(0, 30); ord.appendChild(s);
       });
+      if (tokens.length > 3) {
+        const more = document.createElement('button'); more.type = 'button'; more.className = 'i more';
+        more.textContent = '+' + (tokens.length - 3) + ' aur';
+        more.addEventListener('click', () => { const b = document.getElementById('btn-open-details'); if (b) b.click(); });
+        ord.appendChild(more);
+      }
       $('sec-order').classList.toggle('hidden', tokens.length === 0);
 
       // 3. Chini ke alag naam
@@ -2726,9 +2861,10 @@ button:active{transform:none;opacity:.8}
         source: 'Live Search (Cached)',
         sugarMissing: !hasSugarVal,
         sugarPer100: sugar100,
-        sodiumMg100: Math.round(Number(nutr.sodium_100g ?? nutr['sodium_100ml'] ?? 0) * 1000),
+        sodiumMg100: Math.round(sodiumGFrom(nutr) * 1000),
         satFat100: Number(nutr['saturated-fat_100g'] ?? 0),
         calories100: Number(nutr['energy-kcal_100g'] ?? 0),
+        ...offExtras(prod),
         servingSize: packMeta.servingSize,
         fullPackSize: packMeta.fullPackSize,
         isDailyPack: packMeta.isDailyPack,
@@ -2995,7 +3131,7 @@ button:active{transform:none;opacity:.8}
     function loadHist() { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch { return []; } }
     function recordHistory(p) {
       try {
-        const raw = { barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, unit: p.unit, source: p.source, sugarMissing: p.sugarMissing, sugarPer100: p.sugarPer100, sodiumMg100: p.sodiumMg100, satFat100: p.satFat100, calories100: p.calories100, servingSize: p.servingSize, fullPackSize: p.fullPackSize || 0, isDailyPack: Boolean(p.isDailyPack), servingLabel: p.servingLabel, ingredientsText: p.ingredientsText, claimVsReality: p.claimVsReality, extraFlags: p.extraFlags };
+        const raw = { barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, unit: p.unit, source: p.source, sugarMissing: p.sugarMissing, sugarPer100: p.sugarPer100, sodiumMg100: p.sodiumMg100, satFat100: p.satFat100, calories100: p.calories100, protein100: p.protein100, fiber100: p.fiber100, fat100: p.fat100, trans100: p.trans100, carbs100: p.carbs100, nova: p.nova, nutri: p.nutri, allergens: p.allergens, addCodes: p.addCodes, servingSize: p.servingSize, fullPackSize: p.fullPackSize || 0, isDailyPack: Boolean(p.isDailyPack), servingLabel: p.servingLabel, ingredientsText: p.ingredientsText, claimVsReality: p.claimVsReality, extraFlags: p.extraFlags };
         const id = (p.barcode || '') + '|' + p.name;
         const list = loadHist().filter(h => h.id !== id);
         list.unshift({ id, raw, tone: p.verdictTone, spoons: p.spoonsServing, miss: !!p.sugarMissing });
@@ -3023,13 +3159,13 @@ button:active{transform:none;opacity:.8}
     const SAAF_ALLERGENS = [
       { n: 'Gluten / Wheat allergy', re: /wheat|gluten|maida|atta\b|semolina|\brava\b|\bsuji\b|barley|\brye\b/i },
       { n: 'Peanut allergy', re: /peanut|groundnut/i },
-      { n: 'Tree nuts', re: /almond|cashew|walnut|hazelnut|pistachio|pecan|tree nut/i },
+      { n: 'Tree nuts', re: /almond|cashew|walnut|hazelnut|pistachio|pecan|tree nut|\bnuts?\b/i },
       { n: 'Soy', re: /\bsoy|soya/i },
       { n: 'Milk', re: /\bmilk|whey|casein|lactose|\bbutter|\bghee|cream|cheese|\bcurd|dairy/i },
       { n: 'Egg', re: /\begg|albumen|mayonnaise/i },
       { n: 'Mustard', re: /mustard|sarson/i },
       { n: 'Sesame', re: /sesame|gingelly|\btil\b/i },
-      { n: 'Fish / Shellfish', re: /\bfish|prawn|shrimp|crab|anchov/i }
+      { n: 'Fish / Shellfish', re: /\bfish|prawn|shrimp|crab|anchov|crustacean|mollus/i }
     ];
     function openInfo(key) {
       const d = SAAF_INFO[key]; if (!d) return;
@@ -3058,19 +3194,57 @@ button:active{transform:none;opacity:.8}
         box.appendChild(b);
       });
     }
+    function renderHeroMeta(p) {
+      const box = document.getElementById('hero-meta'); if (!box) return;
+      box.innerHTML = '';
+      if (p && p.calories100 > 0) {
+        const size = state.unitMode === 'serving' ? (Number(p.servingSize) || 100) : 100;
+        const c = document.createElement('span'); c.className = 'mchip'; c.setAttribute('data-nolang', '');
+        c.textContent = Math.round(p.calories100 * size / 100) + ' kcal'; box.appendChild(c);
+      }
+      if (p && p.nova === 4) {
+        const c = document.createElement('span'); c.className = 'mchip red'; c.textContent = 'Ultra-processed'; box.appendChild(c);
+      }
+      box.classList.toggle('hidden', !box.children.length);
+    }
+    function renderNutrition(p) {
+      const sec = document.getElementById('dsec-nut'); if (!sec) return;
+      const grid = document.getElementById('nut-grid'), chips = document.getElementById('nut-chips'), gr = document.getElementById('nut-grade');
+      grid.innerHTML = ''; chips.innerHTML = ''; gr.textContent = '';
+      const num = (v) => v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v);
+      const rows = [['Protein', num(p.protein100), (v) => v >= 12 ? 'ok' : ''], ['Fibre', num(p.fiber100), (v) => v >= 6 ? 'ok' : ''],
+        ['Fat', num(p.fat100), (v) => v >= 17.5 ? 'amber' : ''], ['Carbs', num(p.carbs100), () => '']];
+      rows.forEach(([lab, v, lv]) => {
+        if (v === null) return;
+        const d = document.createElement('div'); d.className = 'nutc';
+        d.innerHTML = '<span></span><b><i></i><em style="font-style:normal" data-nolang></em></b>';
+        d.querySelector('span').textContent = lab; d.querySelector('i').className = lv(v);
+        d.querySelector('em').textContent = (Math.round(v * 10) / 10) + ' g';
+        grid.appendChild(d);
+      });
+      const chip = (cls, t) => { const c = document.createElement('span'); c.className = 'chip ' + cls; c.textContent = t; chips.appendChild(c); };
+      if (num(p.protein100) >= 12) chip('ok', 'Protein zyada');
+      if (num(p.fiber100) >= 6) chip('ok', 'Fibre zyada');
+      if (num(p.trans100) > 0.5) chip('', 'Trans fat hai');
+      const g = []; if (p.nova) g.push('NOVA ' + p.nova); if (p.nutri) g.push('Nutri-Score ' + p.nutri);
+      gr.textContent = g.join(' · ');
+      sec.classList.toggle('hidden', !(grid.children.length || chips.children.length || g.length));
+    }
     function decorateDetails() {
       const p = state.currentProduct; if (!p) return;
       const dm = $('details-modal'); dm.dataset.f = 'all';
       dm.querySelectorAll('.fp').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
       const txt = String(p.ingredientsText || '');
       const chips = $('allergy-chips'); chips.innerHTML = '';
-      const found = p.ingMissing ? [] : SAAF_ALLERGENS.filter(a => a.re.test(txt));
+      const tagTxt = (p.allergens || []).join(' ');
+  const found = (p.ingMissing && !tagTxt) ? [] : SAAF_ALLERGENS.filter(a => a.re.test(txt) || (tagTxt && a.re.test(tagTxt)));
       if (found.length) found.forEach(a => { const s = document.createElement('span'); s.className = 'sg'; s.setAttribute('data-nolang', ''); s.textContent = a.n; chips.appendChild(s); });
       else { const s = document.createElement('span'); s.style.cssText = 'font-size:14px;color:var(--mute)'; s.textContent = p.ingMissing ? 'Ingredients nahi mile — pack check karo' : 'Label mein koi common allergen nahi mila'; chips.appendChild(s); }
       const rules = (p.matchedRules || []).length;
       const ings = p.ingMissing ? 0 : $('ingredients-list').querySelectorAll('.ing').length;
       const care = rules + (p.ingMissing ? 0 : $('ingredients-list').querySelectorAll('.ing .tg:not(.ok)').length);
-      $('fc-all').textContent = ' (' + (rules + ings) + ')'; $('fc-care').textContent = ' (' + care + ')'; $('fc-rules').textContent = ' (' + rules + ')';
+      renderNutrition(p);
+  $('fc-all').textContent = ' (' + (rules + ings) + ')'; $('fc-care').textContent = ' (' + care + ')'; $('fc-rules').textContent = ' (' + rules + ')';
     }
     function initSaafUI() {
       const ai = Math.floor(Date.now() / 864e5) % SAAF_ALERTS.length;
@@ -3103,7 +3277,7 @@ button:active{transform:none;opacity:.8}
       renderHistoryStrip(); updateCmpPill();
     }
 
-    const I18N_TABLE = [["Tap to scan barcode", "बारकोड स्कैन करने के लिए टैप करें", "બારકોડ સ્કેન કરવા ટેપ કરો", "Tap to scan barcode"],["Product ka naam ya barcode...", "प्रोडक्ट का नाम या बारकोड...", "પ્રોડક્ટનું નામ અથવા બારકોડ...", "Product name or barcode..."],["Chini: {0} • din ki limit ka {1}%", "चीनी: {0} • दिन की सीमा का {1}%", "ખાંડ: {0} • દિવસની મર્યાદાના {1}%", "Sugar in {0} • {1}% of daily limit"],["Almost 0 added spoons", "लगभग 0 चम्मच", "લગભગ 0 ચમચી", "Almost 0 added spoons"],["High Sugar", "ज़्यादा चीनी", "વધારે ખાંડ", "High sugar"],["High Fat", "ज़्यादा फ़ैट", "વધારે ફેટ", "High fat"],["High sugar", "ज़्यादा चीनी", "વધારે ખાંડ", "High sugar"],["High fat", "ज़्यादा फ़ैट", "વધારે ફેટ", "High fat"],["High salt", "ज़्यादा नमक", "વધારે મીઠું", "High salt"],["Is pack mein chini zyada hai.", "इस पैक में चीनी ज़्यादा है।", "આ પેકમાં ખાંડ વધારે છે.", "This pack has a lot of sugar."],["Zyada lene par: Weight badhne aur diabetes ka risk badhta hai.", "ज़्यादा लेने पर: वज़न और डायबिटीज़ का खतरा बढ़ता है।", "વધારે લેવાથી: વજન અને ડાયાબિટીસનું જોખમ વધે છે.", "If you have too much: it raises the risk of weight gain and diabetes."],["Is pack mein saturated fat ya palm jaisa tel hai.", "इस पैक में सैचुरेटेड फ़ैट या पाम जैसा तेल है।", "આ પેકમાં સેચ્યુરેટેડ ફેટ અથવા પામ જેવું તેલ છે.", "This pack has saturated fat or palm-type oil."],["1 chammach = 4 gram chini", "1 चम्मच = 4 ग्राम चीनी", "1 ચમચી = 4 ગ્રામ ખાંડ", "1 spoon = 4g sugar"],["Pack reference aur sources", "पैक का संदर्भ और स्रोत", "પેક સંદર્ભ અને સ્રોત", "Pack Reference & Sources"],["Rules badalte rehte hain. Ye doctor ki salah nahi hai.", "नियम बदलते रहते हैं। यह डॉक्टर की सलाह नहीं है।", "નિયમો બદલાતા રહે છે. આ ડૉક્ટરની સલાહ નથી.", "Rules change over time. This is not medical advice."],["Barcode scan karo", "बारकोड या पैक स्कैन करें", "બારકોડ કે પેક સ્કેન કરો", "Scan Barcode or Pack"],["Poori detail aur desh-wise ban", "पूरी सच्चाई और नियम", "પૂરું સત્ય અને નિયમો", "The full truth & rules"],["Dhyan dene wali cheezein", "पैक की हक़ीक़त और सेहत नोट्स", "પેકની હકીકત અને હેલ્થ નોટ્સ", "Pack Reality & Health Notes"],["Kuch galat lage to batao", "समस्या बताएँ", "સમસ્યા જણાવો", "Report issue"],["Dhundo", "खोजें", "શોધો", "Search"],["Sach dikhao", "सच दिखाइए", "સાચું બતાવો", "Show the truth"],["Check your food in 2 seconds", "2 सेकंड में अपना खाना जाँचें", "2 સેકન્ડમાં તમારું ખાવાનું તપાસો", "Check your food in 2 seconds"],["Scan a barcode or type a product name", "बारकोड स्कैन करें या प्रोडक्ट का नाम लिखें", "બારકોડ સ્કેન કરો અથવા પ્રોડક્ટનું નામ લખો", "Scan a barcode or type a product name"],["Tap to scan barcode", "बारकोड स्कैन करने के लिए टैप करें", "બારકોડ સ્કેન કરવા ટૅપ કરો", "Tap to scan barcode"],["Today's Food Alert", "आज का फ़ूड अलर्ट", "આજનું ફૂડ અલર્ટ", "Today's Food Alert"],["Learn more", "और जानें", "વધુ જાણો", "Learn more"],["Quick Food Guides", "फ़टाफ़ट फ़ूड गाइड", "ઝડપી ફૂડ ગાઇડ", "Quick Food Guides"],["Additives & INS numbers", "एडिटिव्स और INS नंबर", "એડિટિવ્સ અને INS નંબર", "Additives & INS numbers"],["Sugar spoons guide", "चीनी के चम्मच की गाइड", "ખાંડના ચમચીની ગાઇડ", "Sugar spoons guide"],["Salt/sodium limits", "नमक/सोडियम की सीमा", "મીઠું/સોડિયમની મર્યાદા", "Salt/sodium limits"],["Allergen lookup", "एलर्जन जानकारी", "એલર્જન માહિતી", "Allergen lookup"],["Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar.", "वॉचलिस्ट: माल्टोडेक्स्ट्रिन छुपी चीनी है — यह टेबल शुगर से भी तेज़ ब्लड शुगर बढ़ा सकती है।", "વૉચલિસ્ટ: માલ્ટોડેક્સ્ટ્રિન છુપાયેલી ખાંડ છે — તે ટેબલ શુગર કરતાં પણ ઝડપથી બ્લડ શુગર વધારી શકે છે.", "Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar."],["Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks.", "वॉचलिस्ट: INS 102 (टार्ट्राज़ीन) और INS 150d (कैरेमल कलर) मिलाए गए रंग हैं — ड्रिंक्स और स्नैक्स देखें।", "વૉચલિસ્ટ: INS 102 (ટાર્ટ્રાઝીન) અને INS 150d (કૅરામલ કલર) ઉમેરેલા રંગ છે — ડ્રિંક્સ અને નાસ્તા તપાસો.", "Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks."],["Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol.", "वॉचलिस्ट: पाम ऑयल में लगभग 50% सैचुरेटेड फ़ैट होता है — रोज़ खाने से कोलेस्ट्रॉल बढ़ सकता है।", "વૉચલિસ્ટ: પામ ઑઇલમાં લગભગ 50% સેચ્યુરેટેડ ફેટ હોય છે — રોજ ખાવાથી કોલેસ્ટ્રોલ વધી શકે છે.", "Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol."],["Quick Suggestions", "फ़टाफ़ट सुझाव", "ઝડપી સૂચનો", "Quick Suggestions"],["Biscuits", "बिस्किट", "બિસ્કિટ", "Biscuits"],["Drinks", "ड्रिंक्स", "ડ્રિંક્સ", "Drinks"],["Snacks", "स्नैक्स", "નાસ્તા", "Snacks"],["Chocolates", "चॉकलेट", "ચૉકલેટ", "Chocolates"],["Noodles", "नूडल्स", "નૂડલ્સ", "Noodles"],["Recent Scans", "हाल के स्कैन", "તાજેતરના સ્કેન", "Recent Scans"],["Clear all", "सब हटाएँ", "બધું હટાવો", "Clear all"],["Spoons sugar", "चम्मच चीनी", "ચમચી ખાંડ", "Spoons sugar"],["Moderate", "मध्यम", "મધ્યમ", "Moderate"],["Be Careful", "सावधान", "સાવધાન", "Be Careful"],["Safe", "सुरक्षित", "સુરક્ષિત", "Safe"],["Ingredients (zyada se kam)", "Ingredients (ज़्यादा से कम)", "Ingredients (વધારે થી ઓછા)", "Ingredients (Most to least)"],["Ye doctor ki salah nahi hai.", "यह डॉक्टर की सलाह नहीं है।", "આ ડૉક્ટરની સલાહ નથી.", "Not medical advice."],["Who should avoid / Allergy alerts", "किसे बचना चाहिए / एलर्जी अलर्ट", "કોણે બચવું / એલર્જી અલર્ટ", "Who should avoid / Allergy alerts"],["All", "सभी", "બધા", "All"],["Desh ke rules", "देश के नियम", "દેશના નિયમો", "Country rules"],["Label mein koi common allergen nahi mila", "लेबल में कोई आम एलर्जन नहीं मिला", "લેબલમાં કોઈ સામાન્ય એલર્જન મળ્યું નથી", "No common allergens found on the label"],["Ingredients nahi mile — pack check karo", "Ingredients नहीं मिले — पैक जाँचें", "Ingredients મળ્યા નથી — પેક તપાસો", "Ingredients not found — check the pack"],["About", "के बारे में", "વિશે", "About"],["SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds.", "SAAF पैकेट वाले खाने के लेबल, ingredients और पोषण की जानकारी सेकंडों में समझाता है।", "SAAF પેકેટ ફૂડના લેબલ, ingredients અને પોષણની માહિતી સેકન્ડોમાં સમજાવે છે.", "SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds."],["Zero Login Required — no account needed, and your scan history stays on your device.", "लॉगिन ज़रूरी नहीं — अकाउंट नहीं चाहिए, और आपकी स्कैन हिस्ट्री आपके फ़ोन में ही रहती है।", "લૉગિન જરૂરી નથી — અકાઉન્ટ નહીં જોઈએ, અને તમારી સ્કેન હિસ્ટરી તમારા ફોનમાં જ રહે છે.", "Zero Login Required — no account needed, and your scan history stays on your device."],["How SAAF Works & Badge Guide", "SAAF कैसे काम करता है और बैज गाइड", "SAAF કેવી રીતે કામ કરે છે અને બૅજ ગાઇડ", "How SAAF Works & Badge Guide"],["Privacy Policy", "गोपनीयता नीति", "ગોપનીયતા નીતિ", "Privacy Policy"],["Terms & Conditions", "नियम और शर्तें", "નિયમો અને શરતો", "Terms & Conditions"],["Data Sources & Legal (Open Food Facts, USDA, FSSAI)", "डेटा स्रोत और कानूनी (Open Food Facts, USDA, FSSAI)", "ડેટા સ્રોત અને કાનૂની (Open Food Facts, USDA, FSSAI)", "Data Sources & Legal (Open Food Facts, USDA, FSSAI)"],["Data Sources & Legal", "डेटा स्रोत और कानूनी", "ડેટા સ્રોત અને કાનૂની", "Data Sources & Legal"], ["2-Second Food Truth", "2-सेकंड में खाने का सच", "2-સેકન્ડમાં ખોરાકનું સાચું", "2-Second Food Truth"], ["Barcode scan karne ke liye neeche dabao", "बारकोड स्कैन करने के लिए नीचे दबाएँ", "બારકોડ સ્કેન કરવા નીચે દબાવો", "Tap below to scan a barcode"], ["Is product ka data nahi mila", "इस प्रोडक्ट का डेटा नहीं मिला", "આ પ્રોડક્ટનો ડેટા મળ્યો નથી", "Data not found for this product"], ["Database aur web par nutrition ya ingredients nahi mile. Peeche ke label ki photo lo ya text paste karo.", "डेटाबेस और वेब पर पोषण या ingredients नहीं मिले। पीछे के लेबल की फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ડેટાબેઝ અને વેબ પર પોષણ કે ingredients મળ્યા નથી. પાછળના લેબલનો ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Nutrition and ingredients weren't found in the database or on the web. Take a photo of the back label or paste the text."], ["Ingredients paste karo", "Ingredients पेस्ट करें", "Ingredients પેસ્ટ કરો", "Paste ingredients"], ["Similar pack se (Open Food Facts)", "मिलते-जुलते पैक से (Open Food Facts)", "મળતા આવતા પેકમાંથી (Open Food Facts)", "From similar pack (Open Food Facts)"], ["OFF back-photo OCR se", "OFF बैक-फ़ोटो OCR से", "OFF બેક-ફોટો OCR થી", "From OFF back-photo OCR"], ["Web snippet se (verify karo)", "वेब स्निपेट से (जाँच लें)", "વેબ સ્નિપેટમાંથી (ચકાસી લો)", "From web snippet (please verify)"], ["USDA FoodData se (verify karo)", "USDA FoodData से (जाँच लें)", "USDA FoodData માંથી (ચકાસી લો)", "From USDA FoodData (please verify)"], ["Camera permission allow karo ya neeche text paste karo.", "कैमरा अनुमति दें या नीचे टेक्स्ट पेस्ट करें।", "કેમેરાની પરવાનગી આપો અથવા નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Allow camera permission or paste the text below."], ["Packet ka barcode scan karo", "पैकेट का बारकोड स्कैन करें", "પેકેટનો બારકોડ સ્કેન કરો", "Scan the pack's barcode"], ["Packet padh raha hoon (offline)…", "पैकेट पढ़ रहा हूँ (ऑफ़लाइन)…", "પેકેટ વાંચી રહ્યો છું (ઑફલાઇન)…", "Reading the pack (offline)…"], ["Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.", "फ़ोटो से टेक्स्ट नहीं पढ़ पाया। दोबारा साफ़ फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ફોટોમાંથી ટેક્સ્ટ વાંચી ન શક્યો. ફરી સ્પષ્ટ ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Couldn't read text from the photo. Take a clearer photo or paste the text."], ["Photo se label padhna sirf Android app mein chalta hai. Neeche text paste karo.", "फ़ोटो से लेबल पढ़ना सिर्फ़ Android ऐप में चलता है। नीचे टेक्स्ट पेस्ट करें।", "ફોટોથી લેબલ વાંચવું ફક્ત Android ઍપમાં ચાલે છે. નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Reading a label from a photo works only in the Android app. Paste the text below."], ["Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.", "फ़ोन पर ही ML Kit OCR से पढ़ा गया; नियम लोकल इंजन ने जाँचे।", "ફોન પર જ ML Kit OCR થી વંચાયું; નિયમો લોકલ એન્જિને તપાસ્યા.", "Read on the phone with ML Kit OCR; rules were checked by the local engine."], ["Scanner nahi khul paya. Naam/Code ya Photo tab use karo.", "स्कैनर नहीं खुल पाया। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "સ્કેનર ખુલી ન શક્યું. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Couldn't open the scanner. Use the Name / Code or Photo tab."], ["Scanner module download ho raha hai. Thodi der baad dobara dabao.", "स्कैनर मॉड्यूल डाउनलोड हो रहा है। थोड़ी देर बाद दोबारा दबाएँ।", "સ્કેનર મૉડ્યુલ ડાઉનલોડ થઈ રહ્યું છે. થોડી વાર પછી ફરી દબાવો.", "The scanner module is downloading. Try again in a moment."], ["Web se dhundh raha hoon…", "वेब पर खोज रहे हैं…", "વેબ પર શોધી રહ્યા છીએ…", "Web searching…"], ["Web se ingredients dhundh raha hoon…", "वेब से ingredients ढूँढ रहा हूँ…", "વેબ પરથી ingredients શોધી રહ્યો છું…", "Looking up ingredients on the web…"], ["Web search se (verify karo)", "वेब सर्च से (जाँच लें)", "વેબ સર્ચથી (ચકાસી લો)", "From web search (please verify)"], ["Open Food Facts mein poora data nahi tha; public web page se mila. Pack ke label se match karke dekho.", "Open Food Facts में पूरा डेटा नहीं था; सार्वजनिक वेब पेज से मिला। पैक के लेबल से मिलाकर देखें।", "Open Food Facts માં પૂરો ડેટા નહોતો; જાહેર વેબ પેજ પરથી મળ્યો. પેકના લેબલ સાથે મેળવીને જુઓ.", "Open Food Facts didn't have full data; this came from a public web page. Match it against the pack label."], ["Half data mila: sirf Nutrition mila. Ingredients bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ पोषण (Nutrition) मिला। Ingredients भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત પોષણ (Nutrition) મળ્યું. Ingredients પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Nutrition found. Scan/paste the Ingredients too."], ["Half data mila: sirf Ingredients mile. Nutrition table (chini/namak) bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ Ingredients मिले। Nutrition टेबल (चीनी/नमक) भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત Ingredients મળ્યા. Nutrition ટેબલ (ખાંડ/મીઠું) પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Ingredients found. Scan/paste the Nutrition table (sugar/salt) too."], ["Camera allow karo", "कैमरा चालू करने दें", "કેમેરાની પરવાનગી આપો", "Allow camera"], ["Barcode dikhao, sach 2 second mein.", "बारकोड दिखाइए, सच 2 सेकंड में।", "બારકોડ બતાવો, સાચું 2 સેકન્ડમાં.", "Show the barcode, get the truth in 2 seconds."], ["Camera chalu karo", "कैमरा चालू करें", "કેમેરા ચાલુ કરો", "Start camera"], ["Camera band karo", "कैमरा बंद करें", "કેમેરા બંધ કરો", "Stop camera"], ["Barcode frame ke andar rakho", "बारकोड फ्रेम के अंदर रखें", "બારકોડ ફ્રેમની અંદર રાખો", "Keep the barcode inside the frame"], ["Sach nikal raha hoon…", "सच निकाल रहा हूँ…", "સાચું શોધી રહ્યો છું…", "Finding the truth…"], ["Turant dekho", "तुरंत देखें", "તરત જુઓ", "Quick check"], ["Pichhle dekhe aur turant dekho", "पिछले देखे और तुरंत देखें", "પહેલાં જોયેલા અને તરત જુઓ", "Recent and quick check"], ["Scan", "स्कैन", "સ્કેન", "Scan"], ["Naam / Code", "नाम / कोड", "નામ / કોડ", "Name / Code"], ["Photo", "फ़ोटो", "ફોટો", "Photo"], ["Photo lo ya likh do", "फ़ोटो लें या लिख दें", "ફોટો લો અથવા લખી દો", "Take a photo or type it"], ["Packet ke peeche ki photo ya ingredients paste karo.", "पैकेट के पीछे की फ़ोटो लें या ingredients पेस्ट करें।", "પેકેટના પાછળની ફોટો લો અથવા ingredients પેસ્ટ કરો.", "Take a photo of the back of the pack, or paste the ingredients."], ["Packet ki photo lo", "पैकेट की फ़ोटो लें", "પેકેટની ફોટો લો", "Take a photo of the pack"], ["ya ingredients paste karo", "या ingredients पेस्ट करें", "અથવા ingredients પેસ્ટ કરો", "or paste the ingredients"], ["Chini (g per 100)", "चीनी (100 में ग्राम)", "ખાંડ (100 માં ગ્રામ)", "Sugar (g per 100)"], ["Pack size (ml / g)", "पैक साइज़ (ml / g)", "પેક સાઇઝ (ml / g)", "Pack size (ml / g)"], ["Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…"], ["Naam ya code likho", "नाम या कोड लिखें", "નામ અથવા કોડ લખો", "Type a name or code"], ["Oreo, Frooti, Lays ya barcode number.", "Oreo, Frooti, Lays या बारकोड नंबर।", "Oreo, Frooti, Lays અથવા બારકોડ નંબર.", "Oreo, Frooti, Lays or a barcode number."], ["Product ka naam", "प्रोडक्ट का नाम", "પ્રોડક્ટનું નામ", "Product name"], ["Apna", "अपना", "પોતાનું", "Custom"], ["Apna size", "अपना साइज़", "પોતાનું સાઇઝ", "Custom size"], ["Band karo", "बंद करें", "બંધ કરો", "Close"], ["Hatao", "हटाएँ", "હટાવો", "Remove"], ["Clear", "हटाएँ", "કાઢી નાખો", "Clear"], ["Save", "सेव करें", "સેવ કરો", "Save"], ["Mode", "मोड", "મોડ", "Mode"], ["Tulna hatao", "तुलना हटाएँ", "સરખામણી હટાવો", "Remove comparison"], ["Dusra scan karo", "दूसरा स्कैन करें", "બીજું સ્કેન કરો", "Scan another"], ["photo", "फ़ोटो", "ફોટો", "photo"], ["Camera permission denied ya unavailable. Naam/Code ya Photo tab try karo.", "कैमरा की अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है। नाम/कोड या फ़ोटो टैब आज़माएँ।", "કેમેરાની પરવાનગી નથી મળી અથવા કેમેરા ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો ટૅબ અજમાવો.", "Camera permission was denied or no camera is available. Try the Name / Code or Photo tab."], ["Is browser mein camera access blocked hai. Naam/Code ya Photo tab use karo.", "इस ब्राउज़र में कैमरा बंद है। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "આ બ્રાઉઝરમાં કેમેરા બ્લોક છે. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Camera access is blocked in this browser. Use the Name / Code or Photo tab."], ["Live camera on hai, par auto BarcodeDetector nahi hai. Name/Code ya Photo/Text tab use karo.", "कैमरा चालू है, पर ऑटो बारकोड पहचान उपलब्ध नहीं है। नाम/कोड या फ़ोटो/टेक्स्ट टैब इस्तेमाल करें।", "કેમેરા ચાલુ છે, પણ ઓટો બારકોડ ઓળખ ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો/ટેક્સ્ટ ટૅબ વાપરો.", "The camera is on, but automatic barcode detection isn't available. Use the Name / Code or Photo tab."], ["Offline / Network issue. Naam search karo ya Photo/Text mode use karo.", "ऑफ़लाइन या नेटवर्क की दिक्कत। नाम खोजें या फ़ोटो/टेक्स्ट मोड इस्तेमाल करें।", "ઑફલાઇન અથવા નેટવર્કની સમસ્યા. નામ શોધો અથવા ફોટો/ટેક્સ્ટ મોડ વાપરો.", "Offline or network problem. Search by name or use Photo / Text mode."], ["Barcode database mein nahi mila. \"Photo / Text\" tab use karo!", "बारकोड डेटाबेस में नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब इस्तेमाल करें!", "બારકોડ ડેટાબેઝમાં નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબ વાપરો!", "Barcode not found in the database. Use the Photo / Text tab!"], ["Koi match nahi mila. \"Photo / Text\" tab se scan karo!", "कोई मैच नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब से स्कैन करें!", "કોઈ મેચ નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબથી સ્કેન કરો!", "No match found. Scan using the Photo / Text tab!"], ["Internet nahi hai. Photo / Text tab use karo!", "इंटरनेट नहीं है। फ़ोटो / टेक्स्ट टैब इस्तेमाल करें!", "ઇન્ટરનેટ નથી. ફોટો / ટેક્સ્ટ ટૅબ વાપરો!", "No internet. Use the Photo / Text tab!"], ["Searching Open Food Facts...", "Open Food Facts में खोज रहे हैं...", "Open Food Factsમાં શોધી રહ્યા છીએ...", "Searching Open Food Facts..."], ["Pehle ingredients text paste karo ya photo upload karo.", "पहले ingredients का टेक्स्ट पेस्ट करें या फ़ोटो डालें।", "પહેલાં ingredients ટેક્સ્ટ પેસ્ટ કરો અથવા ફોટો અપલોડ કરો.", "First paste the ingredients text or upload a photo."], ["Ingredients decoded. Tap below for country rules.", "Ingredients समझ लिए। देशों के नियम देखने के लिए नीचे दबाएँ।", "Ingredients સમજી લીધા. દેશોના નિયમ જોવા નીચે દબાવો.", "Ingredients decoded. Tap below for country rules."], ["Pack label se", "पैक लेबल से", "પેક લેબલ પરથી", "From the pack label"], ["Open Food Facts", "Open Food Facts", "Open Food Facts", "Open Food Facts"], ["Live Search (Cached)", "लाइव सर्च (सेव)", "લાઇવ સર્ચ (સેવ)", "Live search (saved)"], ["Live search se mila aur offline cache mein save ho gaya.", "लाइव सर्च से मिला और ऑफ़लाइन सेव हो गया।", "લાઇવ સર્ચથી મળ્યું અને ઑફલાઇન સેવ થઈ ગયું.", "Found by live search and saved offline."], ["Instant Analysis", "तुरंत जाँच", "તરત તપાસ", "Instant analysis"], ["Custom Ingredient Check", "अपने ingredients की जाँच", "પોતાના ingredients ની તપાસ", "Custom ingredient check"], ["Custom Scan", "अपना स्कैन", "પોતાનું સ્કેન", "Custom scan"], ["Local Rule Engine", "लोकल नियम इंजन", "લોકલ નિયમ એન્જિન", "Local rule engine"], ["Global Nutrition", "ग्लोबल न्यूट्रिशन", "ગ્લોબલ ન્યુટ્રિશન", "Global nutrition"], ["India & Global", "भारत और ग्लोबल", "ભારત અને ગ્લોબલ", "India & global"], ["Saaf", "साफ़", "સાફ", "Clear"], ["N/A", "—", "—", "N/A"], ["Tumhare diye ingredients ko verified country-rules aur hidden-sugar traps ke against check kiya gaya hai.", "आपके दिए ingredients को देशों के नियमों और छुपी चीनी के नामों से मिलाकर जाँचा गया है।", "તમે આપેલા ingredients ને દેશોના નિયમો અને છુપાયેલી ખાંડના નામો સાથે મેળવીને તપાસ્યા છે.", "Your ingredients were checked against country rules and hidden-sugar names."], ["Database mein nutrition data nahi hai.", "डेटाबेस में पोषण का डेटा नहीं है।", "ડેટાબેઝમાં પોષણનો ડેટા નથી.", "The database has no nutrition data."], ["OFF par bharo", "OFF पर भरें", "OFF પર ભરો", "Add on OFF"], ["Photo lo", "फ़ोटो लें", "ફોટો લો", "Take photo"], ["Din ki limit: 6 chammach", "दिन की सीमा: 6 चम्मच", "દિવસની મર્યાદા: 6 ચમચી", "Daily limit: 6 spoons"], ["Chammach", "चम्मच", "ચમચી", "Spoons"], ["chammach chini", "चम्मच चीनी", "ચમચી ખાંડ", "spoons of sugar"], ["chini", "चीनी", "ખાંડ", "sugar"], ["Kitna khaoge ya piyoge?", "कितना खाएँगे या पिएँगे?", "કેટલું ખાશો કે પીશો?", "How much will you have?"], ["100 ke hisaab se", "100 के हिसाब से", "100 ના હિસાબે", "per 100"], ["Standard 100", "स्टैंडर्ड 100", "સ્ટાન્ડર્ડ 100", "Standard 100"], ["Sugar value list mein nahi hai", "चीनी की वैल्यू सूची में नहीं है", "ખાંડની વેલ્યુ યાદીમાં નથી", "Sugar value isn't listed"], ["data nahi", "डेटा नहीं", "ડેટા નથી", "no data"], ["Data nahi", "डेटा नहीं", "ડેટા નથી", "No data"], ["Almost 0 added spoons", "लगभग 0 चम्मच अलग से डली चीनी", "લગભગ 0 ચમચી ઉમેરેલી ખાંડ", "Almost 0 added spoons"], ["Zyada", "ज़्यादा", "વધારે", "High"], ["Beech", "बीच का", "વચ્ચેનું", "Medium"], ["Kam", "कम", "ઓછું", "Low"], ["Theek-thaak", "ठीक-ठाक", "ઠીક-ઠાક", "Looks fine"], ["Chini bahut zyada", "चीनी बहुत ज़्यादा", "ખાંડ ઘણી વધારે", "Very high sugar"], ["Chini zyada", "चीनी ज़्यादा", "ખાંડ વધારે", "High sugar"], ["Additive se dhyan", "additive से सावधानी", "additive થી સાવધાની", "Watch the additives"], ["Bahut processed", "बहुत प्रोसेस्ड", "ઘણું પ્રોસેસ્ડ", "Heavily processed"], ["⚠ Chini zyada", "⚠ चीनी ज़्यादा", "⚠ ખાંડ વધારે", "⚠ High sugar"], ["⚠ Chikna zyada", "⚠ चिकनाई ज़्यादा", "⚠ ચરબી વધારે", "⚠ High fat"], ["⚠ Namak zyada", "⚠ नमक ज़्यादा", "⚠ મીઠું વધારે", "⚠ High salt"], ["⚠ Calorie zyada", "⚠ कैलोरी ज़्यादा", "⚠ કેલરી વધારે", "⚠ High calories"], ["Ek baar mein hi din ki poori limit (WHO ke hisaab se) paar ho jati hai.", "एक ही बार में दिन की पूरी सीमा (WHO के हिसाब से) पार हो जाती है।", "એક જ વારમાં દિવસની પૂરી મર્યાદા (WHO મુજબ) પાર થઈ જાય છે.", "One serving alone passes the full daily limit (as per WHO)."], ["Din ka bada hissa yahin bhar jata hai.", "दिन का बड़ा हिस्सा यहीं भर जाता है।", "દિવસનો મોટો ભાગ અહીં જ ભરાઈ જાય છે.", "A big part of the daily limit is used up here."], ["Sugar kam hai, par neeche Oil, Maida ya Additives zaroor check karo.", "चीनी कम है, पर नीचे तेल, मैदा या additives ज़रूर देखें।", "ખાંડ ઓછી છે, પણ નીચે તેલ, મેંદો અથવા additives જરૂર જુઓ.", "Sugar is low, but do check the oil, maida or additives below."], ["Ingredients mein sugar/additives check karne ke liye neeche flags dekho.", "ingredients में चीनी/additives देखने के लिए नीचे flags देखें।", "ingredients માં ખાંડ/additives જોવા નીચે flags જુઓ.", "Check the flags below for sugar and additives in the ingredients."], ["Front pe likha", "आगे (फ्रंट) पर लिखा", "આગળ (ફ્રન્ટ) પર લખેલું", "Front of pack says"], ["Label mein asli", "लेबल में असली", "લેબલમાં અસલી", "Label really says"], ["Label mein sabse zyada kya hai (pehle se aakhir)", "लेबल में सबसे ज़्यादा क्या है (पहले से आख़िर)", "લેબલમાં સૌથી વધારે શું છે (પહેલાથી છેલ્લે)", "What the label has most of (first to last)"], ["Dhyan wali cheezein", "ध्यान देने वाली चीज़ें", "ધ્યાન આપવા જેવી બાબતો", "Things to note"], ["Koi bada additive red flag nahi", "कोई बड़ा additive रेड फ्लैग नहीं", "કોઈ મોટો additive રેડ ફ્લેગ નથી", "No major additive red flags"], ["Naam ka matlab", "नाम का मतलब", "નામનો અર્થ", "What the name means"], ["Share karo", "शेयर करें", "શેર કરો", "Share"], ["Tulna karo", "तुलना करें", "સરખામણી કરો", "Compare"], ["Tulna", "तुलना", "સરખામણી", "Compare"], ["Hara = kam. Ye sirf label ke number hain.", "हरा = कम। ये सिर्फ़ लेबल के आँकड़े हैं।", "લીલો = ઓછું. આ ફક્ત લેબલના આંકડા છે.", "Green = lower. These are just label numbers."], ["Chini (100 mein)", "चीनी (100 में)", "ખાંડ (100 માં)", "Sugar (per 100)"], ["Namak (din ki limit ka)", "नमक (दिन की सीमा का)", "મીઠું (દિવસની મર્યાદાનું)", "Salt (of daily limit)"], ["Namak (Sodium)", "नमक (सोडियम)", "મીઠું (સોડિયમ)", "Salt (sodium)"], ["Namak", "नमक", "મીઠું", "Salt"], ["Chini ke naam", "चीनी के नाम", "ખાંડના નામ", "Names for sugar"], ["Pack ke label aur Open Food Facts ke data ke hisaab se. Ye doctor ki salah nahi hai. Data:", "पैक के लेबल और Open Food Facts के डेटा के हिसाब से। यह डॉक्टर की सलाह नहीं है। डेटा:", "પેકના લેબલ અને Open Food Facts ના ડેટા મુજબ. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Based on the pack label and Open Food Facts data. This is not medical advice. Data:"], ["Data:", "डेटा:", "ડેટા:", "Data:"], ["Kya galat laga:", "क्या गलत लगा:", "શું ખોટું લાગ્યું:", "What looked wrong:"], ["Label aur Open Food Facts contributors ke data ke hisaab se. Doctor ki salah nahi.", "लेबल और Open Food Facts contributors के डेटा के हिसाब से। डॉक्टर की सलाह नहीं।", "લેબલ અને Open Food Facts contributors ના ડેટા મુજબ. ડૉક્ટરની સલાહ નથી.", "Based on the label and Open Food Facts contributors' data. Not medical advice."], ["Poora sach", "पूरा सच", "પૂરું સાચું", "The full truth"], ["Kis desh mein kya rule hai", "किस देश में क्या नियम है", "કયા દેશમાં શું નિયમ છે", "Rules in each country"], ["Ingredients, aam bhasha mein", "ingredients, आम भाषा में", "ingredients, સાદી ભાષામાં", "Ingredients in plain words"], ["Pack ka reference", "पैक का संदर्भ", "પેકનો સંદર્ભ", "Pack reference"], ["Desh-wise rules ke source: EU ki food-safety body (EFSA), US FDA, California aur FSSAI ke official pages. Rules badalte rehte hain. Ye doctor ki salah nahi hai. Data:", "देशों के नियमों के स्रोत: EU की फ़ूड-सेफ़्टी संस्था (EFSA), US FDA, कैलिफ़ोर्निया और FSSAI के आधिकारिक पन्ने। नियम बदलते रहते हैं। यह डॉक्टर की सलाह नहीं है। डेटा:", "દેશ પ્રમાણે નિયમોના સ્રોત: EU ની ફૂડ-સેફ્ટી સંસ્થા (EFSA), US FDA, કેલિફોર્નિયા અને FSSAI ના સત્તાવાર પેજ. નિયમો બદલાતા રહે છે. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Sources for country rules: EU's food-safety body (EFSA), US FDA, California and FSSAI official pages. Rules change over time. This is not medical advice. Data:"], ["Koi internationally banned ya restricted additive nahi mila.", "कोई अंतरराष्ट्रीय स्तर पर बैन या सीमित additive नहीं मिला।", "કોઈ આંતરરાષ્ટ્રીય સ્તરે બૅન કે મર્યાદિત additive નથી મળ્યું.", "No internationally banned or restricted additive found."], ["High risk", "ज़्यादा जोखिम", "વધારે જોખમ", "High risk"], ["Dhyan se", "सावधानी से", "સાવધાનીથી", "Be careful"], ["Dhyan do", "ध्यान दें", "ધ્યાન આપો", "Note"], ["Jaano", "जानें", "જાણો", "Know"], ["Normal", "सामान्य", "સામાન્ય", "Normal"], ["Zyada lene par:", "ज़्यादा लेने पर:", "વધારે લેવાથી:", "If you have too much:"], ["Theme", "थीम", "થીમ", "Theme"],
+    const I18N_TABLE = [["Product ka naam ya barcode...", "प्रोडक्ट का नाम या बारकोड...", "પ્રોડક્ટનું નામ અથવા બારકોડ...", "Product name or barcode..."],["Chini: {0} • din ki limit ka {1}%", "चीनी: {0} • दिन की सीमा का {1}%", "ખાંડ: {0} • દિવસની મર્યાદાના {1}%", "Sugar in {0} • {1}% of daily limit"],["High Sugar", "ज़्यादा चीनी", "વધારે ખાંડ", "High sugar"],["High Fat", "ज़्यादा फ़ैट", "વધારે ફેટ", "High fat"],["High sugar", "ज़्यादा चीनी", "વધારે ખાંડ", "High sugar"],["High fat", "ज़्यादा फ़ैट", "વધારે ફેટ", "High fat"],["High salt", "ज़्यादा नमक", "વધારે મીઠું", "High salt"],["Is pack mein chini zyada hai.", "इस पैक में चीनी ज़्यादा है।", "આ પેકમાં ખાંડ વધારે છે.", "This pack has a lot of sugar."],["Zyada lene par: Weight badhne aur diabetes ka risk badhta hai.", "ज़्यादा लेने पर: वज़न और डायबिटीज़ का खतरा बढ़ता है।", "વધારે લેવાથી: વજન અને ડાયાબિટીસનું જોખમ વધે છે.", "If you have too much: it raises the risk of weight gain and diabetes."],["Is pack mein saturated fat ya palm jaisa tel hai.", "इस पैक में सैचुरेटेड फ़ैट या पाम जैसा तेल है।", "આ પેકમાં સેચ્યુરેટેડ ફેટ અથવા પામ જેવું તેલ છે.", "This pack has saturated fat or palm-type oil."],["1 chammach = 4 gram chini", "1 चम्मच = 4 ग्राम चीनी", "1 ચમચી = 4 ગ્રામ ખાંડ", "1 spoon = 4g sugar"],["Pack reference aur sources", "पैक का संदर्भ और स्रोत", "પેક સંદર્ભ અને સ્રોત", "Pack Reference & Sources"],["Rules badalte rehte hain. Ye doctor ki salah nahi hai.", "नियम बदलते रहते हैं। यह डॉक्टर की सलाह नहीं है।", "નિયમો બદલાતા રહે છે. આ ડૉક્ટરની સલાહ નથી.", "Rules change over time. This is not medical advice."],["Barcode scan karo", "बारकोड या पैक स्कैन करें", "બારકોડ કે પેક સ્કેન કરો", "Scan Barcode or Pack"],["Poori detail aur desh-wise ban", "पूरी सच्चाई और नियम", "પૂરું સત્ય અને નિયમો", "The full truth & rules"],["Dhyan dene wali cheezein", "पैक की हक़ीक़त और सेहत नोट्स", "પેકની હકીકત અને હેલ્થ નોટ્સ", "Pack Reality & Health Notes"],["Kuch galat lage to batao", "समस्या बताएँ", "સમસ્યા જણાવો", "Report issue"],["Dhundo", "खोजें", "શોધો", "Search"],["Sach dikhao", "सच दिखाइए", "સાચું બતાવો", "Show the truth"],["Check your food in 2 seconds", "2 सेकंड में अपना खाना जाँचें", "2 સેકન્ડમાં તમારું ખાવાનું તપાસો", "Check your food in 2 seconds"],["Scan a barcode or type a product name", "बारकोड स्कैन करें या प्रोडक्ट का नाम लिखें", "બારકોડ સ્કેન કરો અથવા પ્રોડક્ટનું નામ લખો", "Scan a barcode or type a product name"],["Tap to scan barcode", "बारकोड स्कैन करने के लिए टैप करें", "બારકોડ સ્કેન કરવા ટૅપ કરો", "Tap to scan barcode"],["Today's Food Alert", "आज का फ़ूड अलर्ट", "આજનું ફૂડ અલર્ટ", "Today's Food Alert"],["Learn more", "और जानें", "વધુ જાણો", "Learn more"],["Quick Food Guides", "फ़टाफ़ट फ़ूड गाइड", "ઝડપી ફૂડ ગાઇડ", "Quick Food Guides"],["Additives & INS numbers", "एडिटिव्स और INS नंबर", "એડિટિવ્સ અને INS નંબર", "Additives & INS numbers"],["Sugar spoons guide", "चीनी के चम्मच की गाइड", "ખાંડના ચમચીની ગાઇડ", "Sugar spoons guide"],["Salt/sodium limits", "नमक/सोडियम की सीमा", "મીઠું/સોડિયમની મર્યાદા", "Salt/sodium limits"],["Allergen lookup", "एलर्जन जानकारी", "એલર્જન માહિતી", "Allergen lookup"],["Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar.", "वॉचलिस्ट: माल्टोडेक्स्ट्रिन छुपी चीनी है — यह टेबल शुगर से भी तेज़ ब्लड शुगर बढ़ा सकती है।", "વૉચલિસ્ટ: માલ્ટોડેક્સ્ટ્રિન છુપાયેલી ખાંડ છે — તે ટેબલ શુગર કરતાં પણ ઝડપથી બ્લડ શુગર વધારી શકે છે.", "Watchlist: Maltodextrin is a hidden sugar — it can raise blood sugar faster than table sugar."],["Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks.", "वॉचलिस्ट: INS 102 (टार्ट्राज़ीन) और INS 150d (कैरेमल कलर) मिलाए गए रंग हैं — ड्रिंक्स और स्नैक्स देखें।", "વૉચલિસ્ટ: INS 102 (ટાર્ટ્રાઝીન) અને INS 150d (કૅરામલ કલર) ઉમેરેલા રંગ છે — ડ્રિંક્સ અને નાસ્તા તપાસો.", "Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks."],["Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol.", "वॉचलिस्ट: पाम ऑयल में लगभग 50% सैचुरेटेड फ़ैट होता है — रोज़ खाने से कोलेस्ट्रॉल बढ़ सकता है।", "વૉચલિસ્ટ: પામ ઑઇલમાં લગભગ 50% સેચ્યુરેટેડ ફેટ હોય છે — રોજ ખાવાથી કોલેસ્ટ્રોલ વધી શકે છે.", "Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol."],["Quick Suggestions", "फ़टाफ़ट सुझाव", "ઝડપી સૂચનો", "Quick Suggestions"],["Biscuits", "बिस्किट", "બિસ્કિટ", "Biscuits"],["Drinks", "ड्रिंक्स", "ડ્રિંક્સ", "Drinks"],["Snacks", "स्नैक्स", "નાસ્તા", "Snacks"],["Chocolates", "चॉकलेट", "ચૉકલેટ", "Chocolates"],["Noodles", "नूडल्स", "નૂડલ્સ", "Noodles"],["Recent Scans", "हाल के स्कैन", "તાજેતરના સ્કેન", "Recent Scans"],["Clear all", "सब हटाएँ", "બધું હટાવો", "Clear all"],["Spoons sugar", "चम्मच चीनी", "ચમચી ખાંડ", "Spoons sugar"],["Moderate", "मध्यम", "મધ્યમ", "Moderate"],["Be Careful", "सावधान", "સાવધાન", "Be Careful"],["Safe", "सुरक्षित", "સુરક્ષિત", "Safe"],["Ingredients (zyada se kam)", "Ingredients (ज़्यादा से कम)", "Ingredients (વધારે થી ઓછા)", "Ingredients (Most to least)"],["Ye doctor ki salah nahi hai.", "यह डॉक्टर की सलाह नहीं है।", "આ ડૉક્ટરની સલાહ નથી.", "Not medical advice."],["Who should avoid / Allergy alerts", "किसे बचना चाहिए / एलर्जी अलर्ट", "કોણે બચવું / એલર્જી અલર્ટ", "Who should avoid / Allergy alerts"],["All", "सभी", "બધા", "All"],["Desh ke rules", "देश के नियम", "દેશના નિયમો", "Country rules"],["Label mein koi common allergen nahi mila", "लेबल में कोई आम एलर्जन नहीं मिला", "લેબલમાં કોઈ સામાન્ય એલર્જન મળ્યું નથી", "No common allergens found on the label"],["Ingredients nahi mile — pack check karo", "Ingredients नहीं मिले — पैक जाँचें", "Ingredients મળ્યા નથી — પેક તપાસો", "Ingredients not found — check the pack"],["About", "के बारे में", "વિશે", "About"],["SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds.", "SAAF पैकेट वाले खाने के लेबल, ingredients और पोषण की जानकारी सेकंडों में समझाता है।", "SAAF પેકેટ ફૂડના લેબલ, ingredients અને પોષણની માહિતી સેકન્ડોમાં સમજાવે છે.", "SAAF helps you decode packaged food labels, ingredients, and nutrition facts in seconds."],["Zero Login Required — no account needed, and your scan history stays on your device.", "लॉगिन ज़रूरी नहीं — अकाउंट नहीं चाहिए, और आपकी स्कैन हिस्ट्री आपके फ़ोन में ही रहती है।", "લૉગિન જરૂરી નથી — અકાઉન્ટ નહીં જોઈએ, અને તમારી સ્કેન હિસ્ટરી તમારા ફોનમાં જ રહે છે.", "Zero Login Required — no account needed, and your scan history stays on your device."],["How SAAF Works & Badge Guide", "SAAF कैसे काम करता है और बैज गाइड", "SAAF કેવી રીતે કામ કરે છે અને બૅજ ગાઇડ", "How SAAF Works & Badge Guide"],["Privacy Policy", "गोपनीयता नीति", "ગોપનીયતા નીતિ", "Privacy Policy"],["Terms & Conditions", "नियम और शर्तें", "નિયમો અને શરતો", "Terms & Conditions"],["Data Sources & Legal (Open Food Facts, USDA, FSSAI)", "डेटा स्रोत और कानूनी (Open Food Facts, USDA, FSSAI)", "ડેટા સ્રોત અને કાનૂની (Open Food Facts, USDA, FSSAI)", "Data Sources & Legal (Open Food Facts, USDA, FSSAI)"],["Data Sources & Legal", "डेटा स्रोत और कानूनी", "ડેટા સ્રોત અને કાનૂની", "Data Sources & Legal"], ["2-Second Food Truth", "2-सेकंड में खाने का सच", "2-સેકન્ડમાં ખોરાકનું સાચું", "2-Second Food Truth"], ["Barcode scan karne ke liye neeche dabao", "बारकोड स्कैन करने के लिए नीचे दबाएँ", "બારકોડ સ્કેન કરવા નીચે દબાવો", "Tap below to scan a barcode"], ["Is product ka data nahi mila", "इस प्रोडक्ट का डेटा नहीं मिला", "આ પ્રોડક્ટનો ડેટા મળ્યો નથી", "Data not found for this product"], ["Database aur web par nutrition ya ingredients nahi mile. Peeche ke label ki photo lo ya text paste karo.", "डेटाबेस और वेब पर पोषण या ingredients नहीं मिले। पीछे के लेबल की फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ડેટાબેઝ અને વેબ પર પોષણ કે ingredients મળ્યા નથી. પાછળના લેબલનો ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Nutrition and ingredients weren't found in the database or on the web. Take a photo of the back label or paste the text."], ["Ingredients paste karo", "Ingredients पेस्ट करें", "Ingredients પેસ્ટ કરો", "Paste ingredients"], ["Similar pack se (Open Food Facts)", "मिलते-जुलते पैक से (Open Food Facts)", "મળતા આવતા પેકમાંથી (Open Food Facts)", "From similar pack (Open Food Facts)"], ["OFF back-photo OCR se", "OFF बैक-फ़ोटो OCR से", "OFF બેક-ફોટો OCR થી", "From OFF back-photo OCR"], ["Web snippet se (verify karo)", "वेब स्निपेट से (जाँच लें)", "વેબ સ્નિપેટમાંથી (ચકાસી લો)", "From web snippet (please verify)"], ["USDA FoodData se (verify karo)", "USDA FoodData से (जाँच लें)", "USDA FoodData માંથી (ચકાસી લો)", "From USDA FoodData (please verify)"], ["Camera permission allow karo ya neeche text paste karo.", "कैमरा अनुमति दें या नीचे टेक्स्ट पेस्ट करें।", "કેમેરાની પરવાનગી આપો અથવા નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Allow camera permission or paste the text below."], ["Packet ka barcode scan karo", "पैकेट का बारकोड स्कैन करें", "પેકેટનો બારકોડ સ્કેન કરો", "Scan the pack's barcode"], ["Packet padh raha hoon (offline)…", "पैकेट पढ़ रहा हूँ (ऑफ़लाइन)…", "પેકેટ વાંચી રહ્યો છું (ઑફલાઇન)…", "Reading the pack (offline)…"], ["Photo se text nahi padh paya. Dobara saaf photo lo ya text paste karo.", "फ़ोटो से टेक्स्ट नहीं पढ़ पाया। दोबारा साफ़ फ़ोटो लें या टेक्स्ट पेस्ट करें।", "ફોટોમાંથી ટેક્સ્ટ વાંચી ન શક્યો. ફરી સ્પષ્ટ ફોટો લો અથવા ટેક્સ્ટ પેસ્ટ કરો.", "Couldn't read text from the photo. Take a clearer photo or paste the text."], ["Photo se label padhna sirf Android app mein chalta hai. Neeche text paste karo.", "फ़ोटो से लेबल पढ़ना सिर्फ़ Android ऐप में चलता है। नीचे टेक्स्ट पेस्ट करें।", "ફોટોથી લેબલ વાંચવું ફક્ત Android ઍપમાં ચાલે છે. નીચે ટેક્સ્ટ પેસ્ટ કરો.", "Reading a label from a photo works only in the Android app. Paste the text below."], ["Phone par hi ML Kit OCR se padha gaya; rules local engine ne check kiye.", "फ़ोन पर ही ML Kit OCR से पढ़ा गया; नियम लोकल इंजन ने जाँचे।", "ફોન પર જ ML Kit OCR થી વંચાયું; નિયમો લોકલ એન્જિને તપાસ્યા.", "Read on the phone with ML Kit OCR; rules were checked by the local engine."], ["Scanner nahi khul paya. Naam/Code ya Photo tab use karo.", "स्कैनर नहीं खुल पाया। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "સ્કેનર ખુલી ન શક્યું. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Couldn't open the scanner. Use the Name / Code or Photo tab."], ["Scanner module download ho raha hai. Thodi der baad dobara dabao.", "स्कैनर मॉड्यूल डाउनलोड हो रहा है। थोड़ी देर बाद दोबारा दबाएँ।", "સ્કેનર મૉડ્યુલ ડાઉનલોડ થઈ રહ્યું છે. થોડી વાર પછી ફરી દબાવો.", "The scanner module is downloading. Try again in a moment."], ["Web se dhundh raha hoon…", "वेब पर खोज रहे हैं…", "વેબ પર શોધી રહ્યા છીએ…", "Web searching…"], ["Web se ingredients dhundh raha hoon…", "वेब से ingredients ढूँढ रहा हूँ…", "વેબ પરથી ingredients શોધી રહ્યો છું…", "Looking up ingredients on the web…"], ["Web search se (verify karo)", "वेब सर्च से (जाँच लें)", "વેબ સર્ચથી (ચકાસી લો)", "From web search (please verify)"], ["Open Food Facts mein poora data nahi tha; public web page se mila. Pack ke label se match karke dekho.", "Open Food Facts में पूरा डेटा नहीं था; सार्वजनिक वेब पेज से मिला। पैक के लेबल से मिलाकर देखें।", "Open Food Facts માં પૂરો ડેટા નહોતો; જાહેર વેબ પેજ પરથી મળ્યો. પેકના લેબલ સાથે મેળવીને જુઓ.", "Open Food Facts didn't have full data; this came from a public web page. Match it against the pack label."], ["Half data mila: sirf Nutrition mila. Ingredients bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ पोषण (Nutrition) मिला। Ingredients भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત પોષણ (Nutrition) મળ્યું. Ingredients પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Nutrition found. Scan/paste the Ingredients too."], ["Half data mila: sirf Ingredients mile. Nutrition table (chini/namak) bhi scan/paste karo.", "आधा डेटा मिला: सिर्फ़ Ingredients मिले। Nutrition टेबल (चीनी/नमक) भी स्कैन/पेस्ट करें।", "અડધો ડેટા મળ્યો: ફક્ત Ingredients મળ્યા. Nutrition ટેબલ (ખાંડ/મીઠું) પણ સ્કેન/પેસ્ટ કરો.", "Half data detected: only Ingredients found. Scan/paste the Nutrition table (sugar/salt) too."], ["Camera allow karo", "कैमरा चालू करने दें", "કેમેરાની પરવાનગી આપો", "Allow camera"], ["Barcode dikhao, sach 2 second mein.", "बारकोड दिखाइए, सच 2 सेकंड में।", "બારકોડ બતાવો, સાચું 2 સેકન્ડમાં.", "Show the barcode, get the truth in 2 seconds."], ["Camera chalu karo", "कैमरा चालू करें", "કેમેરા ચાલુ કરો", "Start camera"], ["Camera band karo", "कैमरा बंद करें", "કેમેરા બંધ કરો", "Stop camera"], ["Barcode frame ke andar rakho", "बारकोड फ्रेम के अंदर रखें", "બારકોડ ફ્રેમની અંદર રાખો", "Keep the barcode inside the frame"], ["Sach nikal raha hoon…", "सच निकाल रहा हूँ…", "સાચું શોધી રહ્યો છું…", "Finding the truth…"], ["Turant dekho", "तुरंत देखें", "તરત જુઓ", "Quick check"], ["Pichhle dekhe aur turant dekho", "पिछले देखे और तुरंत देखें", "પહેલાં જોયેલા અને તરત જુઓ", "Recent and quick check"], ["Scan", "स्कैन", "સ્કેન", "Scan"], ["Naam / Code", "नाम / कोड", "નામ / કોડ", "Name / Code"], ["Photo", "फ़ोटो", "ફોટો", "Photo"], ["Photo lo ya likh do", "फ़ोटो लें या लिख दें", "ફોટો લો અથવા લખી દો", "Take a photo or type it"], ["Packet ke peeche ki photo ya ingredients paste karo.", "पैकेट के पीछे की फ़ोटो लें या ingredients पेस्ट करें।", "પેકેટના પાછળની ફોટો લો અથવા ingredients પેસ્ટ કરો.", "Take a photo of the back of the pack, or paste the ingredients."], ["Packet ki photo lo", "पैकेट की फ़ोटो लें", "પેકેટની ફોટો લો", "Take a photo of the pack"], ["ya ingredients paste karo", "या ingredients पेस्ट करें", "અથવા ingredients પેસ્ટ કરો", "or paste the ingredients"], ["Chini (g per 100)", "चीनी (100 में ग्राम)", "ખાંડ (100 માં ગ્રામ)", "Sugar (g per 100)"], ["Pack size (ml / g)", "पैक साइज़ (ml / g)", "પેક સાઇઝ (ml / g)", "Pack size (ml / g)"], ["Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…", "Water, Sugar, Palm Oil, Colour (INS 102)…"], ["Naam ya code likho", "नाम या कोड लिखें", "નામ અથવા કોડ લખો", "Type a name or code"], ["Oreo, Frooti, Lays ya barcode number.", "Oreo, Frooti, Lays या बारकोड नंबर।", "Oreo, Frooti, Lays અથવા બારકોડ નંબર.", "Oreo, Frooti, Lays or a barcode number."], ["Product ka naam", "प्रोडक्ट का नाम", "પ્રોડક્ટનું નામ", "Product name"], ["Apna", "अपना", "પોતાનું", "Custom"], ["Apna size", "अपना साइज़", "પોતાનું સાઇઝ", "Custom size"], ["Band karo", "बंद करें", "બંધ કરો", "Close"], ["Hatao", "हटाएँ", "હટાવો", "Remove"], ["Clear", "हटाएँ", "કાઢી નાખો", "Clear"], ["Save", "सेव करें", "સેવ કરો", "Save"], ["Mode", "मोड", "મોડ", "Mode"], ["Tulna hatao", "तुलना हटाएँ", "સરખામણી હટાવો", "Remove comparison"], ["Dusra scan karo", "दूसरा स्कैन करें", "બીજું સ્કેન કરો", "Scan another"], ["photo", "फ़ोटो", "ફોટો", "photo"], ["Camera permission denied ya unavailable. Naam/Code ya Photo tab try karo.", "कैमरा की अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है। नाम/कोड या फ़ोटो टैब आज़माएँ।", "કેમેરાની પરવાનગી નથી મળી અથવા કેમેરા ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો ટૅબ અજમાવો.", "Camera permission was denied or no camera is available. Try the Name / Code or Photo tab."], ["Is browser mein camera access blocked hai. Naam/Code ya Photo tab use karo.", "इस ब्राउज़र में कैमरा बंद है। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।", "આ બ્રાઉઝરમાં કેમેરા બ્લોક છે. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.", "Camera access is blocked in this browser. Use the Name / Code or Photo tab."], ["Live camera on hai, par auto BarcodeDetector nahi hai. Name/Code ya Photo/Text tab use karo.", "कैमरा चालू है, पर ऑटो बारकोड पहचान उपलब्ध नहीं है। नाम/कोड या फ़ोटो/टेक्स्ट टैब इस्तेमाल करें।", "કેમેરા ચાલુ છે, પણ ઓટો બારકોડ ઓળખ ઉપલબ્ધ નથી. નામ/કોડ અથવા ફોટો/ટેક્સ્ટ ટૅબ વાપરો.", "The camera is on, but automatic barcode detection isn't available. Use the Name / Code or Photo tab."], ["Offline / Network issue. Naam search karo ya Photo/Text mode use karo.", "ऑफ़लाइन या नेटवर्क की दिक्कत। नाम खोजें या फ़ोटो/टेक्स्ट मोड इस्तेमाल करें।", "ઑફલાઇન અથવા નેટવર્કની સમસ્યા. નામ શોધો અથવા ફોટો/ટેક્સ્ટ મોડ વાપરો.", "Offline or network problem. Search by name or use Photo / Text mode."], ["Barcode database mein nahi mila. \"Photo / Text\" tab use karo!", "बारकोड डेटाबेस में नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब इस्तेमाल करें!", "બારકોડ ડેટાબેઝમાં નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબ વાપરો!", "Barcode not found in the database. Use the Photo / Text tab!"], ["Koi match nahi mila. \"Photo / Text\" tab se scan karo!", "कोई मैच नहीं मिला। \"फ़ोटो / टेक्स्ट\" टैब से स्कैन करें!", "કોઈ મેચ નથી મળ્યો. \"ફોટો / ટેક્સ્ટ\" ટૅબથી સ્કેન કરો!", "No match found. Scan using the Photo / Text tab!"], ["Internet nahi hai. Photo / Text tab use karo!", "इंटरनेट नहीं है। फ़ोटो / टेक्स्ट टैब इस्तेमाल करें!", "ઇન્ટરનેટ નથી. ફોટો / ટેક્સ્ટ ટૅબ વાપરો!", "No internet. Use the Photo / Text tab!"], ["Searching Open Food Facts...", "Open Food Facts में खोज रहे हैं...", "Open Food Factsમાં શોધી રહ્યા છીએ...", "Searching Open Food Facts..."], ["Pehle ingredients text paste karo ya photo upload karo.", "पहले ingredients का टेक्स्ट पेस्ट करें या फ़ोटो डालें।", "પહેલાં ingredients ટેક્સ્ટ પેસ્ટ કરો અથવા ફોટો અપલોડ કરો.", "First paste the ingredients text or upload a photo."], ["Ingredients decoded. Tap below for country rules.", "Ingredients समझ लिए। देशों के नियम देखने के लिए नीचे दबाएँ।", "Ingredients સમજી લીધા. દેશોના નિયમ જોવા નીચે દબાવો.", "Ingredients decoded. Tap below for country rules."], ["Pack label se", "पैक लेबल से", "પેક લેબલ પરથી", "From the pack label"], ["Open Food Facts", "Open Food Facts", "Open Food Facts", "Open Food Facts"], ["Live Search (Cached)", "लाइव सर्च (सेव)", "લાઇવ સર્ચ (સેવ)", "Live search (saved)"], ["Live search se mila aur offline cache mein save ho gaya.", "लाइव सर्च से मिला और ऑफ़लाइन सेव हो गया।", "લાઇવ સર્ચથી મળ્યું અને ઑફલાઇન સેવ થઈ ગયું.", "Found by live search and saved offline."], ["Instant Analysis", "तुरंत जाँच", "તરત તપાસ", "Instant analysis"], ["Custom Ingredient Check", "अपने ingredients की जाँच", "પોતાના ingredients ની તપાસ", "Custom ingredient check"], ["Custom Scan", "अपना स्कैन", "પોતાનું સ્કેન", "Custom scan"], ["Local Rule Engine", "लोकल नियम इंजन", "લોકલ નિયમ એન્જિન", "Local rule engine"], ["Global Nutrition", "ग्लोबल न्यूट्रिशन", "ગ્લોબલ ન્યુટ્રિશન", "Global nutrition"], ["India & Global", "भारत और ग्लोबल", "ભારત અને ગ્લોબલ", "India & global"], ["Saaf", "साफ़", "સાફ", "Clear"], ["N/A", "—", "—", "N/A"], ["Tumhare diye ingredients ko verified country-rules aur hidden-sugar traps ke against check kiya gaya hai.", "आपके दिए ingredients को देशों के नियमों और छुपी चीनी के नामों से मिलाकर जाँचा गया है।", "તમે આપેલા ingredients ને દેશોના નિયમો અને છુપાયેલી ખાંડના નામો સાથે મેળવીને તપાસ્યા છે.", "Your ingredients were checked against country rules and hidden-sugar names."], ["Database mein nutrition data nahi hai.", "डेटाबेस में पोषण का डेटा नहीं है।", "ડેટાબેઝમાં પોષણનો ડેટા નથી.", "The database has no nutrition data."], ["OFF par bharo", "OFF पर भरें", "OFF પર ભરો", "Add on OFF"], ["Photo lo", "फ़ोटो लें", "ફોટો લો", "Take photo"], ["Din ki limit: 6 chammach", "दिन की सीमा: 6 चम्मच", "દિવસની મર્યાદા: 6 ચમચી", "Daily limit: 6 spoons"], ["Chammach", "चम्मच", "ચમચી", "Spoons"], ["chammach chini", "चम्मच चीनी", "ચમચી ખાંડ", "spoons of sugar"], ["chini", "चीनी", "ખાંડ", "sugar"], ["Kitna khaoge ya piyoge?", "कितना खाएँगे या पिएँगे?", "કેટલું ખાશો કે પીશો?", "How much will you have?"], ["100 ke hisaab se", "100 के हिसाब से", "100 ના હિસાબે", "per 100"], ["Standard 100", "स्टैंडर्ड 100", "સ્ટાન્ડર્ડ 100", "Standard 100"], ["Sugar value list mein nahi hai", "चीनी की वैल्यू सूची में नहीं है", "ખાંડની વેલ્યુ યાદીમાં નથી", "Sugar value isn't listed"], ["data nahi", "डेटा नहीं", "ડેટા નથી", "no data"], ["Data nahi", "डेटा नहीं", "ડેટા નથી", "No data"], ["Almost 0 added spoons", "लगभग 0 चम्मच अलग से डली चीनी", "લગભગ 0 ચમચી ઉમેરેલી ખાંડ", "Almost 0 added spoons"], ["Zyada", "ज़्यादा", "વધારે", "High"], ["Beech", "बीच का", "વચ્ચેનું", "Medium"], ["Kam", "कम", "ઓછું", "Low"], ["Theek-thaak", "ठीक-ठाक", "ઠીક-ઠાક", "Looks fine"], ["Chini bahut zyada", "चीनी बहुत ज़्यादा", "ખાંડ ઘણી વધારે", "Very high sugar"], ["Chini zyada", "चीनी ज़्यादा", "ખાંડ વધારે", "High sugar"], ["Additive se dhyan", "additive से सावधानी", "additive થી સાવધાની", "Watch the additives"], ["Bahut processed", "बहुत प्रोसेस्ड", "ઘણું પ્રોસેસ્ડ", "Heavily processed"], ["⚠ Chini zyada", "⚠ चीनी ज़्यादा", "⚠ ખાંડ વધારે", "⚠ High sugar"], ["⚠ Chikna zyada", "⚠ चिकनाई ज़्यादा", "⚠ ચરબી વધારે", "⚠ High fat"], ["⚠ Namak zyada", "⚠ नमक ज़्यादा", "⚠ મીઠું વધારે", "⚠ High salt"], ["⚠ Calorie zyada", "⚠ कैलोरी ज़्यादा", "⚠ કેલરી વધારે", "⚠ High calories"], ["Ek baar mein hi din ki poori limit (WHO ke hisaab se) paar ho jati hai.", "एक ही बार में दिन की पूरी सीमा (WHO के हिसाब से) पार हो जाती है।", "એક જ વારમાં દિવસની પૂરી મર્યાદા (WHO મુજબ) પાર થઈ જાય છે.", "One serving alone passes the full daily limit (as per WHO)."], ["Din ka bada hissa yahin bhar jata hai.", "दिन का बड़ा हिस्सा यहीं भर जाता है।", "દિવસનો મોટો ભાગ અહીં જ ભરાઈ જાય છે.", "A big part of the daily limit is used up here."], ["Sugar kam hai, par neeche Oil, Maida ya Additives zaroor check karo.", "चीनी कम है, पर नीचे तेल, मैदा या additives ज़रूर देखें।", "ખાંડ ઓછી છે, પણ નીચે તેલ, મેંદો અથવા additives જરૂર જુઓ.", "Sugar is low, but do check the oil, maida or additives below."], ["Ingredients mein sugar/additives check karne ke liye neeche flags dekho.", "ingredients में चीनी/additives देखने के लिए नीचे flags देखें।", "ingredients માં ખાંડ/additives જોવા નીચે flags જુઓ.", "Check the flags below for sugar and additives in the ingredients."], ["Front pe likha", "आगे (फ्रंट) पर लिखा", "આગળ (ફ્રન્ટ) પર લખેલું", "Front of pack says"], ["Label mein asli", "लेबल में असली", "લેબલમાં અસલી", "Label really says"], ["Label mein sabse zyada kya hai (pehle se aakhir)", "लेबल में सबसे ज़्यादा क्या है (पहले से आख़िर)", "લેબલમાં સૌથી વધારે શું છે (પહેલાથી છેલ્લે)", "What the label has most of (first to last)"], ["Dhyan wali cheezein", "ध्यान देने वाली चीज़ें", "ધ્યાન આપવા જેવી બાબતો", "Things to note"], ["Koi bada additive red flag nahi", "कोई बड़ा additive रेड फ्लैग नहीं", "કોઈ મોટો additive રેડ ફ્લેગ નથી", "No major additive red flags"], ["Naam ka matlab", "नाम का मतलब", "નામનો અર્થ", "What the name means"], ["Share karo", "शेयर करें", "શેર કરો", "Share"], ["Tulna karo", "तुलना करें", "સરખામણી કરો", "Compare"], ["Tulna", "तुलना", "સરખામણી", "Compare"], ["Hara = kam. Ye sirf label ke number hain.", "हरा = कम। ये सिर्फ़ लेबल के आँकड़े हैं।", "લીલો = ઓછું. આ ફક્ત લેબલના આંકડા છે.", "Green = lower. These are just label numbers."], ["Chini (100 mein)", "चीनी (100 में)", "ખાંડ (100 માં)", "Sugar (per 100)"], ["Namak (din ki limit ka)", "नमक (दिन की सीमा का)", "મીઠું (દિવસની મર્યાદાનું)", "Salt (of daily limit)"], ["Namak (Sodium)", "नमक (सोडियम)", "મીઠું (સોડિયમ)", "Salt (sodium)"], ["Namak", "नमक", "મીઠું", "Salt"], ["Chini ke naam", "चीनी के नाम", "ખાંડના નામ", "Names for sugar"], ["Pack ke label aur Open Food Facts ke data ke hisaab se. Ye doctor ki salah nahi hai. Data:", "पैक के लेबल और Open Food Facts के डेटा के हिसाब से। यह डॉक्टर की सलाह नहीं है। डेटा:", "પેકના લેબલ અને Open Food Facts ના ડેટા મુજબ. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Based on the pack label and Open Food Facts data. This is not medical advice. Data:"], ["Data:", "डेटा:", "ડેટા:", "Data:"], ["Kya galat laga:", "क्या गलत लगा:", "શું ખોટું લાગ્યું:", "What looked wrong:"], ["Label aur Open Food Facts contributors ke data ke hisaab se. Doctor ki salah nahi.", "लेबल और Open Food Facts contributors के डेटा के हिसाब से। डॉक्टर की सलाह नहीं।", "લેબલ અને Open Food Facts contributors ના ડેટા મુજબ. ડૉક્ટરની સલાહ નથી.", "Based on the label and Open Food Facts contributors' data. Not medical advice."], ["Poora sach", "पूरा सच", "પૂરું સાચું", "The full truth"], ["Kis desh mein kya rule hai", "किस देश में क्या नियम है", "કયા દેશમાં શું નિયમ છે", "Rules in each country"], ["Ingredients, aam bhasha mein", "ingredients, आम भाषा में", "ingredients, સાદી ભાષામાં", "Ingredients in plain words"], ["Pack ka reference", "पैक का संदर्भ", "પેકનો સંદર્ભ", "Pack reference"], ["Desh-wise rules ke source: EU ki food-safety body (EFSA), US FDA, California aur FSSAI ke official pages. Rules badalte rehte hain. Ye doctor ki salah nahi hai. Data:", "देशों के नियमों के स्रोत: EU की फ़ूड-सेफ़्टी संस्था (EFSA), US FDA, कैलिफ़ोर्निया और FSSAI के आधिकारिक पन्ने। नियम बदलते रहते हैं। यह डॉक्टर की सलाह नहीं है। डेटा:", "દેશ પ્રમાણે નિયમોના સ્રોત: EU ની ફૂડ-સેફ્ટી સંસ્થા (EFSA), US FDA, કેલિફોર્નિયા અને FSSAI ના સત્તાવાર પેજ. નિયમો બદલાતા રહે છે. આ ડૉક્ટરની સલાહ નથી. ડેટા:", "Sources for country rules: EU's food-safety body (EFSA), US FDA, California and FSSAI official pages. Rules change over time. This is not medical advice. Data:"], ["Koi internationally banned ya restricted additive nahi mila.", "कोई अंतरराष्ट्रीय स्तर पर बैन या सीमित additive नहीं मिला।", "કોઈ આંતરરાષ્ટ્રીય સ્તરે બૅન કે મર્યાદિત additive નથી મળ્યું.", "No internationally banned or restricted additive found."], ["High risk", "ज़्यादा जोखिम", "વધારે જોખમ", "High risk"], ["Dhyan se", "सावधानी से", "સાવધાનીથી", "Be careful"], ["Dhyan do", "ध्यान दें", "ધ્યાન આપો", "Note"], ["Jaano", "जानें", "જાણો", "Know"], ["Normal", "सामान्य", "સામાન્ય", "Normal"], ["Zyada lene par:", "ज़्यादा लेने पर:", "વધારે લેવાથી:", "If you have too much:"], ["Theme", "थीम", "થીમ", "Theme"],
       ["System default", "फ़ोन की थीम", "ફોનની થીમ", "System default"],
       ["Phone ki theme follow kare", "फ़ोन की सेटिंग के हिसाब से अपने आप बदले", "ફોનના સેટિંગ મુજબ આપમેળે બદલાય", "Follows your phone's light or dark mode"],
       ["Light (Chalk)", "लाइट (Chalk)", "લાઇટ (Chalk)", "Light (Chalk)"],
@@ -3147,7 +3321,39 @@ button:active{transform:none;opacity:.8}
       ['"Fresh" sirf brand name ya marketing word ho sakta hai — asli ingredients peeche label mein dekho.', '"फ्रेश" सिर्फ ब्रांड नाम या मार्केटिंग शब्द हो सकता है — असली सामग्री पीछे लेबल में देखें।', '"ફ્રેશ" ફક્ત બ્રાન્ડ નામ કે માર્કેટિંગ શબ્દ હોઈ શકે છે — અસલી સામગ્રી પાછળ લેબલમાં જુઓ.', '"Fresh" can just be a brand name or marketing word — check the real ingredients on the back label.'],
       ["Original / Classic", "ओरिजिनल / क्लासिक", "ઓરિજિનલ / ક્લાસિક", "Original / Classic"],
       ['"Original" ya "Classic" ka matlab kam chini ya healthy hona nahi hota.', '"ओरिजिनल" या "क्लासिक" का मतलब कम चीनी या स्वस्थ होना नहीं होता।', '"ઓરિજિનલ" કે "ક્લાસિક" નો અર્થ ઓછી ખાંડ કે હેલ્ધી હોવું નથી.', '"Original" or "Classic" does not mean low sugar or healthier.'],
-      ['"Cream / Filling"', '"क्रीम / फिलिंग"', '"ક્રીમ / ફિલિંગ"', '"Cream / Filling"']];
+      ['"Cream / Filling"', '"क्रीम / फिलिंग"', '"ક્રીમ / ફિલિંગ"', '"Cream / Filling"'],
+      ['Sugar aur ingredients label ke hisaab se check kiye gaye.', 'चीनी और सामग्री की जाँच पैक के लेबल के आधार पर की गई है।', 'ખાંડ અને સામગ્રીની તપાસ પૅકના લેબલ મુજબ કરવામાં આવી છે.', 'Sugar and ingredients were checked against the pack label.'],
+      ['Camera nahi khul paya. Naam/Code ya Photo tab use karo.', 'कैमरा नहीं खुल पाया। नाम/कोड या फ़ोटो टैब इस्तेमाल करें।', 'કૅમેરા ખુલી શક્યો નહીં. નામ/કોડ અથવા ફોટો ટૅબ વાપરો.', "Couldn't open the camera. Use the Name / Code or Photo tab."],
+      ['Search server abhi busy hai. Dobara "Dhundo" dabao ya barcode scan karo.', 'सर्च सर्वर अभी व्यस्त है। दोबारा "खोजें" दबाएँ या बारकोड स्कैन करें।', 'સર્ચ સર્વર હમણાં વ્યસ્ત છે. ફરી "શોધો" દબાવો અથવા બારકોડ સ્કેન કરો.', 'The search server is busy. Tap Search again or scan the barcode.'],
+      ['Packet ki photo', 'पैकेट की फ़ोटो', 'પૅકેટનો ફોટો', 'Photo of the packet'],
+      ['Gallery se chuno', 'गैलरी से चुनें', 'ગૅલેરીમાંથી પસંદ કરો', 'Choose from gallery'],
+      ['Camera se lo', 'कैमरे से लें', 'કૅમેરાથી લો', 'Take with camera'],
+      ['SAAF share karo', 'SAAF शेयर करें', 'SAAF શેર કરો', 'Share SAAF'],
+      ['Share nahi ho paya: {0}', 'शेयर नहीं हो पाया: {0}', 'શેર થઈ શક્યું નહીં: {0}', "Couldn't share: {0}"],
+      ["Naya version {0} aa gaya", "नया वर्शन {0} आ गया", "નવું વર્ઝન {0} આવી ગયું", "Version {0} is ready"],
+      ["Dekho", "देखें", "જુઓ", "View"],
+      ["Update", "अपडेट", "અપડેટ", "Update"],
+      ["Naya version", "नया वर्शन", "નવું વર્ઝન", "New version"],
+      ["Aapke paas {0} hai", "आपके पास {0} है", "તમારી પાસે {0} છે", "You have {0}"],
+      ["Naya kya hai", "नया क्या है", "નવું શું છે", "What's new"],
+      ["Abhi update karo", "अभी अपडेट करें", "હમણાં અપડેટ કરો", "Update now"],
+      ["Baad mein", "बाद में", "પછી", "Later"],
+      ["Download ke baad file kholkar Install dabao.", "डाउनलोड के बाद फ़ाइल खोलकर Install दबाएँ।", "ડાઉનલોડ પછી ફાઇલ ખોલી Install દબાવો.", "After the download, open the file and tap Install."],
+      ["Updates check karo", "अपडेट जाँचें", "અપડેટ તપાસો", "Check for updates"],
+      ["Check ho raha hai…", "जाँच हो रही है…", "તપાસ ચાલુ છે…", "Checking…"],
+      ["App latest version par hai", "ऐप नवीनतम वर्शन पर है", "ઍપ નવીનતમ વર્ઝન પર છે", "You're on the latest version"],
+      ["Check nahi ho paya. Internet dekho.", "जाँच नहीं हो पाई। इंटरनेट देखें।", "તપાસ થઈ શકી નહીં. ઇન્ટરનેટ તપાસો.", "Couldn't check. Check your internet."],
+      ["Naya version {0} mila", "नया वर्शन {0} मिला", "નવું વર્ઝન {0} મળ્યું", "Version {0} available"],
+      ["Ultra-processed", "अल्ट्रा-प्रोसेस्ड", "અલ્ટ્રા-પ્રોસેસ્ડ", "Ultra-processed"],
+      ["Nutrition, 100 ke hisaab se", "पोषण, 100 के हिसाब से", "પોષણ, 100 મુજબ", "Nutrition per 100"],
+      ["Protein", "प्रोटीन", "પ્રોટીન", "Protein"],
+      ["Fibre", "फाइबर", "ફાઇબર", "Fibre"],
+      ["Fat", "वसा", "ચરબી", "Fat"],
+      ["Carbs", "कार्ब्स", "કાર્બ્સ", "Carbs"],
+      ["Protein zyada", "प्रोटीन ज़्यादा", "પ્રોટીન વધુ", "High protein"],
+      ["Fibre zyada", "फाइबर ज़्यादा", "ફાઇબર વધુ", "High fibre"],
+      ["Trans fat hai", "ट्रांस फैट है", "ટ્રાન્સ ફેટ છે", "Contains trans fat"],
+      ["+{0} aur", "+{0} और", "+{0} વધુ", "+{0} more"]];
     // =========================================================================
     // LANGUAGES: Hinglish (default) / हिन्दी / ગુજરાતી / English
     // Source text in the code is Hinglish; table maps it to the other languages.
@@ -3155,7 +3361,7 @@ button:active{transform:none;opacity:.8}
     const LANGS = [
       { id: 'en', short: 'EN', name: 'English', hint: 'Simple English', html: 'en', col: 2 },
       { id: 'hi', short: 'हि', name: 'हिन्दी', hint: 'देवनागरी लिपि में', html: 'hi', col: 0 },
-      { id: 'hn', short: 'Aअ', name: 'Hinglish', hint: 'Hindi, Roman letters mein', html: 'hi-Latn', col: -1 },
+      { id: 'hn', short: 'Aअ', name: 'Hinglish', hint: 'Hindi in Roman letters', html: 'hi-Latn', col: -1 },
       { id: 'gu', short: 'ગુ', name: 'ગુજરાતી', hint: 'ગુજરાતી લિપિમાં', html: 'gu', col: 1 }
     ];
     const I18N = { lang: 'hn', exact: new Map(), pats: [] };
@@ -3336,6 +3542,116 @@ button:active{transform:none;opacity:.8}
       setLang(saved || detectLang(), false);
     }
 
+    // =========================================================================
+    // IN-APP UPDATES: reads version.json from the GitHub repo (main branch)
+    // =========================================================================
+    const UPD_URL = 'https://raw.githubusercontent.com/ridhanbholakiya198-code/saaf/main/version.json';
+    const UPD_REPO = 'https://github.com/ridhanbholakiya198-code/saaf/';
+    const APP_VERSION_FALLBACK = '1.2.0', APP_BUILD_FALLBACK = 2; // used only when running in a normal browser
+    const UPD = { installed: null, remote: null, available: false, busy: false };
+    function updGet(id) { return document.getElementById(id); }
+    async function updInstalled() {
+      try {
+        const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (A && A.getInfo) { const i = await A.getInfo(); return { code: Number(i.build) || 0, name: String(i.version || '') }; }
+      } catch {}
+      return { code: APP_BUILD_FALLBACK, name: APP_VERSION_FALLBACK };
+    }
+    async function updFetch() {
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      const to = setTimeout(() => { if (ctl) ctl.abort(); }, 8000);
+      try {
+        const r = await fetch(UPD_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+        if (!r.ok) throw new Error('http ' + r.status);
+        const j = JSON.parse(await r.text());
+        const code = Number(j.versionCode);
+        if (!(code > 0)) throw new Error('bad version');
+        let apk = String(j.apkUrl || '');
+        if (apk.indexOf(UPD_REPO) !== 0) apk = UPD_REPO + 'releases/latest'; // only ever open links from this repo
+        return { code, name: String(j.versionName || code), apk, notes: j.notes, mandatory: j.mandatory === true };
+      } finally { clearTimeout(to); }
+    }
+    function updNotes(r) {
+      let n = r && r.notes;
+      if (n && !Array.isArray(n) && typeof n === 'object') n = n[I18N.lang] || n.en || n.hn || Object.values(n)[0];
+      if (typeof n === 'string') n = [n];
+      return (Array.isArray(n) ? n : []).map(x => String(x).trim()).filter(Boolean).slice(0, 8);
+    }
+    function updSkipped() { try { return Number(localStorage.getItem('saaf_upd_skip')) || 0; } catch { return 0; } }
+    function updRow(txt, on) { const e = updGet('ab-upd-s'); if (e) { e.textContent = txt; e.className = on ? 'on' : ''; } }
+    function updRender() {
+      const r = UPD.remote, inst = UPD.installed;
+      const about = updGet('btn-about'); if (about) about.classList.toggle('has-upd', !!UPD.available);
+      const pill = updGet('upd-pill');
+      if (UPD.available) {
+        updRow('Naya version ' + r.name + ' mila', true);
+        const show = r.mandatory || updSkipped() !== r.code;
+        updGet('upd-pt').textContent = 'Naya version ' + r.name + ' aa gaya';
+        const n = updNotes(r);
+        updGet('upd-ps').textContent = n.length ? n[0] : 'Naya kya hai';
+        updGet('upd-x').classList.toggle('hidden', !!r.mandatory);
+        if (pill) pill.classList.toggle('hidden', !show);
+      } else {
+        if (pill) pill.classList.add('hidden');
+        updRow('v' + (inst ? inst.name : APP_VERSION_FALLBACK), false);
+      }
+    }
+    function updOpenSheet() {
+      if (!UPD.available) return;
+      const r = UPD.remote;
+      updGet('upd-v').textContent = 'v' + r.name;
+      updGet('upd-cur').textContent = 'Aapke paas ' + (UPD.installed ? UPD.installed.name : '') + ' hai';
+      const box = updGet('upd-notes'); box.innerHTML = '';
+      const n = updNotes(r);
+      updGet('upd-nwrap').classList.toggle('hidden', !n.length);
+      n.forEach(t => { const d = document.createElement('div'); d.className = 'upd-n'; d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = t; box.appendChild(d); });
+      updGet('upd-later').classList.toggle('hidden', !!r.mandatory);
+      updGet('upd-modal').classList.remove('hidden');
+    }
+    function updDismiss() {
+      if (UPD.remote && !UPD.remote.mandatory) { try { localStorage.setItem('saaf_upd_skip', String(UPD.remote.code)); } catch {} }
+      updGet('upd-modal').classList.add('hidden'); updRender();
+    }
+    function updDownload() {
+      const u = UPD.remote && UPD.remote.apk; if (!u) return;
+      try {
+        const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (A && A.openUrl) { A.openUrl({ url: u }).catch(() => updLink(u)); return; }
+      } catch {}
+      updLink(u);
+    }
+    function updLink(u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+    async function updCheck(manual) {
+      if (UPD.busy) return;
+      UPD.busy = true;
+      if (manual) updRow('Check ho raha hai…', false);
+      try {
+        const [inst, remote] = await Promise.all([updInstalled(), updFetch()]);
+        UPD.installed = inst; UPD.remote = remote; UPD.available = remote.code > inst.code;
+        const b = updGet('ab-build'); if (b && inst.name) b.textContent = inst.name;
+      } catch (e) {
+        UPD.busy = false;
+        if (manual) updRow('Check nahi ho paya. Internet dekho.', false);
+        return;
+      }
+      UPD.busy = false;
+      updRender();
+      if (manual) { if (UPD.available) updOpenSheet(); else updRow('App latest version par hai', false); }
+    }
+    async function initUpdater() {
+      UPD.installed = await updInstalled();
+      updRender();
+      updGet('upd-open').addEventListener('click', updOpenSheet);
+      updGet('upd-go').addEventListener('click', updOpenSheet);
+      updGet('upd-x').addEventListener('click', updDismiss);
+      updGet('upd-now').addEventListener('click', updDownload);
+      updGet('upd-later').addEventListener('click', updDismiss);
+      updGet('btn-close-upd').addEventListener('click', () => updGet('upd-modal').classList.add('hidden'));
+      updGet('upd-modal').addEventListener('click', (e) => { if (e.target.id === 'upd-modal') updGet('upd-modal').classList.add('hidden'); });
+      updGet('ab-update').addEventListener('click', () => { if (UPD.available) updOpenSheet(); else updCheck(true); });
+      setTimeout(() => { if (navigator.onLine !== false) updCheck(false); }, 1800);
+    }
+
     const IS_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
     function autoStartCamera() {
       if (IS_NATIVE) return; // native app: camera opens ONLY when the user taps the Scan button
@@ -3356,6 +3672,7 @@ button:active{transform:none;opacity:.8}
       if (ndPaste) ndPaste.addEventListener('click', () => { backToHome(); switchTab('paste'); setTimeout(() => document.getElementById('paste-ingredients').focus(), 60); });
       initTheme();
       initI18n();
+      initUpdater();
       document.addEventListener('focusin', (e) => {
         if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add('kb-open');
       });

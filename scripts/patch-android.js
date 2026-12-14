@@ -40,6 +40,43 @@ if (!g.includes('abiFilters'))
 fs.writeFileSync(gf, g);
 console.log('ABI filter added (arm64-v8a).');
 
+
+// Release signing: Codemagic injects CM_KEYSTORE_PATH / CM_KEYSTORE_PASSWORD / CM_KEY_ALIAS / CM_KEY_PASSWORD
+// when the workflow uses android_signing. Without them (local builds) the release APK stays unsigned.
+g = fs.readFileSync(gf, 'utf8');
+if (!g.includes('CM_KEYSTORE_PATH')) {
+  const signing = `signingConfigs {
+        release {
+            if (System.getenv("CM_KEYSTORE_PATH")) {
+                storeFile file(System.getenv("CM_KEYSTORE_PATH"))
+                storePassword System.getenv("CM_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("CM_KEY_ALIAS")
+                keyPassword System.getenv("CM_KEY_PASSWORD")
+            }
+        }
+    }
+    `;
+  const bt = g.search(/buildTypes\s*\{/);
+  if (bt >= 0) {
+    const head = g.slice(0, bt), tail = g.slice(bt);
+    const tail2 = tail.replace(/release\s*\{/, 'release {\n            if (System.getenv("CM_KEYSTORE_PATH")) { signingConfig signingConfigs.release }');
+    g = head + signing + tail2;
+    fs.writeFileSync(gf, g);
+    console.log('Release signing config added.');
+  } else console.log('WARNING: buildTypes not found; release signing not added.');
+}
+
+
+// App version comes from version.json (same file the app reads from GitHub to detect updates).
+try {
+  const vj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8'));
+  g = fs.readFileSync(gf, 'utf8');
+  g = g.replace(/versionCode\s*=?\s*\d+/, 'versionCode ' + Number(vj.versionCode));
+  g = g.replace(/versionName\s*=?\s*"[^"]*"/, 'versionName "' + String(vj.versionName) + '"');
+  fs.writeFileSync(gf, g);
+  console.log('Version set: ' + vj.versionName + ' (' + vj.versionCode + ')');
+} catch (e) { console.log('WARNING: could not apply version.json - ' + e.message); }
+
 // SAAF app icon (logo) -> all mipmap densities
 const icSrc = path.join(__dirname, 'icons'), resDir = path.join(__dirname, '..', 'android/app/src/main/res');
 if (fs.existsSync(icSrc)) {
