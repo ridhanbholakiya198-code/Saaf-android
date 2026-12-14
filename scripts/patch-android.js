@@ -67,15 +67,17 @@ if (!g.includes('CM_KEYSTORE_PATH')) {
 }
 
 
-// App version comes from version.json (same file the app reads from GitHub to detect updates).
-try {
-  const vj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8'));
+// App version: scripts/version.mjs env mein deta hai; local build mein package.json.
+{
+  const name = process.env.APP_VERSION || require('../package.json').version;
+  const p = name.split('.').map(Number);
+  const code = Number(process.env.APP_CODE) || p[0] * 10000 + p[1] * 100 + (p[2] || 0);
   g = fs.readFileSync(gf, 'utf8');
-  g = g.replace(/versionCode\s*=?\s*\d+/, 'versionCode ' + Number(vj.versionCode));
-  g = g.replace(/versionName\s*=?\s*"[^"]*"/, 'versionName "' + String(vj.versionName) + '"');
+  g = g.replace(/versionCode\s*=?\s*\d+/, 'versionCode ' + code);
+  g = g.replace(/versionName\s*=?\s*"[^"]*"/, 'versionName "' + name + '"');
   fs.writeFileSync(gf, g);
-  console.log('Version set: ' + vj.versionName + ' (' + vj.versionCode + ')');
-} catch (e) { console.log('WARNING: could not apply version.json - ' + e.message); }
+  console.log('Version set: ' + name + ' (' + code + ')');
+}
 
 // SAAF app icon (logo) -> all mipmap densities
 const icSrc = path.join(__dirname, 'icons'), resDir = path.join(__dirname, '..', 'android/app/src/main/res');

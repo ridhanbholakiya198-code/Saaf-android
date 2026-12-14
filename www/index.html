@@ -272,6 +272,19 @@ textarea.field{resize:none;font-size:15px;min-height:140px}
 .ab-zero i{width:11px;height:11px;border-radius:50%;background:var(--cta);margin-top:7px;flex:none}
 .ab-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font-size:19px;font-weight:600;padding:20px 0;border-bottom:1px solid var(--line);line-height:1.3}
 .ab-row .ic{color:var(--mute)}
+#about-modal .sb,#info-modal .sb{padding-bottom:calc(32px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}
+.info-b small{color:var(--mute)}
+#consent{position:fixed;inset:0;z-index:55;background:var(--bg,#F8F6EF);color:var(--ink);display:flex;flex-direction:column;overflow-y:auto;padding:calc(28px + var(--safe-area-inset-top, env(safe-area-inset-top,0px))) 24px calc(20px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom,0px)))}
+#consent.hidden{display:none}
+#consent .cn-body{margin:auto 0;display:flex;flex-direction:column;gap:14px}
+#consent img{width:68px;height:68px}
+#consent h2{font-size:25px;line-height:1.2;font-weight:800}
+#consent .cn-lead{font-size:15px;line-height:1.55}
+#consent .cn-row{display:flex;gap:12px;font-size:14px;line-height:1.45;padding:11px 0;border-top:1px solid var(--line)}
+#consent .cn-row i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px}
+#consent .cn-agree{font-size:12.5px;line-height:1.6;color:var(--mute);text-align:center;margin:14px 0 10px}
+#consent .cn-agree button{color:var(--green);font-weight:700;text-decoration:underline;font-size:inherit}
+#consent .cn-go{background:var(--green);color:var(--bg,#fff);border-radius:999px;padding:15px;font-weight:700;font-size:16px;flex:none}.info-b a{color:var(--green);overflow-wrap:anywhere}
 .ab-foot{text-align:center;color:var(--mute);font-size:14px;line-height:1.7;padding-top:6px}
 .ab-foot .mk{letter-spacing:.14em;font-size:14px;margin-bottom:6px}
 .ab-foot .me{display:inline-flex;align-items:center;gap:8px;color:var(--cta);font-weight:700;font-size:21px;margin:4px 0 12px}
@@ -566,7 +579,7 @@ button:active{transform:none;opacity:.8}
       </div>
     </div>
     <button id="food-alert" type="button">
-      <span class="ah"><svg class="ic"><use href="#i-alert"/></svg><span>Today's Food Alert</span></span>
+      <span class="ah"><svg class="ic"><use href="#i-alert"/></svg><span id="alert-title">Today's Food Alert</span></span>
       <p id="alert-text"></p>
       <span class="more"><span>Learn more</span><svg class="ic"><use href="#i-arrow"/></svg></span>
     </button>
@@ -767,7 +780,7 @@ button:active{transform:none;opacity:.8}
       <div class="dsec" id="dsec-rules"><div class="lbl">Kis desh mein kya rule hai</div><div id="country-rules-list" style="display:flex;flex-direction:column;gap:12px"></div></div>
       <div class="dsec" id="dsec-nut"><div class="lbl">Nutrition, 100 ke hisaab se</div><div class="nutg" id="nut-grid"></div><div class="nut-chips" id="nut-chips"></div><p class="nut-grade" id="nut-grade" data-nolang></p></div>
 <div class="dsec" id="dsec-ings"><div class="lbl">Ingredients, aam bhasha mein</div><div id="ingredients-list" style="display:flex;flex-direction:column;gap:10px"></div></div>
-      <div class="dsec" id="dsec-raw"><div class="lbl">Pack reference aur sources</div><div class="card"><ul id="raw-meta"></ul><p class="rm-n">Rules badalte rehte hain. Ye doctor ki salah nahi hai.</p></div></div>
+      <div class="dsec" id="dsec-raw"><div class="lbl">Pack reference aur sources</div><div class="card"><ul id="raw-meta"></ul><p class="rm-n">Rules badalte rehte hain. Ye doctor ki salah nahi hai.</p><p class="rm-n">SAAF kisi khane se mana nahi karta. Ye uplabdh public data ke hisaab se pack ki sachai dikhata hai. Faisla aapka.</p></div></div>
     </div>
   </div>
 </div>
@@ -782,14 +795,31 @@ button:active{transform:none;opacity:.8}
       <div class="ab-zero"><i></i><span>Zero Login Required — no account needed, and your scan history stays on your device.</span></div>
       <div>
         <button class="ab-row" type="button" id="ab-update"><span class="ab-l"><span>Updates check karo</span><small id="ab-upd-s"></small></span><svg class="ic"><use href="#i-next"/></svg></button>
+        <a class="ab-row" href="mailto:rbholakiya@gmail.com?subject=SAAF%20Support" style="text-decoration:none;color:inherit"><span>Contact Support</span><svg class="ic"><use href="#i-next"/></svg></a>
         <button class="ab-row" type="button" data-info="badge"><span>How SAAF Works &amp; Badge Guide</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="privacy"><span>Privacy Policy</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="terms"><span>Terms &amp; Conditions</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="sources"><span>Data Sources &amp; Legal (Open Food Facts, USDA, FSSAI)</span><svg class="ic"><use href="#i-next"/></svg></button>
       </div>
-      <div class="ab-foot"><div class="mk" data-nolang>MADE WITH ❤️ BY</div><a class="me" data-nolang href="https://github.com/ridhanbholakiya198-code" target="_blank" rel="noopener"><svg class="ic" style="width:24px;height:24px"><use href="#i-github"/></svg>Ridhan</a><div data-nolang>© 2026 SAAF · All Rights Reserved<br>SAAF • Build <span id="ab-build">1.3.0</span></div></div>
+      <div class="ab-foot"><div class="mk" data-nolang>MADE WITH ❤️ BY</div><a class="me" data-nolang href="https://github.com/ridhanbholakiya198-code" target="_blank" rel="noopener"><svg class="ic" style="width:24px;height:24px"><use href="#i-github"/></svg>Ridhan</a><div data-nolang>© 2026 SAAF · All Rights Reserved<br>SAAF • Build <span id="ab-build">1.4.0</span></div></div>
     </div>
   </div>
+</div>
+
+<div id="consent" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cn-title">
+  <div class="cn-body">
+    <img src="logo.png" alt="SAAF" />
+    <h2 id="cn-title">Aap kya khate ho, saaf-saaf jaano</h2>
+    <p class="cn-lead">SAAF kisi khane se mana nahi karta. Ye uplabdh public data ke hisaab se pack ki sachai dikhata hai. Faisla aapka.</p>
+    <div>
+      <div class="cn-row"><i style="background:#2e8b57"></i><span>Hara: mile hue data mein koi badi chinta nahi dikhi</span></div>
+      <div class="cn-row"><i style="background:#d99000"></i><span>Peela: kuch cheezein dhyan dene layak, ya data adhoora</span></div>
+      <div class="cn-row"><i style="background:#c0392b"></i><span>Laal: chini zyada ya chinta wala additive</span></div>
+    </div>
+    <p class="cn-lead">Data adhoora ya purana ho sakta hai, isliye pack zaroor check karo. Ye doctor ki salah nahi hai.</p>
+  </div>
+  <p class="cn-agree"><span>Aage badhne par aap inse sahmat hote ho:</span><br><button type="button" data-info="terms">Terms &amp; Conditions</button> · <button type="button" data-info="privacy">Privacy Policy</button></p>
+  <button type="button" class="cn-go" id="cn-go">Sahmat hoon, aage badho</button>
 </div>
 
 <div id="upd-modal" class="scrim hidden" style="z-index:60">
@@ -1083,7 +1113,7 @@ button:active{transform:none;opacity:.8}
     // 2. GROUNDED INDIAN OFFLINE CATALOG
     // =========================================================================
     // TODO: apna real email yahan daalo (galat data report ke liye)
-    const REPORT_EMAIL = 'your-email@example.com';
+    const REPORT_EMAIL = 'rbholakiya@gmail.com'; // screen par nahi dikhta, sirf mail app mein khulta hai
     const SAMPLE_PRODUCTS = [
       {
         barcode: '8901207043185',
@@ -1670,7 +1700,7 @@ button:active{transform:none;opacity:.8}
       const p = state.currentProduct;
       if (!p) return;
       const rep = document.getElementById('btn-report');
-      if (rep) rep.href = 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent('SAAF: ' + p.name + ' (' + (p.barcode || 'no barcode') + ')') + '&body=' + encodeURIComponent(L('Kya galat laga:') + '\n');
+            if (rep) rep.href = 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent('SAAF: ' + p.name + ' (' + (p.barcode || 'no barcode') + ')') + '&body=' + encodeURIComponent(L('Kya galat laga:') + '\n');
 
       const banner = document.getElementById('verdict-banner');
       const dot = document.getElementById('verdict-dot');
@@ -3157,11 +3187,12 @@ button:active{transform:none;opacity:.8}
       { t: "Watchlist: INS 102 (tartrazine) and INS 150d (caramel colour) are added colours — check drinks and snacks.", h: "<p><b>INS 102</b> (tartrazine) is a synthetic yellow colour. <b>INS 150d</b> is sulphite-ammonia caramel colour used in colas and sauces.</p><p>Both are permitted in India within limits, but some countries require warnings or restrict them. Sensitive people may react to tartrazine.</p><p>Open <b>The full truth &amp; rules</b> on any product to see country-wise limits.</p>" },
       { t: "Watchlist: Palm oil is about 50% saturated fat — eating it daily may raise cholesterol.", h: "<p><b>Palm oil</b> is roughly half saturated fat. A diet high in saturated fat can raise LDL (“bad”) cholesterol.</p><p>It is allowed by FSSAI and widely used in biscuits, chips and noodles. Occasional use is fine — it adds up when you eat such snacks daily.</p>" }
     ];
+    const CONTACT_HTML = '<a href="mailto:' + REPORT_EMAIL + '?subject=SAAF%20Support">Email SAAF Support</a>';
     const SAAF_INFO = {
-      badge: { t: "How SAAF Works & Badge Guide", h: "<p>Scan a barcode, search a name, or photograph the ingredient list. SAAF reads the label, matches it with open food data and local rules, and shows the result in about two seconds.</p><h4>Spoon metric</h4><p><b>1 Spoon = 4 g sugar.</b> SAAF uses <b>6 spoons a day</b> as the daily limit for added sugar (about 25 g, in line with WHO guidance).</p><h4>Badges</h4><ul><li><b>Safe</b> — no sugar, additive or processing flags found.</li><li><b>Moderate / Watch additives</b> — ultra-processed, or amber additive/oil flags.</li><li><b>Be Careful</b> — 3 or more spoons per serving (or 2.5 per 100 g), or a restricted additive.</li></ul><h4>Country rules</h4><p>Additives are checked against FSSAI (India), EFSA (EU), US FDA and California Prop 65.</p><p>SAAF is informational and is not medical advice.</p>" },
-      privacy: { t: "Privacy Policy", h: "<p><b>No account, no login.</b> SAAF does not ask for your name, phone number or email.</p><h4>Stored on your device</h4><p>Scan history, cached products, language and theme are saved only on your phone. “Clear all” removes your history.</p><h4>Camera &amp; photos</h4><p>The camera is used only to scan barcodes and read ingredient text. Barcode scanning and text recognition run on your device with Google ML Kit; your photos are not uploaded by SAAF.</p><h4>Network requests</h4><p>To find a product, SAAF sends the barcode or search words you entered to Open Food Facts, and where needed to USDA FoodData Central or a web search (DuckDuckGo) for missing data. These services receive your IP address like any website. No advertising or analytics trackers are included.</p><h4>Reporting an issue</h4><p>“Report issue” opens your email app with the product name and barcode pre-filled; nothing is sent unless you send it.</p>" },
-      terms: { t: "Terms & Conditions", h: "<p>By using SAAF you agree to these terms.</p><ul><li>SAAF is an <b>informational tool</b>. It is not medical, dietary or legal advice. Talk to a doctor or dietitian for health decisions, allergies or medical conditions.</li><li>Product data comes from open, community-edited sources and may be incomplete or out of date. Always check the physical pack, especially for allergens.</li><li>Rules and limits differ by country and change over time.</li><li>The app is provided “as is”, without warranty. The developer is not liable for decisions made using the app.</li><li>Open Food Facts data is © its contributors under the Open Database Licence (ODbL).</li></ul>" },
-      sources: { t: "Data Sources & Legal", h: "<ul><li><b>Open Food Facts</b> — product names, images, nutrition and ingredients. © Open Food Facts contributors, ODbL. <i>world.openfoodfacts.org</i></li><li><b>USDA FoodData Central</b> — fallback nutrition data for generic and branded foods.</li><li><b>FSSAI</b> (India), <b>EFSA</b> (EU), <b>US FDA</b> and <b>California Prop 65 (OEHHA)</b> — official pages used for additive rules and limits.</li><li><b>Google ML Kit</b> — on-device barcode scanning and text recognition.</li></ul><p>Rules change over time. SAAF is not affiliated with any of these organisations. This is not medical advice.</p>" },
+      badge: { t: "How SAAF Works & Badge Guide", h: "<p>SAAF turns the fine print on packaged food into a quick, plain-language summary.</p><h4>1. How it works</h4><ul><li><b>Find the product:</b> scan its barcode, search by name, or photograph or paste the ingredient and nutrition panel.</li><li><b>Get the data:</b> SAAF looks in its saved results and Open Food Facts. If details are missing, it may check USDA FoodData Central or public web results and marks them for you to verify.</li><li><b>Check the label:</b> rules built into the app look at sugar, salt, fats, calories, additives and processing.</li><li><b>See the result:</b> a badge, the reasons for it, and details you can open.</li></ul><h4>2. Badges</h4><ul><li><b>Be Careful</b> (red): sugar is high (3 or more spoons per serving, or about 2.5 spoons or more per 100 g/ml), or a high-concern additive was found.</li><li><b>Moderate</b> (amber): at least one point to watch, such as maida, high salt, high saturated fat (4 g or more per 100), high calories (275 kcal or more per 100), or a watch-list additive. Also shown when data is incomplete.</li><li><b>Safe</b> (green): none of the above was detected in the available data. It does not mean the food is healthy for everyone or free from allergens.</li></ul><h4>3. Sugar spoons</h4><p>1 spoon = 4 g of sugar. SAAF uses 6 spoons (about 25 g) a day as its reference, based on World Health Organization guidance on free sugars. Label figures may show total sugar, including natural sugar.</p><h4>4. Country rules</h4><p>Additive notes refer to FSSAI (India), EFSA (European Union), the US FDA and California Proposition 65. A note for one country does not mean the product is illegal where you bought it.</p><h4>5. Limits</h4><p>Results depend on the data and on how clearly a photo can be read. Always confirm with the physical pack. SAAF is not medical advice.</p>".replace('__CONTACT__', CONTACT_HTML) },
+      privacy: { t: "Privacy Policy", h: "<p><small>Last updated: 14 December 2026</small></p><p>This Privacy Policy explains how the SAAF Android app (\"SAAF\", \"we\"), developed by Ridhan, handles information. By using SAAF you acknowledge this policy.</p><h4>1. Summary</h4><ul><li>No account or login.</li><li>We do not ask for your name, phone number, email or location.</li><li>No advertising, and no analytics added by SAAF.</li><li>We do not sell your personal data.</li></ul><h4>2. Information stored on your device</h4><p>Recent scans, saved product results, language, theme and update preferences are stored on your phone. SAAF does not run a server that collects them. Depending on your phone settings, Android backup may include app data in your own Google account.</p><h4>3. Camera and photos</h4><p>The camera is used to scan barcodes and to photograph labels. You may also choose an image from your gallery. Barcode and text recognition run on your device using Google ML Kit. SAAF does not upload your photos.</p><h4>4. Information sent over the internet</h4><ul><li><b>Open Food Facts:</b> the barcode or search words, to find a product.</li><li><b>USDA FoodData Central and DuckDuckGo:</b> the product name or search words, only when details are missing.</li><li><b>GitHub:</b> requests to check for a new app version and to load food alerts.</li></ul><p>As with any internet request, these services receive your IP address and basic device or browser details, and handle them under their own privacy policies.</p><h4>5. Third-party components</h4><p>Google ML Kit may send device and app information, identifiers, performance data and error codes to Google for diagnostics and usage analytics. Your images and recognised text are processed on the device. See <a href=\"https://developers.google.com/ml-kit/android-data-disclosure\" target=\"_blank\" rel=\"noopener\">Google's ML Kit data disclosure</a>.</p><h4>6. Sharing</h4><p>Information leaves the app only as described above, when you choose to share or report something, or where required by law.</p><h4>7. Retention and your choices</h4><ul><li>Use \"Clear all\" to remove your recent scans.</li><li>To erase everything, clear the app's storage in Android Settings or uninstall SAAF.</li><li>You can deny camera access and type or paste details instead.</li></ul><h4>8. Security</h4><p>Requests made by SAAF use encrypted HTTPS connections. No method of storage or transmission is completely secure.</p><h4>9. Children</h4><p>SAAF does not ask for personal details from anyone, including children. Children should use it with the guidance of a parent or guardian.</p><h4>10. Changes</h4><p>We may update this policy when the app or the law changes. The date above shows the latest version.</p><h4>11. Contact and grievances</h4><p>For privacy questions, requests or complaints, contact the developer, Ridhan: __CONTACT__.</p>".replace('__CONTACT__', CONTACT_HTML) },
+      terms: { t: "Terms & Conditions", h: "<p><small>Last updated: 14 December 2026</small></p><p>These Terms govern your use of the SAAF app, developed by Ridhan. By installing or using SAAF, you agree to them. If you do not agree, please do not use the app.</p><h4>1. The service</h4><p>SAAF is a free information tool that helps you read packaged food labels. It does not make, sell or certify any food product.</p><h4>2. Information, not instructions</h4><p>SAAF does not tell you to avoid any food or brand. It presents what publicly available data and the product label show, and the choice remains yours. SAAF does not independently lab-test products.</p><h4>No medical advice</h4><p>Content in SAAF is general information, not medical, nutritional or legal advice. Consult a qualified professional about health conditions, allergies, pregnancy, children's diets or medication.</p><h4>3. Accuracy and allergens</h4><p>Product data may come from community-edited databases, public web pages or text read from your photo. It can be wrong, incomplete or outdated. <b>Always check the physical pack before eating, especially for allergens.</b> A \"Safe\" badge is not a guarantee of safety.</p><h4>4. Acceptable use</h4><p>You agree not to:</p><ul><li>use SAAF for any unlawful purpose;</li><li>interfere with the app or overload the services it connects to;</li><li>present SAAF results as official certification or as a regulator's finding about a brand.</li></ul><h4>5. Intellectual property</h4><p>The SAAF name, logo, design and original content belong to the developer. Third-party data, software, product names, images and trademarks belong to their owners and are used under their licences or for identification.</p><h4>6. Third-party services</h4><p>SAAF relies on services it does not control. They may change or stop working, and their own terms apply.</p><h4>7. Updates</h4><p>Updates may add, change or remove features. Download updates only from the official link shown in the app.</p><h4>8. Disclaimer</h4><p>SAAF is provided \"as is\" and \"as available\", without warranties of any kind, to the extent permitted by law.</p><h4>9. Limitation of liability</h4><p>To the extent permitted by law, the developer is not liable for indirect or consequential loss, or for decisions made on the basis of information in the app. Nothing here limits rights or liability that cannot be limited by law.</p><h4>10. Termination</h4><p>You may stop using SAAF at any time by uninstalling it.</p><h4>11. Changes and governing law</h4><p>We may revise these Terms; continued use after an update means you accept it. These Terms are governed by the laws of India.</p><h4>12. Contact</h4><p>Questions or complaints: Ridhan, __CONTACT__.</p>".replace('__CONTACT__', CONTACT_HTML) },
+      sources: { t: "Data Sources & Legal", h: "<p><small>Last updated: 14 December 2026</small></p><p>SAAF combines open data, official references and on-device technology.</p><h4>Product data</h4><ul><li><a href=\"https://world.openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a>: names, ingredients and nutrition. Database under the <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\" target=\"_blank\" rel=\"noopener\">Open Database License (ODbL)</a>; product images under <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA</a>. © Open Food Facts contributors.</li><li><a href=\"https://fdc.nal.usda.gov\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a>: additional nutrition data from the U.S. Department of Agriculture, published as public domain (CC0).</li><li>Home screen food updates: headlines from <a href=\"https://pib.gov.in\" target=\"_blank\" rel=\"noopener\">Press Information Bureau (PIB), Government of India</a>, linked to the original release.</li><li>Public web results (through DuckDuckGo): used only to fill gaps. Please verify them against the pack.</li></ul><h4>Regulatory and health references</h4><ul><li><a href=\"https://www.fssai.gov.in\" target=\"_blank\" rel=\"noopener\">FSSAI</a> (India)</li><li><a href=\"https://www.efsa.europa.eu\" target=\"_blank\" rel=\"noopener\">EFSA</a> (European Union)</li><li><a href=\"https://www.fda.gov\" target=\"_blank\" rel=\"noopener\">US FDA</a></li><li><a href=\"https://oehha.ca.gov/proposition-65\" target=\"_blank\" rel=\"noopener\">OEHHA, California Proposition 65</a></li><li><a href=\"https://www.who.int\" target=\"_blank\" rel=\"noopener\">World Health Organization</a> (sugar and sodium guidance)</li></ul><h4>Technology</h4><p>Google ML Kit for barcode scanning and text recognition, and Capacitor for the Android app.</p><h4>Disclaimer</h4><p>SAAF is independent and is not affiliated with, endorsed by or certified by any organisation or brand named here. Rules are summarised and may change; the official publication always prevails.</p>".replace('__CONTACT__', CONTACT_HTML) },
       additives: { t: "Additives & INS numbers", h: "<p><b>INS numbers</b> are international codes for food additives (called E-numbers in Europe). They appear in brackets on labels.</p><ul><li><b>INS 102</b> — tartrazine (yellow colour)</li><li><b>INS 150d</b> — caramel colour IV</li><li><b>INS 508 / 412</b> — potassium chloride / guar gum</li><li><b>INS 621</b> — MSG (flavour enhancer)</li><li><b>INS 635</b> — flavour enhancer</li></ul><p>SAAF flags additives that are restricted, need warnings or are worth watching in India, the EU, the US or California.</p>" },
       sugar: { t: "Sugar spoons guide", h: "<p><b>1 spoon = 4 g of sugar</b> (one level teaspoon).</p><p>SAAF counts <b>6 spoons (about 25 g) a day</b> as the daily limit for added sugar. A 250 ml sweet drink can use most of it in one go.</p><h4>Hidden names for sugar</h4><p>Maltodextrin, dextrose, glucose syrup, high-fructose corn syrup, invert sugar, fruit juice concentrate, jaggery and honey all count as sugar.</p>" },
       salt: { t: "Salt/sodium limits", h: "<p>Health guidance suggests keeping sodium <b>under 2,000 mg a day</b> — about <b>1 teaspoon (5 g) of salt</b>.</p><p>Labels list sodium, not salt. <b>Salt = sodium × 2.5.</b> Chips, noodles, namkeen and instant soups can use a third of the day's limit in one pack.</p><p>Too much sodium over time can raise blood pressure.</p>" },
@@ -3178,6 +3209,27 @@ button:active{transform:none;opacity:.8}
       { n: 'Sesame', re: /sesame|gingelly|\btil\b/i },
       { n: 'Fish / Shellfish', re: /\bfish|prawn|shrimp|crab|anchov|crustacean|mollus/i }
     ];
+    // Official food alert: GitHub Action PIB feed se alerts.json banata hai. Purana/khali ho to built-in tip dikhti hai.
+    const ALERT_URLS = ['saaf'].map(r => 'https://raw.githubusercontent.com/ridhanbholakiya198-code/' + r + '/main/alerts.json');
+    function showLiveAlert(items) {
+      const a = (Array.isArray(items) ? items : []).find(x => x && x.title && /^https:\/\/(www\.)?pib\.gov\.in\//.test(x.url) && Date.now() - Date.parse(x.date) < 7 * 864e5);
+      if (!a) return;
+      $('alert-title').textContent = L('Sarkari food update');
+      $('alert-text').textContent = a.title;
+      SAAF_INFO.alert = { t: 'Official Food Update', h: '<p><b>' + esc(a.title) + '</b></p><p><small>' + esc(a.source || 'PIB') + ' • ' + esc(a.date) + '</small></p><p><a href="' + esc(a.url) + '" target="_blank" rel="noopener">Read the official release</a></p>' };
+    }
+    async function initLiveAlert() {
+      try { showLiveAlert(JSON.parse(localStorage.getItem('saaf_alerts'))); } catch {}
+      for (const u of ALERT_URLS) {
+        try {
+          const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) continue;
+          const items = JSON.parse(await r.text()).items;
+          try { localStorage.setItem('saaf_alerts', JSON.stringify(items)); } catch {}
+          showLiveAlert(items); return;
+        } catch {}
+      }
+    }
     function openInfo(key) {
       const d = SAAF_INFO[key]; if (!d) return;
       $('info-title').textContent = d.t; $('info-body').innerHTML = d.h;
@@ -3262,6 +3314,10 @@ button:active{transform:none;opacity:.8}
       $('alert-text').textContent = SAAF_ALERTS[ai].t;
       SAAF_INFO.alert = { t: "Today's Food Alert", h: SAAF_ALERTS[ai].h };
       $('food-alert').addEventListener('click', () => openInfo('alert'));
+      initLiveAlert();
+      let agreed = ''; try { agreed = localStorage.getItem('saaf_terms'); } catch {}
+      if (agreed !== '2026-12') $('consent').classList.remove('hidden');
+      $('cn-go').addEventListener('click', () => { try { localStorage.setItem('saaf_terms', '2026-12'); } catch {} $('consent').classList.add('hidden'); });
       document.querySelectorAll('[data-info]').forEach(b => b.addEventListener('click', () => openInfo(b.dataset.info)));
       $('pack-art').addEventListener('click', () => $('btn-start-cam').click());
       $('btn-about').addEventListener('click', () => $('about-modal').classList.remove('hidden'));
@@ -3354,7 +3410,20 @@ button:active{transform:none;opacity:.8}
       ["Check ho raha hai…", "जाँच हो रही है…", "તપાસ ચાલુ છે…", "Checking…"],
       ["App latest version par hai", "ऐप नवीनतम वर्शन पर है", "ઍપ નવીનતમ વર્ઝન પર છે", "You're on the latest version"],
       ["Check nahi ho paya. Internet dekho.", "जाँच नहीं हो पाई। इंटरनेट देखें।", "તપાસ થઈ શકી નહીં. ઇન્ટરનેટ તપાસો.", "Couldn't check. Check your internet."],
-      ["Naya version {0} mila", "नया वर्शन {0} मिला", "નવું વર્ઝન {0} મળ્યું", "Version {0} available"],
+      ["Aap latest version use kar rahe ho (v{0})", "आप नवीनतम वर्शन इस्तेमाल कर रहे हैं (v{0})", "તમે નવીનતમ વર્ઝન વાપરી રહ્યા છો (v{0})", "You're already using the latest version (v{0})"],
+      ["Internet nahi hai. Connect karke dobara try karo.", "इंटरनेट नहीं है। कनेक्ट करके दोबारा कोशिश करें।", "ઇન્ટરનેટ નથી. કનેક્ટ કરીને ફરી પ્રયાસ કરો.", "No internet connection. Connect and try again."],
+      ["Abhi update check nahi ho paya. Thodi der baad try karo.", "अभी अपडेट जाँच नहीं हो पाई। थोड़ी देर बाद कोशिश करें।", "હમણાં અપડેટ તપાસ થઈ શકી નહીં. થોડી વાર પછી પ્રયાસ કરો.", "Unable to check for updates right now. Please try again later."],
+      ["Contact Support", "सहायता से संपर्क करें", "સહાયનો સંપર્ક કરો", "Contact Support"],
+      ["Sarkari food update", "सरकारी फ़ूड अपडेट", "સરકારી ફૂડ અપડેટ", "Official Food Update"],
+      ["Aap kya khate ho, saaf-saaf jaano", "जानें आप क्या खा रहे हैं", "જાણો તમે શું ખાઓ છો", "Know what you're eating"],
+      ["SAAF kisi khane se mana nahi karta. Ye uplabdh public data ke hisaab se pack ki sachai dikhata hai. Faisla aapka.", "SAAF किसी खाने से मना नहीं करता। यह उपलब्ध सार्वजनिक डेटा के आधार पर पैक की सच्चाई दिखाता है। फ़ैसला आपका।", "SAAF કોઈ ખોરાકની ના પાડતું નથી. તે ઉપલબ્ધ જાહેર ડેટાના આધારે પેકની હકીકત બતાવે છે. નિર્ણય તમારો.", "SAAF doesn't tell you what not to eat. It shows what publicly available data says about a pack. The choice is yours."],
+      ["Hara: mile hue data mein koi badi chinta nahi dikhi", "हरा: उपलब्ध डेटा में कोई बड़ी चिंता नहीं दिखी", "લીલો: ઉપલબ્ધ ડેટામાં કોઈ મોટી ચિંતા દેખાઈ નથી", "Green: no major concern found in the available data"],
+      ["Peela: kuch cheezein dhyan dene layak, ya data adhoora", "पीला: कुछ बातें ध्यान देने लायक, या डेटा अधूरा", "પીળો: અમુક બાબતો ધ્યાન આપવા જેવી, અથવા ડેટા અધૂરો", "Amber: something to watch, or incomplete data"],
+      ["Laal: chini zyada ya chinta wala additive", "लाल: ज़्यादा चीनी या चिंता वाला additive", "લાલ: વધારે ખાંડ અથવા ચિંતાવાળું additive", "Red: high sugar or a high-concern additive"],
+      ["Data adhoora ya purana ho sakta hai, isliye pack zaroor check karo. Ye doctor ki salah nahi hai.", "डेटा अधूरा या पुराना हो सकता है, इसलिए पैक ज़रूर जाँचें। यह डॉक्टर की सलाह नहीं है।", "ડેટા અધૂરો કે જૂનો હોઈ શકે, એટલે પેક ચોક્કસ તપાસો. આ ડૉક્ટરની સલાહ નથી.", "Data can be incomplete or outdated, so always check the pack. This is not medical advice."],
+      ["Aage badhne par aap inse sahmat hote ho:", "आगे बढ़कर आप इनसे सहमत होते हैं:", "આગળ વધીને તમે આની સાથે સંમત થાઓ છો:", "By continuing, you agree to our"],
+      ["Sahmat hoon, aage badho", "सहमत हूँ, आगे बढ़ें", "સંમત છું, આગળ વધો", "Agree and continue"],
+      ["Naya version {0} mila", "नया वर्शन {0} मिला", "નવું વર્ઝન {0} મળ્યું", "Update available: version {0}"],
       ["Ultra-processed", "अल्ट्रा-प्रोसेस्ड", "અલ્ટ્રા-પ્રોસેસ્ડ", "Ultra-processed"],
       ["Nutrition, 100 ke hisaab se", "पोषण, 100 के हिसाब से", "પોષણ, 100 મુજબ", "Nutrition per 100"],
       ["Protein", "प्रोटीन", "પ્રોટીન", "Protein"],
@@ -3559,11 +3628,11 @@ button:active{transform:none;opacity:.8}
     }
 
     // =========================================================================
-    // IN-APP UPDATES: reads version.json from the GitHub repo (main branch)
-    // =========================================================================
-    const UPD_URL = 'https://raw.githubusercontent.com/ridhanbholakiya198-code/saaf/main/version.json';
+    // IN-APP UPDATES: public repo ke latest GitHub release se (tag = version, .apk asset = download)
     const UPD_REPO = 'https://github.com/ridhanbholakiya198-code/saaf/';
-    const APP_VERSION_FALLBACK = '1.3.0', APP_BUILD_FALLBACK = 3; // used only when running in a normal browser
+    const UPD_URL = 'https://api.github.com/repos/ridhanbholakiya198-code/saaf/releases/latest';
+    const APP_VERSION_FALLBACK = '1.4.0', APP_BUILD_FALLBACK = 10400; // used only when running in a normal browser
+    const verCode = (v) => { const p = String(v).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0); return p[0] * 10000 + (p[1] || 0) * 100 + (p[2] || 0); };
     const UPD = { installed: null, remote: null, available: false, busy: false };
     function updGet(id) { return document.getElementById(id); }
     async function updInstalled() {
@@ -3577,14 +3646,18 @@ button:active{transform:none;opacity:.8}
       const ctl = typeof AbortController === 'function' ? new AbortController() : null;
       const to = setTimeout(() => { if (ctl) ctl.abort(); }, 8000);
       try {
-        const r = await fetch(UPD_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+        const r = await fetch(UPD_URL, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined });
         if (!r.ok) throw new Error('http ' + r.status);
         const j = JSON.parse(await r.text());
-        const code = Number(j.versionCode);
+        const name = String(j.tag_name || '').replace(/^v/i, '');
+        const code = verCode(name);
         if (!(code > 0)) throw new Error('bad version');
-        let apk = String(j.apkUrl || '');
+        const asset = (j.assets || []).find(a => /\.apk$/i.test(a.name));
+        let apk = String((asset && asset.browser_download_url) || j.html_url || '');
         if (apk.indexOf(UPD_REPO) !== 0) apk = UPD_REPO + 'releases/latest'; // only ever open links from this repo
-        return { code, name: String(j.versionName || code), apk, notes: j.notes, mandatory: j.mandatory === true };
+        const body = String(j.body || '');
+        const notes = body.replace(/\[mandatory\]/ig, '').split('\n').map(x => x.replace(/^[\s#*>-]+/, '').replace(/\*\*/g, '').trim()).filter(Boolean);
+        return { code, name, apk, notes, mandatory: /\[mandatory\]/i.test(body) };
       } finally { clearTimeout(to); }
     }
     function updNotes(r) {
@@ -3643,19 +3716,20 @@ button:active{transform:none;opacity:.8}
       if (manual) updRow('Check ho raha hai…', false);
       try {
         const [inst, remote] = await Promise.all([updInstalled(), updFetch()]);
-        UPD.installed = inst; UPD.remote = remote; UPD.available = remote.code > inst.code;
+        UPD.installed = inst; UPD.remote = remote; UPD.available = remote.code > verCode(inst.name);
         const b = updGet('ab-build'); if (b && inst.name) b.textContent = inst.name;
       } catch (e) {
         UPD.busy = false;
-        if (manual) updRow('Check nahi ho paya. Internet dekho.', false);
+        if (manual) updRow(navigator.onLine === false ? 'Internet nahi hai. Connect karke dobara try karo.' : 'Abhi update check nahi ho paya. Thodi der baad try karo.', false);
         return;
       }
       UPD.busy = false;
       updRender();
-      if (manual) { if (UPD.available) updOpenSheet(); else updRow('App latest version par hai', false); }
+      if (manual) { if (UPD.available) updOpenSheet(); else updRow('Aap latest version use kar rahe ho (v' + UPD.installed.name + ')', false); }
     }
     async function initUpdater() {
       UPD.installed = await updInstalled();
+      if (UPD.installed.name && updGet('ab-build')) updGet('ab-build').textContent = UPD.installed.name;
       updRender();
       updGet('upd-open').addEventListener('click', updOpenSheet);
       updGet('upd-go').addEventListener('click', updOpenSheet);
@@ -3665,7 +3739,7 @@ button:active{transform:none;opacity:.8}
       updGet('btn-close-upd').addEventListener('click', () => updGet('upd-modal').classList.add('hidden'));
       updGet('upd-modal').addEventListener('click', (e) => { if (e.target.id === 'upd-modal') updGet('upd-modal').classList.add('hidden'); });
       updGet('ab-update').addEventListener('click', () => { if (UPD.available) updOpenSheet(); else updCheck(true); });
-      setTimeout(() => { if (navigator.onLine !== false) updCheck(false); }, 1800);
+      setTimeout(() => { if (navigator.onLine !== false && !UPD.remote && !UPD.busy) updCheck(false); }, 1800);
     }
 
     const IS_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
