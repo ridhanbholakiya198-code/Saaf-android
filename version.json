@@ -1,33 +1,29 @@
 {
-  "versionCode": 2,
-  "versionName": "1.2.0",
+  "versionCode": 3,
+  "versionName": "1.3.0",
   "apkUrl": "https://github.com/ridhanbholakiya198-code/saaf/releases/latest/download/saaf.apk",
   "mandatory": false,
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "notes": {
     "en": [
-      "In-app updates: SAAF now tells you when a new version is ready",
-      "Ingredient lists no longer lose closing brackets",
-      "Salt is now read correctly when only salt is listed",
-      "Full English, Hindi and Gujarati text"
+      "Calories and an ultra-processed tag on the result card",
+      "New nutrition strip: protein, fibre, fat and carbs",
+      "Bracketed ingredients now open up, and long lists no longer get cut"
     ],
     "hn": [
-      "In-app update: naya version aate hi SAAF khud bata dega",
-      "Ingredient list mein band bracket ab gayab nahi hota",
-      "Sirf salt likha ho tab bhi namak sahi padha jata hai",
-      "English, Hindi aur Gujarati text poora sahi"
+      "Result card par calories aur ultra-processed tag",
+      "Naya nutrition strip: protein, fibre, fat aur carbs",
+      "Bracket wale ingredients ab khulte hain, aur lambi list ab kat-ti nahi"
     ],
     "hi": [
-      "ऐप में अपडेट: नया वर्शन आते ही SAAF खुद बता देगा",
-      "सामग्री सूची में बंद ब्रैकेट अब गायब नहीं होता",
-      "सिर्फ़ नमक लिखा हो तब भी नमक सही पढ़ा जाता है",
-      "अंग्रेज़ी, हिन्दी और गुजराती टेक्स्ट पूरी तरह सही"
+      "रिज़ल्ट कार्ड पर कैलोरी और अल्ट्रा-प्रोसेस्ड टैग",
+      "नई पोषण पट्टी: प्रोटीन, फाइबर, वसा और कार्ब्स",
+      "ब्रैकेट वाली सामग्री अब खुलती है, और लंबी सूची अब कटती नहीं"
     ],
     "gu": [
-      "ઍપમાં અપડેટ: નવું વર્ઝન આવતાં જ SAAF પોતે જણાવશે",
-      "સામગ્રી યાદીમાં બંધ કૌંસ હવે ગાયબ થતો નથી",
-      "ફક્ત મીઠું લખ્યું હોય તોય મીઠું સાચું વંચાય છે",
-      "અંગ્રેજી, હિન્દી અને ગુજરાતી લખાણ સંપૂર્ણ સાચું"
+      "રિઝલ્ટ કાર્ડ પર કેલરી અને અલ્ટ્રા-પ્રોસેસ્ડ ટૅગ",
+      "નવી પોષણ પટ્ટી: પ્રોટીન, ફાઇબર, ચરબી અને કાર્બ્સ",
+      "કૌંસવાળી સામગ્રી હવે ખુલે છે, અને લાંબી યાદી હવે કપાતી નથી"
     ]
   }
 }
