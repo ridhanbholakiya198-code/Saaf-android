@@ -183,7 +183,7 @@ textarea.field{resize:none;font-size:15px;min-height:140px}
 #btn-use-full-pack{padding:5px 11px;border-radius:999px;background:var(--cta);color:var(--cta-on);font-size:12.5px;font-weight:600;white-space:nowrap}
 #full-pack-habit{font-size:13px;color:var(--mute);line-height:1.4}
 #missing-data-cta{display:flex;margin-top:14px;background:var(--amberbg);color:var(--amber);border-radius:14px;padding:10px 10px 10px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
-.photo-hint-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:pointer;display:block}.photo-hint-card img{display:block;width:100%;height:auto;max-height:175px;object-fit:cover}#no-data-card .photo-hint-card{width:100%;max-width:265px;margin:0 auto}#half-data-box .half-add-btn{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.photo-hint-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:pointer;display:block}.photo-hint-card img{display:block;width:100%;height:auto;max-height:175px;object-fit:cover}#no-data-card .photo-hint-card{width:100%;max-width:265px;margin:0 auto}#half-data-box .half-add-btn{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 12px;border-radius:999px;background:var(--cta);color:var(--cta-on);font-size:12px;font-weight:700;border:0;cursor:pointer}
 #no-data-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 #no-data-card .nd-badge{width:52px;height:52px;border-radius:16px;background:var(--amberbg);color:var(--amber);display:grid;place-items:center}
 #no-data-card h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
@@ -274,7 +274,7 @@ textarea.field{resize:none;font-size:15px;min-height:140px}
 .ab-row .ic{color:var(--mute)}
 #about-modal .sb,#info-modal .sb{padding-bottom:calc(32px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}
 .info-b small{color:var(--mute)}
-#consent{position:fixed;inset:0;z-index:55;background:var(--bg,#F8F6EF);color:var(--ink);display:flex;flex-direction:column;overflow-y:auto;padding:calc(28px + var(--safe-area-inset-top, env(safe-area-inset-top,0px))) 24px calc(20px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom,0px)))}
+#consent{position:fixed;inset:0;z-index:55;background:var(--chalk);color:var(--ink);display:flex;flex-direction:column;overflow-y:auto;padding:calc(28px + var(--safe-area-inset-top, env(safe-area-inset-top,0px))) 24px calc(20px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom,0px)))}
 #consent.hidden{display:none}
 #consent .cn-body{margin:auto 0;display:flex;flex-direction:column;gap:14px}
 #consent img{width:68px;height:68px}
@@ -284,7 +284,7 @@ textarea.field{resize:none;font-size:15px;min-height:140px}
 #consent .cn-row i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px}
 #consent .cn-agree{font-size:12.5px;line-height:1.6;color:var(--mute);text-align:center;margin:14px 0 10px}
 #consent .cn-agree button{color:var(--green);font-weight:700;text-decoration:underline;font-size:inherit}
-#consent .cn-go{background:var(--green);color:var(--bg,#fff);border-radius:999px;padding:15px;font-weight:700;font-size:16px;flex:none}.info-b a{color:var(--green);overflow-wrap:anywhere}
+#consent .cn-go{background:var(--cta);color:var(--cta-on);border-radius:999px;padding:15px;font-weight:700;font-size:16px;flex:none}.info-b a{color:var(--green);overflow-wrap:anywhere}
 .ab-foot{text-align:center;color:var(--mute);font-size:14px;line-height:1.7;padding-top:6px}
 .ab-foot .mk{letter-spacing:.14em;font-size:14px;margin-bottom:6px}
 .ab-foot .me{display:inline-flex;align-items:center;gap:8px;color:var(--cta);font-weight:700;font-size:21px;margin:4px 0 12px}
@@ -795,7 +795,6 @@ button:active{transform:none;opacity:.8}
       <div class="ab-zero"><i></i><span>Zero Login Required — no account needed, and your scan history stays on your device.</span></div>
       <div>
         <button class="ab-row" type="button" id="ab-update"><span class="ab-l"><span>Updates check karo</span><small id="ab-upd-s"></small></span><svg class="ic"><use href="#i-next"/></svg></button>
-        <a class="ab-row" href="mailto:rbholakiya@gmail.com?subject=SAAF%20Support" style="text-decoration:none;color:inherit"><span>Contact Support</span><svg class="ic"><use href="#i-next"/></svg></a>
         <button class="ab-row" type="button" data-info="badge"><span>How SAAF Works &amp; Badge Guide</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="privacy"><span>Privacy Policy</span><svg class="ic"><use href="#i-next"/></svg></button>
         <button class="ab-row" type="button" data-info="terms"><span>Terms &amp; Conditions</span><svg class="ic"><use href="#i-next"/></svg></button>
@@ -1685,6 +1684,8 @@ button:active{transform:none;opacity:.8}
       document.getElementById('btn-open-details').classList.toggle('hidden', allDataMissing);
       document.getElementById('action-row').classList.toggle('hidden', allDataMissing);
       document.getElementById('truth-foot').classList.toggle('hidden', allDataMissing);
+      const rep = document.getElementById('btn-report');
+      if (rep) rep.href = 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent('SAAF: ' + p.name + ' (' + (p.barcode || 'no barcode') + ')') + '&body=' + encodeURIComponent(L('Kya galat laga:') + '\n');
       if (allDataMissing) {
         document.getElementById('missing-data-cta').classList.add('hidden');
         document.getElementById('half-data-box').classList.add('hidden');
@@ -1699,8 +1700,6 @@ button:active{transform:none;opacity:.8}
     function renderTruthCardBase() {
       const p = state.currentProduct;
       if (!p) return;
-      const rep = document.getElementById('btn-report');
-            if (rep) rep.href = 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent('SAAF: ' + p.name + ' (' + (p.barcode || 'no barcode') + ')') + '&body=' + encodeURIComponent(L('Kya galat laga:') + '\n');
 
       const banner = document.getElementById('verdict-banner');
       const dot = document.getElementById('verdict-dot');
@@ -3413,7 +3412,6 @@ button:active{transform:none;opacity:.8}
       ["Aap latest version use kar rahe ho (v{0})", "आप नवीनतम वर्शन इस्तेमाल कर रहे हैं (v{0})", "તમે નવીનતમ વર્ઝન વાપરી રહ્યા છો (v{0})", "You're already using the latest version (v{0})"],
       ["Internet nahi hai. Connect karke dobara try karo.", "इंटरनेट नहीं है। कनेक्ट करके दोबारा कोशिश करें।", "ઇન્ટરનેટ નથી. કનેક્ટ કરીને ફરી પ્રયાસ કરો.", "No internet connection. Connect and try again."],
       ["Abhi update check nahi ho paya. Thodi der baad try karo.", "अभी अपडेट जाँच नहीं हो पाई। थोड़ी देर बाद कोशिश करें।", "હમણાં અપડેટ તપાસ થઈ શકી નહીં. થોડી વાર પછી પ્રયાસ કરો.", "Unable to check for updates right now. Please try again later."],
-      ["Contact Support", "सहायता से संपर्क करें", "સહાયનો સંપર્ક કરો", "Contact Support"],
       ["Sarkari food update", "सरकारी फ़ूड अपडेट", "સરકારી ફૂડ અપડેટ", "Official Food Update"],
       ["Aap kya khate ho, saaf-saaf jaano", "जानें आप क्या खा रहे हैं", "જાણો તમે શું ખાઓ છો", "Know what you're eating"],
       ["SAAF kisi khane se mana nahi karta. Ye uplabdh public data ke hisaab se pack ki sachai dikhata hai. Faisla aapka.", "SAAF किसी खाने से मना नहीं करता। यह उपलब्ध सार्वजनिक डेटा के आधार पर पैक की सच्चाई दिखाता है। फ़ैसला आपका।", "SAAF કોઈ ખોરાકની ના પાડતું નથી. તે ઉપલબ્ધ જાહેર ડેટાના આધારે પેકની હકીકત બતાવે છે. નિર્ણય તમારો.", "SAAF doesn't tell you what not to eat. It shows what publicly available data says about a pack. The choice is yours."],
