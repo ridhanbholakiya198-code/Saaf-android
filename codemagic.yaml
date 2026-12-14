@@ -1,8 +1,10 @@
 workflows:
-  android-free-build:
-    name: Saaf Android Free APK Build
+  android-release:
+    name: Saaf Android Release APK
     max_build_duration: 30
     environment:
+      android_signing:
+        - ayuguard_release
       java: 21
       node: 22
     scripts:
@@ -13,10 +15,15 @@ workflows:
           npx cap add android
           node scripts/patch-android.js
           npx cap sync android
-      - name: Build Debug APK
+      - name: Check signing keystore
+        script: |
+          test -n "$CM_KEYSTORE_PATH" || { echo "ERROR: keystore 'ayuguard_release' is not attached. Check Team settings > Code signing identities."; exit 1; }
+      - name: Build signed release APK
         script: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
+      - name: Name the APK saaf.apk
+        script: cp "$(ls android/app/build/outputs/apk/release/*.apk | head -1)" "$CM_BUILD_DIR/saaf.apk"
     artifacts:
-      - android/app/build/outputs/**/*.apk
+      - saaf.apk
